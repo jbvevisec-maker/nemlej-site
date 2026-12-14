@@ -76,6 +76,8 @@
   .gv { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; list-style: none; margin: 0; padding: 0; }
   .gv li { background: var(--bg); border-radius: 14px; padding: 16px 18px; font-size: 15px; color: var(--ink-2); display: flex; gap: 12px; align-items: start; }
   .gv svg { flex: none; width: 22px; height: 22px; color: var(--blue); margin-top: 1px; }
+  .glinks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .glinks .btn { font-size: 14.5px; padding: 9px 14px; min-height: 0; text-align: left; }
   @media (max-width: 860px) { .gv { grid-template-columns: 1fr; } }
   .mapcta { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
   .mapcta p { margin: 4px 0 0; color: var(--ink-2); }
@@ -107,7 +109,7 @@
 <main class="wrap" id="main"></main>
 
 <footer class="foot"><div class="wrap">
-  <div><b>Lej</b><a href="kategori.html?k=trailere">Trailere</a><a href="kategori.html?k=varevogne">Varevogne</a><a href="kategori.html?k=mandskabsvogne">Mandskabsvogne</a><a href="kategori.html?k=maskiner">Maskiner</a><a href="kort.html">Alt på kortet</a></div>
+  <div><b>Lej</b><a href="kategori.html?k=trailere">Trailere</a><a href="kategori.html?k=varevogne">Varevogne</a><a href="kategori.html?k=mandskabsvogne">Mandskabsvogne</a><a href="kategori.html?k=maskiner">Maskiner</a><a href="kort.html">Alt på kortet</a><a href="guides.html">Guides</a></div>
   <div><b>Udlejere</b><a href="udlejere.html">Kom på Nemlej</a><a href="udlejningssystem.html">Udlejningssystemet og guides</a><a href="udlejere.html#login">Log ind</a></div>
   <div><b>Nemlej</b><a href="udlejere.html#saadan">Sådan virker det</a><a href="sortering.html">Sådan sorterer vi</a><a href="vilkaar.html">Vilkår for brug</a><a href="privatliv.html">Privatlivspolitik</a><a href="cookies.html">Cookiepolitik</a><a href="https://nemtrack.dk/kontakt/">Kontakt</a></div>
   <div><b>Drives af</b>Vevisec ApS<br>CVR 42668524<br>Lumbyvej 11B st. th., 5000 Odense C</div>
@@ -152,9 +154,12 @@
     ? `<a class="btn" href="#liste">Se ${title.toLowerCase()}</a><a class="btn out" href="kort.html?kat=${encodeURIComponent(kat.k)}">Se på kortet</a>`
     : `<a class="btn" href="#typer">Vælg type</a><a class="btn out" href="kort.html?kat=${encodeURIComponent(kat.k)}">Se på kortet</a>`;
 
+  const GUIDE_LINKS = { Trailere: [['koerekort-til-trailer.html', 'Hvilket kørekort skal du have til en trailer?'], ['afhentning-og-aflevering.html', 'Tjekliste til afhentning og aflevering']], Varevogne: [['afhentning-og-aflevering.html', 'Tjekliste til afhentning og aflevering']], Mandskabsvogne: [['lej-mandskabsvogn.html', 'Lej en mandskabsvogn: det skal du vide'], ['afhentning-og-aflevering.html', 'Tjekliste til afhentning og aflevering']], Maskiner: [['lej-minigraver.html', 'Lej en minigraver: det skal du vide før du graver'], ['afhentning-og-aflevering.html', 'Tjekliste til afhentning og aflevering']] };
+  const guideLinks = k => (GUIDE_LINKS[k] || []).length ? `<div class="glinks">${GUIDE_LINKS[k].map(([u, t]) => `<a class="btn out sm" href="${u}">${t}</a>`).join('')}</div>` : '';
   const godt = `<section class="b alt" aria-labelledby="h-gv">
     <div class="hd"><div><h2 id="h-gv">Godt at vide om ${kat.fl}</h2><p class="lead">Det er godt at have styr på, før du henter</p></div></div>
     <ul class="gv">${kat.godt.map(g => `<li>${check}<span>${g}</span></li>`).join('')}</ul>
+    ${guideLinks(kat.k)}
   </section>`;
   const map = `<section class="b"><div class="mapcta"><div><h2>Vil du hellere se det på kortet?</h2><p>Se alle udlejernes pladser, og find det, der er tættest på dig.</p></div><a class="btn" href="kort.html?kat=${encodeURIComponent(kat.k)}">Åbn kortet</a></div></section>`;
 

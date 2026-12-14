@@ -25,6 +25,7 @@
       <p class="dl">Nemlej</p>
       <div class="sm">
         <a href="sortering.html"${curp('sortering.html')}>Sådan virker Nemlej</a>
+        <a href="guides.html"${curp('guides.html')}>Guides</a>
         <a href="vilkaar.html"${curp('vilkaar.html')}>Vilkår for brug</a>
         <a href="privatliv.html"${curp('privatliv.html')}>Privatlivspolitik</a>
         <a href="cookies.html"${curp('cookies.html')}>Cookiepolitik</a>

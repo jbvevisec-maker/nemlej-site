@@ -151,6 +151,8 @@
     .mbar .btn { height: 46px; }
     body { padding-bottom: 76px; }
   }
+  .glinks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .glinks .btn { font-size: 14.5px; padding: 9px 14px; min-height: 0; text-align: left; }
 </style>
 </head>
 <body>
@@ -274,7 +276,7 @@
 <div class="mbar"><div><b id="mb">545 kr.</b><small id="ms">18.–21. dec.</small></div><a class="btn" href="#book">Book</a></div>
 
 <footer class="foot"><div class="wrap">
-  <div><b>Lej</b><a href="kategori.html?k=trailere">Trailere</a><a href="kategori.html?k=varevogne">Varevogne</a><a href="kategori.html?k=mandskabsvogne">Mandskabsvogne</a><a href="kategori.html?k=maskiner">Maskiner</a><a href="kort.html">Alt på kortet</a></div>
+  <div><b>Lej</b><a href="kategori.html?k=trailere">Trailere</a><a href="kategori.html?k=varevogne">Varevogne</a><a href="kategori.html?k=mandskabsvogne">Mandskabsvogne</a><a href="kategori.html?k=maskiner">Maskiner</a><a href="kort.html">Alt på kortet</a><a href="guides.html">Guides</a></div>
   <div><b>Udlejere</b><a href="udlejere.html">Kom på Nemlej</a><a href="udlejningssystem.html">Udlejningssystemet og guides</a><a href="udlejere.html#login">Log ind</a></div>
   <div><b>Nemlej</b><a href="udlejere.html#saadan">Sådan virker det</a><a href="sortering.html">Sådan sorterer vi</a><a href="vilkaar.html">Vilkår for brug</a><a href="privatliv.html">Privatlivspolitik</a><a href="cookies.html">Cookiepolitik</a><a href="https://nemtrack.dk/kontakt/">Kontakt</a></div>
   <div><b>Drives af</b>Vevisec ApS<br>CVR 42668524<br>Lumbyvej 11B st. th., 5000 Odense C</div>
@@ -315,6 +317,9 @@
   $('inc').innerHTML = it.inc.map(x => `<li>${x}</li>`).join('');
   $('til').innerHTML = (it.til || []).map(x => `<li>${x}</li>`).join('');
   $('krav').innerHTML = (it.krav || []).map(x => `<li>${x}</li>`).join('');
+  const GUIDE_LINKS = { Trailere: [['koerekort-til-trailer.html', 'Hvilket kørekort skal du have til en trailer?'], ['afhentning-og-aflevering.html', 'Tjekliste til afhentning og aflevering']], Varevogne: [['afhentning-og-aflevering.html', 'Tjekliste til afhentning og aflevering']], Mandskabsvogne: [['lej-mandskabsvogn.html', 'Lej en mandskabsvogn: det skal du vide'], ['afhentning-og-aflevering.html', 'Tjekliste til afhentning og aflevering']], Maskiner: [['lej-minigraver.html', 'Lej en minigraver: det skal du vide før du graver'], ['afhentning-og-aflevering.html', 'Tjekliste til afhentning og aflevering']] };
+  const guideLinks = k => (GUIDE_LINKS[k] || []).length ? `<div class="glinks">${GUIDE_LINKS[k].map(([u, t]) => `<a class="btn out sm" href="${u}">${t}</a>`).join('')}</div>` : '';
+  $('krav').insertAdjacentHTML('afterend', guideLinks(it.k));
   const km = i => parseFloat(i.km.replace(',', '.'));
   const sim = NEMLEJ.filter(i => i.id !== it.id).sort((a, b) => (b.k === it.k) - (a.k === it.k) || km(a) - km(b)).slice(0, 4);
   $('sim').innerHTML = sim.map(i => `<a class="sc" href="udstyr.html?id=${i.id}"><img src="img/${i.img}.webp" alt="${i.t}" loading="lazy"><div><b>${i.t}</b><small>${i.l} · ${i.w}</small><span class="ok${i.later ? ' later' : ''}">${i.s}</span>${NEMLEJ_KK(i)}<span class="p">${kr(i.p)} <span>pr. døgn</span></span></div></a>`).join('');
