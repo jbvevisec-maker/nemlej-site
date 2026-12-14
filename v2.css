@@ -1,24 +1,24 @@
 /* Nemlej v2 – rejsebureau-stil (14/12-2026) */
-@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Sora:wght@700&display=swap');
 
 :root {
   color-scheme: light;
-  --ink: #171a1f;
-  --ink-2: #4b5260;
-  --ink-3: #737b88;
+  --ink: #0a1b2b;
+  --ink-2: #3b4a5c;
+  --ink-3: #6b7787;
   --bg: #ffffff;
-  --band: #eef3f9;
-  --page: #f5f8fc;
+  --band: #eff1fb;
+  --page: #f6f7fd;
   --line: #dcdfe4;
-  --blue: #0a6bd6;
-  --blue-2: #0857b0;
-  --sky: #d9ecff;
+  --blue: #4f46e5;
+  --blue-2: #4338ca;
+  --sky: #e0e7ff;
   --green: #1b8a3c;
   --green-soft: #e3f4e8;
   --orange: #c2560c;
   --yellow: #ffc21a;
   --r: 12px;
-  --shadow: 0 2px 6px rgba(23,26,31,.06), 0 10px 30px rgba(23,26,31,.08);
+  --shadow: 0 2px 6px rgba(10,27,43,.06), 0 10px 30px rgba(10,27,43,.08);
   font-family: 'Figtree', -apple-system, 'Segoe UI', system-ui, sans-serif;
 }
 * { box-sizing: border-box; min-width: 0; }
@@ -38,10 +38,11 @@ h3 { font-size: 1.05rem; font-weight: 700; }
 .note a { color: var(--blue); font-weight: 700; }
 
 /* Header */
-.top { background: var(--bg); border-bottom: 1px solid #e6ebf2; }
+.top { background: var(--bg); border-bottom: 1px solid #e7e9f5; }
 .top .wrap { display: flex; align-items: center; gap: 10px; height: 68px; }
-.logo { display: flex; align-items: center; gap: 9px; text-decoration: none; font-weight: 800; font-size: 25px; letter-spacing: -.035em; margin-right: auto; color: var(--ink); }
-.logo svg { width: 32px; height: 32px; flex: none; }
+.logo { display: flex; align-items: center; gap: 8px; text-decoration: none; margin-right: auto; color: var(--ink); }
+.logo svg { width: 34px; height: 34px; flex: none; }
+.logo .lw { font-family: 'Sora', 'Figtree', sans-serif; font-weight: 700; font-size: 25px; letter-spacing: -.045em; line-height: 1; }
 .hbtn { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); font-weight: 700; font-size: 15px; text-decoration: none; cursor: pointer; }
 .hbtn svg { width: 18px; height: 18px; }
 @media (max-width: 640px) { .hbtn.lang, .hbtn .t { display: none; } }
@@ -60,7 +61,7 @@ h3 { font-size: 1.05rem; font-weight: 700; }
 .pill { display: inline-block; background: var(--green); color: #fff; font-weight: 700; font-size: 13px; border-radius: 6px; padding: 1px 7px; }
 .deal { display: inline-flex; align-items: center; gap: 6px; background: var(--green-soft); color: var(--green); font-weight: 700; font-size: 12.5px; border-radius: 6px; padding: 3px 8px; }
 
-.foot { margin-top: 80px; background: #e9eff6; padding: 40px 0 56px; color: var(--ink-2); font-size: 14px; }
+.foot { margin-top: 80px; background: #eceefa; padding: 40px 0 56px; color: var(--ink-2); font-size: 14px; }
 .foot .wrap { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 24px; }
 .foot b { display: block; color: var(--ink); margin-bottom: 8px; }
 .foot a { display: block; text-decoration: none; padding: 3px 0; }
@@ -72,7 +73,7 @@ h3 { font-size: 1.05rem; font-weight: 700; }
 @media (max-width: 600px) { .navbtn { display: none; } }
 
 /* Menu */
-.drawer { position: fixed; inset: 0; z-index: 50; display: flex; justify-content: flex-end; background: rgba(23,26,31,.35); opacity: 0; pointer-events: none; transition: opacity .2s; }
+.drawer { position: fixed; inset: 0; z-index: 50; display: flex; justify-content: flex-end; background: rgba(10,27,43,.35); opacity: 0; pointer-events: none; transition: opacity .2s; }
 .drawer.open { opacity: 1; pointer-events: auto; }
 .drawer nav { width: min(340px, 88vw); height: 100%; background: var(--bg); padding: 18px 20px 28px; display: flex; flex-direction: column; gap: 2px; overflow-y: auto; transform: translateX(24px); transition: transform .25s cubic-bezier(.2,.8,.2,1); }
 .drawer.open nav { transform: none; }
