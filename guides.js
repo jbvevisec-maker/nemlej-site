@@ -5,7 +5,7 @@ window.NEMLEJ_GUIDES = [
   "k": "Trailer",
   "t": "Hvilket kørekort skal du have til en trailer?",
   "d": "Se om dit almindelige kørekort B er nok til traileren, eller om du skal have B+ eller BE. Med regneeksempler og hvor du finder vægten på registreringsattesten.",
-  "i": "img/trailer.webp"
+  "i": "img/guide-trailer-kobling.webp"
  },
  {
   "s": "lej-minigraver.html",
@@ -19,7 +19,7 @@ window.NEMLEJ_GUIDES = [
   "k": "Mandskabsvogne",
   "t": "Lej en mandskabsvogn til holdet og værktøjet",
   "d": "Hvad er en mandskabsvogn, hvem bruger den, og hvad skal du spørge udlejeren om? Om pladser, varerum, trækkrog, kilometer og kørekort.",
-  "i": "img/varevogn.webp"
+  "i": "img/forside-maskinpark-poster.webp"
  },
  {
   "s": "afhentning-og-aflevering.html",
@@ -55,6 +55,34 @@ window.NEMLEJ_GUIDES = [
   "t": "Lej en gummiged eller minilæsser",
   "d": "Hvad kan en gummiged, hvilket tilbehør skal du have med, og hvordan får du den hjem? Det skal du vide, før du lejer en minilæsser.",
   "i": "img/gummiged-poster.webp"
+ },
+ {
+  "s": "koer-med-trailer.html",
+  "k": "Trailer",
+  "t": "Kør med trailer: fart, bakning og gode råd",
+  "d": "Hvor stærkt må du køre med trailer? Hvad er Tempo 100, og hvordan bakker du med en trailer? Gode råd til dig, der ikke kører med trailer til dagligt.",
+  "i": "img/guide-trailer-hjul.webp"
+ },
+ {
+  "s": "flyt-selv.html",
+  "k": "Flytning",
+  "t": "Flyt selv: tjekliste til flyttedagen",
+  "d": "Skal du flytte selv? Her er tjeklisten: trailer eller flyttebil, hvornår du skal booke, hvordan du pakker og læsser, og hvad du skal huske på dagen.",
+  "i": "img/guide-varevogne.webp"
+ },
+ {
+  "s": "haveaffald-paa-trailer.html",
+  "k": "Trailer",
+  "t": "Lej en trailer til haveaffald og genbrugspladsen",
+  "d": "Sådan lejer og læsser du en åben trailer til haveaffald, jord og storskrald, og det skal du tjekke om din kommunes genbrugsplads.",
+  "i": "img/guide-trailer-kasse.webp"
+ },
+ {
+  "s": "hvad-maa-du-selv-grave.html",
+  "k": "Maskiner",
+  "t": "Hvad må du selv grave med en lejet minigraver?",
+  "d": "Må du selv lave dræn, kloak, faskine eller grave til kabler? Her er, hvad du må som privatperson, og hvad der kræver en autoriseret kloakmester eller elinstallatør.",
+  "i": "img/guide-minigraver-skovl.webp"
  },
  {
   "s": "udlejningssystem.html",

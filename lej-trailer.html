@@ -51,7 +51,7 @@
   .art th { background: #faf9fc; font-size: 13.5px; color: var(--ink-3); }
   .art td:first-child { font-weight: 700; color: var(--ink); white-space: nowrap; }
   .art td { color: var(--ink-2); font-variant-numeric: tabular-nums; }
-  @media (max-width: 560px) { .art thead { display: none; } .art table, .art tbody, .art tr, .art td { display: block; } .art tr { padding: 14px 16px; border-bottom: 1px solid #efeef3; } .art tr:last-child { border-bottom: 0; } .art td { padding: 0; border: 0; font-size: 15.5px; } .art td:first-child { font-size: 17px; margin-bottom: 4px; } .art td:nth-child(3) { margin-top: 6px; font-size: 14.5px; color: var(--ink-3); } .art td:nth-child(3)::before { content: attr(data-l) ": "; font-weight: 700; } }
+  @media (max-width: 560px) { .art thead { display: none; } .art table, .art tbody, .art tr, .art td { display: block; } .art tr { padding: 14px 16px; border-bottom: 1px solid #efeef3; } .art tr:last-child { border-bottom: 0; } .art td { padding: 0; border: 0; font-size: 15.5px; } .art td:first-child { font-size: 17px; margin-bottom: 4px; } .art td:nth-child(3) { margin-top: 6px; font-size: 14.5px; color: var(--ink-3); } .art td:nth-child(3)::before, .art table.l2 td:nth-child(2)::before { content: attr(data-l) ": "; font-weight: 700; } .art table.l2 td:nth-child(3) { margin-top: 2px; font-size: 15.5px; color: var(--ink-2); } }
   .art .tip { border-left: 0; background: #faf9fc; border: 1px solid #e4e2ea; border-radius: 14px; padding: 16px 18px; }
   .art .tip p { margin: 0; font-size: 16px; }
   .art .calc { font-variant-numeric: tabular-nums; }
@@ -127,9 +127,9 @@
 <div class="tbl"><table>
 <thead><tr><th>Type</th><th>God til</th><th>Typisk kørekort</th></tr></thead>
 <tbody>
-<tr><td>Lukket trailer</td><td>Flytning, møbler, hvidevarer og varer, der skal holdes tørre.</td><td data-l="Typisk kørekort">B, ved de større også B+ eller BE</td></tr>
-<tr><td>Åben trailer</td><td>Haveaffald, jord, sten, brædder og ture til genbrugspladsen.</td><td data-l="Typisk kørekort">B</td></tr>
-<tr><td>Maskintrailer</td><td>Minigravere, minilæssere og tunge paller. Har ramper og øjer til at spænde fast i.</td><td data-l="Typisk kørekort">Ofte BE</td></tr>
+<tr><td>Lukket trailer</td><td data-l="God til">Flytning, møbler, hvidevarer og varer, der skal holdes tørre.</td><td data-l="Typisk kørekort">B, ved de større også B+ eller BE</td></tr>
+<tr><td>Åben trailer</td><td data-l="God til">Haveaffald, jord, sten, brædder og ture til genbrugspladsen.</td><td data-l="Typisk kørekort">B</td></tr>
+<tr><td>Maskintrailer</td><td data-l="God til">Minigravere, minilæssere og tunge paller. Har ramper og øjer til at spænde fast i.</td><td data-l="Typisk kørekort">Ofte BE</td></tr>
 </tbody></table></div>
 <p>Kørekortet afhænger af trailerens og bilens vægt, ikke af typen. Se <a href="koerekort-til-trailer.html">hvilket kørekort du skal have til en trailer</a>.</p>
 
