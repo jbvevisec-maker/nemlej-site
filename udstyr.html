@@ -125,6 +125,13 @@
   .steps li::before { content: counter(st); display: grid; place-items: center; height: 6px; border-radius: 3px; background: var(--line); font-size: 0; }
   .steps li.done, .steps li[aria-current] { color: var(--blue); }
   .steps li.done::before, .steps li[aria-current]::before { background: var(--blue); }
+  .lev { border: 0; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
+  .lev legend { font-size: 13px; font-weight: 700; color: var(--ink-2); margin-bottom: 6px; padding: 0; }
+  .lev label { display: grid; grid-template-columns: 18px 1fr auto; gap: 10px; align-items: start; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; cursor: pointer; }
+  .lev label:has(input:checked) { border-color: var(--blue); background: #f5f6ff; box-shadow: 0 0 0 1px var(--blue) inset; }
+  .lev input { width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--blue); }
+  .lev span { display: grid; gap: 1px; } .lev b { font-size: 15px; } .lev small { font-size: 13px; color: var(--ink-2); }
+  .lev em { font-style: normal; font-weight: 700; font-size: 14px; white-space: nowrap; }
   [hidden] { display: none !important; }
 
   .mbar { display: none; }
@@ -209,9 +216,14 @@
       <div id="s1">
         <div class="price"><b id="bp">245 kr.</b><span>pr. døgn</span></div>
         <div class="when" style="margin-top:14px">
-          <div><small>Afhent</small><b id="d1">Fre. 18. dec.</b><select id="t1" aria-label="Tidspunkt for afhentning"></select></div>
-          <div><small>Aflevér</small><b id="d2">Man. 21. dec.</b><select id="t2" aria-label="Tidspunkt for aflevering"></select></div>
+          <div><small id="l1">Afhent</small><b id="d1">Fre. 18. dec.</b><select id="t1" aria-label="Tidspunkt for afhentning"></select></div>
+          <div><small id="l2">Aflevér</small><b id="d2">Man. 21. dec.</b><select id="t2" aria-label="Tidspunkt for aflevering"></select></div>
         </div>
+        <fieldset class="lev" id="levbox" hidden>
+          <legend>Afhentning eller levering</legend>
+          <label><input type="radio" name="lev" value="selv" checked><span><b>Hent selv</b><small id="levselv">Hos udlejeren</small></span><em>0 kr.</em></label>
+          <label><input type="radio" name="lev" value="lev"><span><b>Levering og afhentning</b><small id="levtxt"></small></span><em id="levpris"></em></label>
+        </fieldset>
         <div class="sum" id="sum" style="margin-top:14px"></div>
         <button class="btn" type="button" id="go" style="margin-top:16px">Fortsæt</button>
         <p class="free" style="margin-top:10px">Det koster ikke noget at booke. Du betaler hos udlejeren.</p>
@@ -224,6 +236,7 @@
         <label>Navn<input type="text" name="navn" autocomplete="name" required></label>
         <label>Telefon<input type="tel" name="tlf" autocomplete="tel" inputmode="tel" required></label>
         <label>Mail<input type="email" name="mail" autocomplete="email" required></label>
+        <label id="adrw" hidden>Leveringsadresse<input type="text" name="adr" autocomplete="street-address" placeholder="Vej og nummer, postnr. og by"></label>
         <label>Besked til udlejeren <span style="font-weight:500;color:var(--ink-3)">(valgfri)</span><textarea name="besked" rows="3" placeholder="Fx spørgsmål om levering eller tilbehør"></textarea></label>
         <label class="chk"><input type="checkbox" required><span id="lic">Jeg har det kørekort, der skal til</span></label>
         <button class="btn" type="submit">Send booking til udlejeren</button>
@@ -297,6 +310,7 @@
   $('av').textContent = it.w.slice(-1);
   $('own').textContent = it.w;
   $('ownp').textContent = 'Afhentning i ' + it.l + '. Åbent hverdage 7 til 17 og lørdag 8 til 12.';
+  if (it.lev) $('ownp').textContent += it.lev.tur ? ` Kan også levere: ${kr(it.lev.tur)} pr. tur inden for ${it.lev.km} km.` : ' Kan også levere. Prisen aftales med udlejeren.';
   $('bp').textContent = kr(it.p);
   const lic = (it.spec.find(s => s[0] === 'Kørekort') || [])[1];
   $('lic').textContent = lic && lic !== 'Ingen krav' ? 'Jeg har kørekort ' + lic : 'Jeg har læst udlejerens vilkår';
@@ -319,6 +333,14 @@
     if (n >= 7) { const w = Math.floor(n / 7), r = n % 7; const rows = [[w + (w > 1 ? ' uger' : ' uge'), w * it.uge]]; if (r) rows.push([r + (r > 1 ? ' døgn' : ' døgn'), Math.min(r * it.p, it.uge)]); return rows; }
     return [[n + ' døgn × ' + kr(it.p), n * it.p]];
   }
+  const levOn = () => !!it.lev && document.querySelector('input[name=lev]:checked').value === 'lev';
+  if (it.lev) {
+    $('levbox').hidden = false;
+    $('levselv').textContent = 'Hos ' + it.w + ' i ' + it.l;
+    $('levtxt').textContent = it.lev.tur ? `${kr(it.lev.tur)} pr. tur inden for ${it.lev.km} km. Længere væk giver udlejeren en pris.` : 'Udlejeren giver dig en pris, når de har set adressen.';
+    $('levpris').textContent = it.lev.tur ? kr(2 * it.lev.tur) : 'Aftales';
+    $('levbox').addEventListener('change', () => draw());
+  }
   function draw() {
     let h = ['ma', 'ti', 'on', 'to', 'fr', 'lø', 'sø'].map(d => `<span class="h">${d}</span>`).join('');
     for (let d = 0; d < DAYS; d++) {
@@ -330,9 +352,12 @@
     }
     $('cal').innerHTML = h;
     $('d1').textContent = lbl(s); $('d2').textContent = pick === null ? lbl(e) : 'Vælg dato';
-    const rows = price(), tot = rows.reduce((a, r) => a + r[1], 0);
-    $('sum').innerHTML = rows.map(r => `<div><span>${r[0]}</span><span>${kr(r[1])}</span></div>`).join('') +
-      `<div class="tot"><span>I alt</span><span>${kr(tot)}</span></div><div class="dim"><span>Depositum ved afhentning</span><span>${kr(it.dep)}</span></div>`;
+    const rows = price(), lev = levOn();
+    if (lev && it.lev.tur) rows.push(['Levering', it.lev.tur], ['Afhentning', it.lev.tur]);
+    const tot = rows.reduce((a, r) => a + r[1], 0);
+    $('l1').textContent = lev ? 'Levering' : 'Afhent'; $('l2').textContent = lev ? 'Afhentning' : 'Aflevér';
+    $('sum').innerHTML = rows.map(r => `<div><span>${r[0]}</span><span>${kr(r[1])}</span></div>`).join('') + (lev && it.lev.aftales ? '<div><span>Levering og afhentning</span><span>Aftales</span></div>' : '') +
+      `<div class="tot"><span>I alt</span><span>${kr(tot)}</span></div><div class="dim"><span>Depositum${lev ? '' : ' ved afhentning'}</span><span>${kr(it.dep)}</span></div>`;
     $('go').disabled = pick !== null; $('go').style.opacity = pick !== null ? .5 : 1;
     $('mb').textContent = kr(tot); $('ms').textContent = lbl(s).toLowerCase() + ' til ' + lbl(e).toLowerCase();
     return tot;
@@ -347,14 +372,15 @@
   });
   $('go').addEventListener('click', () => {
     const tot = draw();
-    $('recap').innerHTML = `<b>${it.t}</b><br>${lbl(s)} ${$('t1').value} til ${lbl(e).toLowerCase()} ${$('t2').value}<br>I alt ${kr(tot)} hos ${it.w}`;
+    $('recap').innerHTML = `<b>${it.t}</b><br>${lbl(s)} ${$('t1').value} til ${lbl(e).toLowerCase()} ${$('t2').value}<br>${levOn() ? 'Levering og afhentning' : 'Du henter selv'}<br>I alt ${kr(tot)}${levOn() && it.lev.aftales ? ' plus levering' : ''} hos ${it.w}`;
+    $('adrw').hidden = !levOn(); $('s2').adr.required = levOn();
     $('s1').hidden = true; $('s2').hidden = false; $('s2').querySelector('input').focus(); step(1);
   });
   const step = n => [...$('steps').children].forEach((li, i) => { li.classList.toggle('done', i < n); if (i === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); });
   $('back').addEventListener('click', () => { $('s2').hidden = true; $('s1').hidden = false; step(0); });
   $('s2').addEventListener('submit', ev => {
     ev.preventDefault();
-    $('donep').textContent = `${it.w} får din booking og bekræfter den. Du får lejeaftalen på ${ev.target.mail.value}.`;
+    $('donep').textContent = `${it.w} får din booking og bekræfter den${levOn() && it.lev.aftales ? ' med en pris på levering' : ''}. Du får lejeaftalen på ${ev.target.mail.value}.`;
     $('s2').hidden = true; $('s3').hidden = false; step(2); $('steps').lastElementChild.classList.add('done');
   });
   $('again').addEventListener('click', () => { $('s2').reset(); $('s3').hidden = true; $('s1').hidden = false; $('steps').lastElementChild.classList.remove('done'); step(0); });

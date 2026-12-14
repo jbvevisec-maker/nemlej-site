@@ -169,19 +169,20 @@
     const types = single ? '' : `<nav class="types" aria-label="Typer">${kat.subs.map(s => `<a href="${kHref}&t=${s.id}"${s === sub ? ' aria-current="page"' : ''}>${s.t}</a>`).join('')}</nav>`;
     $('main').innerHTML = `<section class="b" id="liste" aria-labelledby="h-liste">
       ${types}
-      <div class="bar"><b id="h-liste"></b><div class="ctl"><label class="tog"><input type="checkbox" id="kun">Kun ledige nu</label><select id="sort" aria-label="Sortér"><option value="km">Nærmest først</option><option value="p">Billigst først</option></select></div></div>
+      <div class="bar"><b id="h-liste"></b><div class="ctl"><label class="tog"><input type="checkbox" id="kun">Kun ledige nu</label>${inSub(sub).some(i => i.lev) ? '<label class="tog"><input type="checkbox" id="levf">Kan leveres</label>' : ''}<select id="sort" aria-label="Sortér"><option value="km">Nærmest først</option><option value="p">Billigst først</option></select></div></div>
       <div class="grid" id="grid"></div>
     </section>` + godt + map;
     const draw = () => {
       let r = inSub(sub).slice();
       if ($('kun').checked) r = r.filter(ledig);
+      if ($('levf') && $('levf').checked) r = r.filter(i => i.lev);
       r.sort($('sort').value === 'p' ? (a, b) => a.p - b.p : (a, b) => km(a) - km(b));
       $('h-liste').textContent = `${r.length} ${r.length === 1 ? 'resultat' : 'resultater'} nær Odense`;
       $('grid').innerHTML = r.length ? r.map(i => `<a class="pc" href="udstyr.html?id=${i.id}"><img src="img/${i.img}.webp" alt="${i.t}" loading="lazy"><div class="in"><h3>${i.t}</h3><span class="loc">${i.w} · ${i.l} · ${i.km} km</span><div class="row"><span class="ok${i.later ? ' later' : ''}">${i.s}</span>${i.x ? `<span class="deal">${i.x}</span>` : ''}</div><div class="bot"><span class="p">${kr(i.p)} <small>pr. døgn</small></span><span class="vis">Vælg ${arrow}</span></div></div></a>`).join('')
         : `<div class="empty" style="grid-column:1/-1">Intet er ledigt lige nu. <a class="link" href="#" id="vis">Vis alle</a></div>`;
       const v = $('vis'); if (v) v.onclick = e => { e.preventDefault(); $('kun').checked = false; draw(); };
     };
-    $('kun').onchange = draw; $('sort').onchange = draw; draw();
+    $('kun').onchange = draw; $('sort').onchange = draw; if ($('levf')) $('levf').onchange = draw; draw();
   }
 }
 </script>
