@@ -82,3 +82,9 @@ h3 { font-size: 1.05rem; font-weight: 700; }
 .drawer a { text-decoration: none; font-weight: 700; font-size: 17px; padding: 10px 0; border-bottom: 1px solid #eef1f5; }
 .drawer a:hover { color: var(--blue); }
 @media (prefers-reduced-motion: reduce) { .drawer, .drawer nav { transition: none; } }
+
+/* Kategorier i toppen (desktop) */
+.hnav { display: none; margin-right: auto; gap: 4px; }
+.hnav a { text-decoration: none; font-weight: 600; font-size: 15px; color: var(--ink-2); padding: 8px 12px; border-radius: 8px; }
+.hnav a:hover, .hnav a[aria-current="page"] { color: var(--blue); background: var(--sky); }
+@media (min-width: 1100px) { .hnav { display: flex; } .top .logo:has(+ .hnav) { margin-right: 18px; } }

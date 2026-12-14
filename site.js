@@ -1,5 +1,10 @@
 // Fælles: menuen i toppen
 {
+  const logo = document.querySelector('.top .logo');
+  if (logo && !document.querySelector('.hnav') && !location.pathname.endsWith('logoer.html')) {
+    const here = new URLSearchParams(location.search).get('kat');
+    logo.insertAdjacentHTML('afterend', `<nav class="hnav" aria-label="Kategorier">${['Trailere', 'Varevogne', 'Mandskabsvogne', 'Maskiner'].map(k => `<a href="kort.html?kat=${k}"${here === k ? ' aria-current="page"' : ''}>${k}</a>`).join('')}<a href="udlejere.html"${location.pathname.endsWith('udlejere.html') ? ' aria-current="page"' : ''}>For udlejere</a></nav>`);
+  }
   const btn = [...document.querySelectorAll('.top .hbtn')].find(b => b.textContent.trim() === 'Menu');
   if (btn) {
     const d = document.createElement('div');
