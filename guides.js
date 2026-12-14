@@ -1,0 +1,82 @@
+// Guides på Nemlej (genereret)
+window.NEMLEJ_GUIDES = [
+ {
+  "s": "koerekort-til-trailer.html",
+  "k": "Trailer",
+  "t": "Hvilket kørekort skal du have til en trailer?",
+  "d": "Se om dit almindelige kørekort B er nok til traileren, eller om du skal have B+ eller BE. Med regneeksempler og hvor du finder vægten på registreringsattesten.",
+  "i": "img/trailer.webp"
+ },
+ {
+  "s": "lej-minigraver.html",
+  "k": "Maskiner",
+  "t": "Lej en minigraver: det skal du vide før du graver",
+  "d": "Sådan vælger du størrelse og skovle, får minigraveren hjem og laver en graveforespørgsel i LER, før du graver. Plus hvad du skal tjekke ved afhentning.",
+  "i": "img/minigraver-poster.webp"
+ },
+ {
+  "s": "lej-mandskabsvogn.html",
+  "k": "Mandskabsvogne",
+  "t": "Lej en mandskabsvogn til holdet og værktøjet",
+  "d": "Hvad er en mandskabsvogn, hvem bruger den, og hvad skal du spørge udlejeren om? Om pladser, varerum, trækkrog, kilometer og kørekort.",
+  "i": "img/varevogn.webp"
+ },
+ {
+  "s": "afhentning-og-aflevering.html",
+  "k": "Tjekliste",
+  "t": "Tjekliste til når du henter og afleverer lejet udstyr",
+  "d": "Det skal du tjekke, før du kører fra udlejeren, og når du afleverer igen. En tjekliste til trailere, varevogne, mandskabsvogne og maskiner.",
+  "i": "img/udlejning.webp"
+ },
+ {
+  "s": "udlejningssystem.html",
+  "k": "For udlejere",
+  "t": "Udlejningssystem til maskiner, trailere og biler",
+  "d": "Booking på hjemmesiden, ledighed, lejekontrakt, udlevering, levering og faktura.",
+  "i": "img/guide/udlejningssystem-1.webp"
+ },
+ {
+  "s": "guide-booking-paa-hjemmesiden.html",
+  "k": "Guide · video",
+  "t": "Lad kunderne booke en maskine på jeres hjemmeside",
+  "d": "Slå booking til, så kunderne selv ser ledighed og pris.",
+  "i": "img/guide/booking-hjemmeside-poster.webp"
+ },
+ {
+  "s": "guide-hurtig-booking.html",
+  "k": "Guide · video",
+  "t": "Book en lejemaskine, mens kunden er i telefonen",
+  "d": "Find kunden, vælg periode og maskine, send ordre eller tilbud.",
+  "i": "img/guide/hurtig-booking-poster.webp"
+ },
+ {
+  "s": "guide-tilbud-paa-leje.html",
+  "k": "Guide · video",
+  "t": "Send et lejetilbud, som kunden accepterer fra mailen",
+  "d": "Maskinen bookes først, når kunden accepterer.",
+  "i": "img/guide/tilbud-paa-leje-poster.webp"
+ },
+ {
+  "s": "guide-levering-og-afhentning.html",
+  "k": "Guide · video",
+  "t": "Levering og afhentning med chaufføren",
+  "d": "Målerstand, billeder og underskrift i appen.",
+  "i": "img/guide/levering-afhentning-poster.webp"
+ },
+ {
+  "s": "guide-maskiner-uden-tracker.html",
+  "k": "Guide · video",
+  "t": "Lej maskiner ud uden tracker",
+  "d": "Opret maskinen, sæt QR-mærke på og afregn efter målerstand.",
+  "i": "img/guide/uden-tracker-poster.webp"
+ }
+];
+window.NEMLEJ_GUIDES_RENDER = () => {
+  document.querySelectorAll('.gcards').forEach(el => {
+    const skip = el.dataset.rel, only = el.dataset.only, max = +(el.dataset.max || 99);
+    const list = NEMLEJ_GUIDES.filter(g => g.s !== skip && (!only || only.split(',').includes(g.s))).slice(0, max);
+    el.innerHTML = list.map(g => `<a class="gcard" href="${g.s}"><img src="${g.i}" alt="" loading="lazy"><span class="in"><span class="k">${g.k}</span><h3>${g.t}</h3><p>${g.d}</p></span></a>`).join('');
+  });
+  const v = document.getElementById('vid');
+  if (v) document.querySelectorAll('.chap button').forEach(b => b.addEventListener('click', () => { v.currentTime = +b.dataset.t; v.play(); v.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' }); }));
+};

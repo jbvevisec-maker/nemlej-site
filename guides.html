@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Guides: lej trailer, varevogn og minigraver | Nemlej</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 48%27%3E%3Crect x=%275%27 y=%279%27 width=%2738%27 height=%2734%27 rx=%277%27 fill=%27%234f46e5%27/%3E%3Crect x=%275%27 y=%279%27 width=%2738%27 height=%2710%27 rx=%275%27 fill=%27%234338ca%27/%3E%3Cpath d=%27M14 5v8M34 5v8%27 stroke=%27%230a1b2b%27 stroke-width=%273.5%27 stroke-linecap=%27round%27/%3E%3Cpath d=%27m15.5 30 6 6 11-12%27 fill=%27none%27 stroke=%27%23fff%27 stroke-width=%274%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<meta name="description" content="Guides til at leje trailere, varevogne, mandskabsvogne og minigravere: kørekort, graveforespørgsel, tjekliste ved afhentning og meget mere.">
+<link rel="canonical" href="https://nemlej.dk/guides.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Guides: lej trailer, varevogn og minigraver | Nemlej">
+<meta property="og:description" content="Guides til at leje trailere, varevogne, mandskabsvogne og minigravere: kørekort, graveforespørgsel, tjekliste ved afhentning og meget mere.">
+<meta property="og:image" content="https://nemlej.dk/img/forside-maskinpark-poster.webp">
+<meta property="og:locale" content="da_DK">
+<link rel="stylesheet" href="v2.css">
+<style>
+  .ahero { padding: 20px 0 44px; }
+  .crumbs { font-size: 14px; color: #cfd8e3; display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+  .crumbs a { color: #fff; text-decoration: none; font-weight: 600; }
+  .ahero .g { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,.85fr); gap: 36px; align-items: center; }
+  .ahero .kick { color: #a5b4fc; font-weight: 700; font-size: 14.5px; margin: 0 0 8px; }
+  .ahero h1 { font-size: clamp(1.9rem, 3.8vw, 2.8rem); letter-spacing: -.025em; line-height: 1.08; }
+  .ahero .dek { margin: 14px 0 0; color: #cfd8e3; font-size: 18px; line-height: 1.55; max-width: 56ch; }
+  .ahero .meta { margin: 16px 0 0; font-size: 14px; color: #9fb0c3; }
+  .ahero .pic { border-radius: 18px; overflow: hidden; aspect-ratio: 4/3; background: #13263a; }
+  .ahero .pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  @media (max-width: 820px) { .ahero .g { grid-template-columns: 1fr; gap: 22px; } .ahero .pic { aspect-ratio: 16/9; } }
+
+  .alayout { display: grid; grid-template-columns: minmax(0, 720px) minmax(0, 280px); gap: 32px; justify-content: center; margin-top: 28px; align-items: start; }
+  @media (max-width: 1040px) { .alayout { grid-template-columns: minmax(0, 720px); } .aside { display: none; } }
+  .art { background: var(--bg); border: 1px solid #e4e2ea; border-radius: 20px; padding: 36px 44px 40px; }
+  @media (max-width: 700px) { .art { padding: 24px 18px 28px; border-radius: 16px; } }
+  .art > * + * { margin-top: 16px; }
+  .art h2 { font-size: 1.45rem; letter-spacing: -.015em; margin-top: 34px; scroll-margin-top: 16px; }
+  .art h3 { font-size: 1.1rem; margin-top: 22px; }
+  .art p, .art li { font-size: 17px; line-height: 1.7; color: var(--ink-2); }
+  .art p b, .art li b { color: var(--ink); }
+  .art ul, .art ol { padding-left: 22px; } .art li + li { margin-top: 6px; }
+  .art a:not(.btn) { color: var(--blue); font-weight: 600; text-underline-offset: 3px; }
+  .art .short { background: var(--sky); border-radius: 14px; padding: 18px 20px; }
+  .art .short p { margin: 0; color: var(--ink); font-size: 17px; }
+  .art .short b:first-child { display: block; font-size: 13.5px; color: #3730a3; margin-bottom: 4px; }
+  .art figure { margin: 26px 0 0; }
+  .art figure img, .art figure video { width: 100%; display: block; border-radius: 14px; border: 1px solid #e4e2ea; background: #f2f1f6; }
+  .art figcaption { margin-top: 8px; font-size: 14px; color: var(--ink-3); }
+  .art .tbl { overflow-x: auto; border: 1px solid #e4e2ea; border-radius: 14px; }
+  .art table { width: 100%; border-collapse: collapse; font-size: 15.5px; }
+  .art th, .art td { text-align: left; padding: 12px 14px; border-bottom: 1px solid #efeef3; vertical-align: top; }
+  .art tr:last-child td { border-bottom: 0; }
+  .art th { background: #faf9fc; font-size: 13.5px; color: var(--ink-3); }
+  .art td:first-child { font-weight: 700; color: var(--ink); white-space: nowrap; }
+  .art td { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  @media (max-width: 560px) { .art thead { display: none; } .art table, .art tbody, .art tr, .art td { display: block; } .art tr { padding: 14px 16px; border-bottom: 1px solid #efeef3; } .art tr:last-child { border-bottom: 0; } .art td { padding: 0; border: 0; font-size: 15.5px; } .art td:first-child { font-size: 17px; margin-bottom: 4px; } .art td:nth-child(3) { margin-top: 6px; font-size: 14.5px; color: var(--ink-3); } .art td:nth-child(3)::before { content: "Typisk: "; font-weight: 700; } }
+  .art .tip { border-left: 0; background: #faf9fc; border: 1px solid #e4e2ea; border-radius: 14px; padding: 16px 18px; }
+  .art .tip p { margin: 0; font-size: 16px; }
+  .art .calc { font-variant-numeric: tabular-nums; }
+  .art .cta { background: #0a1b2b; color: #fff; border-radius: 16px; padding: 22px 24px; display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: center; justify-content: space-between; margin-top: 30px; }
+  .art .cta b { font-size: 18px; } .art .cta span { display: block; color: #cfd8e3; font-size: 15px; margin-top: 2px; }
+  .art .cta .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  .art .src { font-size: 14px; color: var(--ink-3); border-top: 1px solid #efeef3; padding-top: 16px; margin-top: 30px; }
+  .art .src a { font-weight: 500; }
+  .faq { margin-top: 34px; }
+  .faq details { border: 1px solid #e4e2ea; border-radius: 12px; background: var(--bg); }
+  .faq details + details { margin-top: 8px; }
+  .faq summary { cursor: pointer; list-style: none; padding: 14px 16px; font-weight: 700; display: flex; justify-content: space-between; gap: 12px; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; color: var(--blue); font-size: 22px; line-height: 1; }
+  .faq details[open] summary::after { content: "−"; }
+  .faq details p { margin: 0; padding: 0 16px 16px; font-size: 16px; }
+  .chap { list-style: none; padding: 0 !important; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 6px 18px; }
+  .chap li { font-size: 15px !important; margin: 0 !important; } .chap button { border: 0; background: none; padding: 0; font: inherit; color: var(--blue); font-weight: 700; cursor: pointer; font-variant-numeric: tabular-nums; margin-right: 6px; }
+  @media (max-width: 560px) { .chap { grid-template-columns: 1fr; } }
+
+  .aside { position: sticky; top: 16px; display: grid; gap: 14px; }
+  .aside .box { background: var(--bg); border: 1px solid #e4e2ea; border-radius: 16px; padding: 18px; }
+  .aside b { display: block; font-size: 13px; color: var(--ink-3); margin-bottom: 8px; }
+  .aside nav a { display: block; text-decoration: none; color: var(--ink-2); font-size: 14.5px; padding: 5px 0; }
+  .aside nav a:hover { color: var(--blue); }
+  .aside .dark { background: #0a1b2b; color: #fff; border: 0; }
+  .aside .dark b { color: #a5b4fc; } .aside .dark p { margin: 0 0 12px; color: #cfd8e3; font-size: 15px; }
+  .aside .dark .btn { width: 100%; }
+
+  .rel { margin-top: 40px; }
+  .rel h2 { font-size: 1.35rem; margin-bottom: 14px; }
+  .gcards { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
+  .gcard { display: flex; flex-direction: column; background: var(--bg); border: 1px solid #e4e2ea; border-radius: 16px; overflow: hidden; text-decoration: none; color: var(--ink); transition: transform .15s ease-out, box-shadow .2s; }
+  .gcard:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+  .gcard:active { transform: scale(.985); }
+  .gcard img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; background: #f2f1f6; }
+  .gcard .in { padding: 14px 16px 16px; display: grid; gap: 6px; }
+  .gcard .k { font-size: 12.5px; font-weight: 700; color: var(--blue); }
+  .gcard h3 { font-size: 1.05rem; line-height: 1.3; }
+  .gcard p { margin: 0; font-size: 14.5px; color: var(--ink-2); }
+  @media (max-width: 900px) { .gcards { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .gcards { grid-template-columns: 1fr; } .gcard { flex-direction: row; } .gcard img { width: 112px; aspect-ratio: auto; height: auto; flex: none; } .gcard .in { padding: 12px 14px; } .gcard p { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .gcard { transition: none; } .gcard:hover, .gcard:active { transform: none; } }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Guides til at leje trailere, biler og maskiner", "url": "https://nemlej.dk/guides.html", "inLanguage": "da-DK", "publisher": {"@type": "Organization", "name": "Nemlej", "url": "https://nemlej.dk/", "parentOrganization": {"@type": "Organization", "name": "Vevisec ApS", "vatID": "DK42668524"}}, "hasPart": [{"@type": "Article", "headline": "Hvilket kørekort skal du have til en trailer?", "url": "https://nemlej.dk/koerekort-til-trailer.html"}, {"@type": "Article", "headline": "Lej en minigraver: det skal du vide før du graver", "url": "https://nemlej.dk/lej-minigraver.html"}, {"@type": "Article", "headline": "Lej en mandskabsvogn til holdet og værktøjet", "url": "https://nemlej.dk/lej-mandskabsvogn.html"}, {"@type": "Article", "headline": "Tjekliste til når du henter og afleverer lejet udstyr", "url": "https://nemlej.dk/afhentning-og-aflevering.html"}, {"@type": "Article", "headline": "Udlejningssystem til maskiner, trailere og biler", "url": "https://nemlej.dk/udlejningssystem.html"}, {"@type": "Article", "headline": "Lad kunderne booke en maskine på jeres hjemmeside", "url": "https://nemlej.dk/guide-booking-paa-hjemmesiden.html"}, {"@type": "Article", "headline": "Book en lejemaskine, mens kunden er i telefonen", "url": "https://nemlej.dk/guide-hurtig-booking.html"}, {"@type": "Article", "headline": "Send et lejetilbud, som kunden accepterer fra mailen", "url": "https://nemlej.dk/guide-tilbud-paa-leje.html"}, {"@type": "Article", "headline": "Levering og afhentning med chaufføren", "url": "https://nemlej.dk/guide-levering-og-afhentning.html"}, {"@type": "Article", "headline": "Lej maskiner ud uden tracker", "url": "https://nemlej.dk/guide-maskiner-uden-tracker.html"}]}</script>
+</head>
+<body>
+<div class="note">Testside under opbygning · udlejere, priser og billeder er eksempler</div>
+
+<header class="top"><div class="wrap">
+  <a class="logo" href="/" aria-label="Nemlej forside"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="38" height="34" rx="7" fill="#4f46e5"/><rect x="5" y="9" width="38" height="10" rx="5" fill="#4338ca"/><path d="M14 5v8M34 5v8" stroke="#0a1b2b" stroke-width="3.5" stroke-linecap="round"/><path d="m15.5 30 6 6 11-12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lw">nemlej</span></a>
+  <a class="hbtn" href="udlejere.html#login"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="9" r="3.5"/><path d="M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5"/></svg><span class="t">Log ind</span></a>
+  <button class="hbtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="t">Menu</span></button>
+</div></header>
+
+<section class="ahero blue-top"><div class="wrap">
+  <nav class="crumbs" aria-label="Brødkrummer"><a href="/">Forside</a><span>›</span><span>Guides</span></nav>
+  <h1>Godt at vide, før du lejer</h1>
+  <p class="dek">Kørekort, ledninger i jorden og hvad du skal tjekke ved afhentning. Korte guides til at leje trailere, biler og maskiner.</p>
+</div></section>
+
+<main class="wrap">
+  <section class="rel" aria-labelledby="h-lejer"><h2 id="h-lejer">Til dig, der skal leje</h2><div class="gcards" data-only="koerekort-til-trailer.html,lej-minigraver.html,lej-mandskabsvogn.html,afhentning-og-aflevering.html"></div></section>
+  <section class="rel" aria-labelledby="h-udl"><h2 id="h-udl">Til udlejere</h2><div class="gcards" data-only="udlejningssystem.html,guide-booking-paa-hjemmesiden.html,guide-hurtig-booking.html,guide-tilbud-paa-leje.html,guide-levering-og-afhentning.html,guide-maskiner-uden-tracker.html"></div></section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <div><b>Lej</b><a href="kategori.html?k=trailere">Trailere</a><a href="kategori.html?k=varevogne">Varevogne</a><a href="kategori.html?k=mandskabsvogne">Mandskabsvogne</a><a href="kategori.html?k=maskiner">Maskiner</a><a href="kort.html">Alt på kortet</a></div>
+  <div><b>Udlejere</b><a href="udlejere.html">Kom på Nemlej</a><a href="udlejningssystem.html">Udlejningssystemet og guides</a><a href="udlejere.html#login">Log ind</a></div>
+  <div><b>Nemlej</b><a href="udlejere.html#saadan">Sådan virker det</a><a href="sortering.html">Sådan sorterer vi</a><a href="vilkaar.html">Vilkår for brug</a><a href="privatliv.html">Privatlivspolitik</a><a href="cookies.html">Cookiepolitik</a><a href="https://nemtrack.dk/kontakt/">Kontakt</a></div>
+  <div><b>Drives af</b>Vevisec ApS<br>CVR 42668524<br>Lumbyvej 11B st. th., 5000 Odense C</div>
+</div></footer>
+
+<script src="site.js"></script>
+<script src="guides.js"></script>
+<script>NEMLEJ_GUIDES_RENDER();</script>
+</body>
+</html>
