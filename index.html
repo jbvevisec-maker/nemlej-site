@@ -30,8 +30,15 @@
   .owners b { font-size: 15px; font-weight: 800; letter-spacing: -.01em; color: var(--ink-2); }
   .owners small { margin-left: auto; font-size: 13.5px; color: var(--ink-3); }
 
-  section.b { margin-top: 56px; }
-  .hd { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+  section.b { margin-top: 24px; padding: 32px 36px 36px; border-radius: 20px; background: var(--bg); border: 1px solid #e7e9f5; }
+  section.b.alt { background: var(--band); border-color: transparent; }
+  section.b.bare { padding: 0; border: 0; background: none; }
+  main.wrap > section.b:first-child { margin-top: 32px; }
+  .hd .lead { margin: 4px 0 0; color: var(--ink-2); font-size: 15.5px; }
+  .hd { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+  section.b:not(.alt) .card, section.b:not(.alt) .help > div { border: 1px solid #e7e9f5; }
+  section.b:not(.alt) .help > div { background: var(--page); box-shadow: none; }
+  @media (max-width: 700px) { section.b { padding: 22px 16px 24px; border-radius: 16px; margin-top: 16px; } .hd { flex-wrap: wrap; align-items: start; } .hd .lead { font-size: 14.5px; } }
   .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; margin-bottom: 20px; }
   .tabs button { flex: none; border: 0; background: none; padding: 12px 18px; font-weight: 700; font-size: 15.5px; color: var(--ink); cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap; }
   .tabs button[aria-selected="true"] { color: var(--blue); border-bottom-color: var(--blue); }
@@ -99,8 +106,8 @@
   .kat small { color: var(--ink-2); font-size: 14px; }
   .kat .ch { margin-left: auto; flex: none; color: var(--ink-3); }
   @media (max-width: 900px) { .kats { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 560px) { .kats { grid-template-columns: 1fr; gap: 8px; } }
-  .udl { margin-top: 56px; display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,.8fr); gap: 32px; align-items: center; background: linear-gradient(135deg, #4338ca 0%, #4f46e5 55%, #6366f1 100%); color: #fff; border-radius: 18px; padding: 36px 40px; }
+  @media (max-width: 560px) { .kats { grid-template-columns: 1fr 1fr; gap: 8px; } .kat { flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px; } .kat .ki { width: 40px; height: 40px; } .kat .ki svg { width: 24px; height: 24px; } .kat b { font-size: 15px; } .kat small { font-size: 12.5px; line-height: 1.3; display: block; } .kat .ch { display: none; } }
+  .udl { margin-top: 24px; display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,.8fr); gap: 32px; align-items: center; background: linear-gradient(135deg, #4338ca 0%, #4f46e5 55%, #6366f1 100%); color: #fff; border-radius: 18px; padding: 36px 40px; }
   .udl h2 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); }
   .udl p { margin: 10px 0 20px; color: #e0e7ff; font-size: 17px; max-width: 48ch; }
   .udl .cta { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -159,8 +166,8 @@
 </section>
 
 <main class="wrap">
-  <section class="b" aria-labelledby="h-kat">
-    <div class="hd"><h2 id="h-kat">Hvad skal du leje?</h2></div>
+  <section class="b alt" aria-labelledby="h-kat">
+    <div class="hd"><div><h2 id="h-kat">Hvad skal du leje?</h2><p class="lead">Vælg en kategori, og se hvad der er ledigt nær dig</p></div></div>
     <div class="kats">
       <a class="kat" href="kort.html?kat=Trailere"><span class="ki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="6.5" width="14" height="9" rx="1.5"/><circle cx="8" cy="17.5" r="2"/><path d="M15.5 13.5h5"/><circle cx="21.5" cy="13.5" r="1"/></svg></span><span><b>Trailere</b><small>Lukkede, åbne og maskintrailere</small></span><svg class="ch" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 6 6 6-6 6"/></svg></a>
       <a class="kat" href="kort.html?kat=Varevogne"><span class="ki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5h11v10H2z"/><path d="M13 9.5h4.2l3.3 3.5v3.5H13z"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></svg></span><span><b>Varevogne</b><small>Flyttebiler og kassevogne</small></span><svg class="ch" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 6 6 6-6 6"/></svg></a>
@@ -172,7 +179,7 @@
   </section>
 
   <section class="b" aria-labelledby="h-led">
-    <div class="hd"><h2 id="h-led">Ledigt i weekenden nær dig</h2><a class="link" href="kort.html">Se alt på kortet <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <div class="hd"><div><h2 id="h-led">Ledigt i weekenden nær dig</h2><p class="lead">Udstyr, der er ledigt fra fredag til søndag</p></div><a class="link" href="kort.html">Se alt på kortet <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     <div class="tabs" role="tablist" id="tabs"></div>
     <div class="rail">
       <div class="cards" id="cards"></div>
@@ -181,7 +188,7 @@
     </div>
   </section>
 
-  <section class="b">
+  <section class="b bare">
     <div class="mapcard">
       <div class="txt">
         <h2>Find det på kortet</h2>
@@ -212,7 +219,7 @@
   </section>
 
   <section class="b" aria-labelledby="h-use">
-    <div class="hd"><h2 id="h-use">Lej til opgaven</h2></div>
+    <div class="hd"><div><h2 id="h-use">Lej til opgaven</h2><p class="lead">Ikke sikker på, hvad du skal bruge? Start med opgaven</p></div></div>
     <div class="uses">
       <a class="use" href="kort.html?kat=Trailere"><img src="img/trailer.webp" alt="Lukket trailer"><div><b>Flytning</b><small>Trailere og varevogne</small></div></a>
       <a class="use" href="kort.html?kat=Maskiner"><img src="img/minigraver-poster.webp" alt="Minigraver"><div><b>Have og grund</b><small>Minigravere og fræsere</small></div></a>
@@ -221,8 +228,8 @@
     </div>
   </section>
 
-  <section class="b" aria-labelledby="h-how">
-    <div class="hd"><h2 id="h-how">Sådan lejer du</h2></div>
+  <section class="b alt" aria-labelledby="h-how">
+    <div class="hd"><div><h2 id="h-how">Sådan lejer du</h2><p class="lead">Du finder udstyret her og booker direkte hos udlejeren</p></div></div>
     <div class="how">
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><h3>Søg og sammenlign</h3><p>Se priser og ledighed hos flere udlejere på én gang.</p></div>
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><h3>Send en booking</h3><p>Den går direkte til udlejeren. Det koster ikke noget at booke.</p></div>
@@ -230,7 +237,7 @@
     </div>
   </section>
   <section class="b" aria-labelledby="h-help">
-    <div class="hd"><h2 id="h-help">Brug for hjælp?</h2></div>
+    <div class="hd"><div><h2 id="h-help">Brug for hjælp?</h2><p class="lead">Find svar selv, eller skriv til os</p></div></div>
     <div class="help">
       <div><span class="ki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10" r="2.4"/></svg></span><h3>Find udstyr nær dig</h3><p>Se alle udlejernes pladser på kortet.</p><a class="link" href="kort.html">Åbn kortet →</a></div>
       <div><span class="ki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/></svg></span><h3>Spørg udlejeren</h3><p>Skriv en besked med, når du sender din booking.</p><a class="link" href="kort.html">Find udstyret →</a></div>
