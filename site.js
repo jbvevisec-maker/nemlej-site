@@ -26,7 +26,8 @@
       <div class="sm">
         <a href="sortering.html"${curp('sortering.html')}>Sådan virker Nemlej</a>
         <a href="vilkaar.html"${curp('vilkaar.html')}>Vilkår for brug</a>
-        <a href="privatliv.html"${curp('privatliv.html')}>Privatliv og cookies</a>
+        <a href="privatliv.html"${curp('privatliv.html')}>Privatlivspolitik</a>
+        <a href="cookies.html"${curp('cookies.html')}>Cookiepolitik</a>
         <a href="https://nemtrack.dk/kontakt/">Kontakt</a>
       </div>
       <div class="dudl"><b>Har du udstyr at leje ud?</b><small>Vis det på Nemlej, og få bookinger direkte i Nemtrack.</small><div><a class="btn wh" href="udlejere.html">For udlejere</a><a class="btn ghost" href="udlejere.html#login">Log ind</a></div></div>

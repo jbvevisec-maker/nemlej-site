@@ -41,6 +41,13 @@
 
   .map { position: relative; overflow: hidden; background: #e9eae4; min-height: 420px; }
   .map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .map { touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+  .map.drag { cursor: grabbing; }
+  .lbl { position: absolute; transform: translate(0, -80%); font-size: 15px; font-weight: 600; color: #6b7280; white-space: nowrap; pointer-events: none; text-shadow: 0 0 3px #e9eae4, 0 0 3px #e9eae4; }
+  .world { position: absolute; inset: 0; transform-origin: 0 0; will-change: transform; }
+  .zoom button:disabled { color: #c3c7cf; cursor: default; }
+  .zoom button:not(:disabled):hover { background: var(--page); }
+  .zoom button:first-child { border-radius: 8px 8px 0 0; } .zoom button:last-child { border-radius: 0 0 8px 8px; }
   .pin { position: absolute; transform: translate(-50%,-100%); background: var(--bg); color: var(--ink); font-weight: 800; font-size: 13.5px; padding: 6px 10px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,.22); white-space: nowrap; text-decoration: none; }
   .pin::after { content: ""; position: absolute; left: 50%; bottom: -6px; margin-left: -6px; border: 6px solid transparent; border-bottom: 0; border-top-color: var(--bg); }
   .pin.on { background: var(--blue); color: #fff; z-index: 2; }
@@ -113,6 +120,7 @@
   </section>
 
   <section class="map" aria-label="Kort over udlejernes pladser" id="map">
+    <div class="world" id="world">
     <svg viewBox="0 0 1000 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <rect width="1000" height="800" fill="#e9eae4"/>
       <path d="M620 0C600 120 700 200 680 320s80 200 220 240l100 20V0z" fill="#cfe1ea"/>
@@ -126,10 +134,11 @@
         <path d="M600 800c40-100 0-200 40-280" stroke-width="7"/>
         <path d="M60 520c80-40 160-20 240-80" stroke-width="6"/>
       </g>
-      <g font-family="Figtree,sans-serif" font-size="15" font-weight="600" fill="#6b7280"><text x="440" y="470">Odense C</text><text x="250" y="610">Odense SV</text><text x="200" y="300">Tarup</text><text x="70" y="470">Bellinge</text><text x="520" y="150">Højme</text><text x="780" y="770">mod Ringe</text></g>
     </svg>
-    <div class="zoom"><button type="button" aria-label="Zoom ind">+</button><button type="button" aria-label="Zoom ud">−</button></div>
-    <span class="you" style="left:47%;top:55%" title="Dig"></span>
+    </div>
+    <div class="zoom"><button type="button" id="zin" aria-label="Zoom ind">+</button><button type="button" id="zout" aria-label="Zoom ud">−</button></div>
+    <div id="lbls" aria-hidden="true"><span class="lbl" data-x="44" data-y="58.75">Odense C</span><span class="lbl" data-x="25" data-y="76.25">Odense SV</span><span class="lbl" data-x="20" data-y="37.5">Tarup</span><span class="lbl" data-x="7" data-y="58.75">Bellinge</span><span class="lbl" data-x="52" data-y="18.75">Højme</span><span class="lbl" data-x="78" data-y="96.25">mod Ringe</span></div>
+    <span class="you" id="you" data-x="47" data-y="55" title="Dig"></span>
     <div id="pins"></div>
     <div class="pop" id="pop" hidden></div>
     <p class="mapnote">Nålene viser udlejernes pladser, hvor du henter udstyret.</p>
@@ -179,17 +188,86 @@
     r.forEach(i => { (by[i.w] = by[i.w] || []).push(i); });
     $('pins').innerHTML = Object.entries(by).map(([w, its]) => {
       const [x, y] = POS[w], min = Math.min(...its.map(i => i.p));
-      return `<button type="button" class="pin${sel === w ? ' on' : ''}" data-w="${w}" style="left:${x}%;top:${y}%" aria-label="${w}, ${its.length} stk. fra ${kr(min)}">${its.length > 1 ? 'fra ' : ''}${kr(min)}${its.length > 1 ? ` <small>· ${its.length} stk.</small>` : ''}</button>`;
+      return `<button type="button" class="pin${sel === w ? ' on' : ''}" data-w="${w}" data-x="${x}" data-y="${y}" aria-label="${w}, ${its.length} stk. fra ${kr(min)}">${its.length > 1 ? 'fra ' : ''}${kr(min)}${its.length > 1 ? ` <small>· ${its.length} stk.</small>` : ''}</button>`;
     }).join('');
     const pop = $('pop');
     if (sel && by[sel]) {
       const its = by[sel], [x, y] = POS[sel];
-      pop.style.left = Math.min(Math.max(x, 16), 84) + '%'; pop.style.top = y + '%';
-      pop.classList.toggle('up', y > 60);
+      pop.dataset.x = x; pop.dataset.y = y;
       pop.innerHTML = `<img src="img/${its[0].img}.webp" alt=""><div><b>${sel}</b><span>${its[0].l} · ${its.length} ${its.length > 1 ? 'stykker udstyr' : 'stk. udstyr'}</span>${its.map(i => `<a href="udstyr.html?id=${i.id}">${i.t} · ${kr(i.p)}</a>`).join('')}</div>`;
       pop.hidden = false;
     } else pop.hidden = true;
+    place();
   }
+  // Kort: zoom med musehjul, knapper, dobbeltklik og to fingre; træk for at flytte
+  const map = $('map'), world = $('world');
+  const Z = { s: 1, x: 0, y: 0, min: 1, max: 4 };
+  const size = () => [map.clientWidth, map.clientHeight];
+  function clamp() {
+    const [W, H] = size();
+    Z.s = Math.min(Z.max, Math.max(Z.min, Z.s));
+    Z.x = Math.min(0, Math.max(W - W * Z.s, Z.x));
+    Z.y = Math.min(0, Math.max(H - H * Z.s, Z.y));
+  }
+  function place() {
+    const [W, H] = size();
+    world.style.transform = `translate(${Z.x}px, ${Z.y}px) scale(${Z.s})`;
+    const pt = el => [Z.x + el.dataset.x / 100 * W * Z.s, Z.y + el.dataset.y / 100 * H * Z.s];
+    document.querySelectorAll('#pins .pin, #you, #lbls .lbl').forEach(el => { const [l, t] = pt(el); el.style.left = l + 'px'; el.style.top = t + 'px'; });
+    const pop = $('pop');
+    if (!pop.hidden && pop.dataset.x) {
+      const [l, t] = pt(pop);
+      pop.style.left = Math.min(Math.max(l, 150), W - 150) + 'px'; pop.style.top = t + 'px';
+      pop.classList.toggle('up', t > H * .6);
+    }
+    $('zin').disabled = Z.s >= Z.max - .001; $('zout').disabled = Z.s <= Z.min + .001;
+  }
+  function zoomAt(f, cx, cy) {
+    const s0 = Z.s; Z.s = Math.min(Z.max, Math.max(Z.min, Z.s * f));
+    const k = Z.s / s0; Z.x = cx - (cx - Z.x) * k; Z.y = cy - (cy - Z.y) * k;
+    clamp(); place();
+  }
+  let anim;
+  function zoomTo(f, cx, cy) {
+    cancelAnimationFrame(anim);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return zoomAt(f, cx, cy);
+    const t0 = performance.now(), D = 260; let done = 1;
+    const step = now => { const p = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - p, 3), want = Math.pow(f, e); zoomAt(want / done, cx, cy); done = want; if (p < 1) anim = requestAnimationFrame(step); };
+    anim = requestAnimationFrame(step);
+  }
+  const local = e => { const r = map.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  map.addEventListener('wheel', e => {
+    e.preventDefault(); cancelAnimationFrame(anim);
+    const d = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
+    zoomAt(Math.exp(-d * (e.ctrlKey ? .01 : .0025)), ...local(e));
+  }, { passive: false });
+  $('zin').addEventListener('click', () => { const [W, H] = size(); zoomTo(1.6, W / 2, H / 2); });
+  $('zout').addEventListener('click', () => { const [W, H] = size(); zoomTo(1 / 1.6, W / 2, H / 2); });
+  map.addEventListener('dblclick', e => { if (e.target.closest('.pin, .pop, .zoom, .mapnote')) return; zoomTo(e.shiftKey ? 1 / 1.6 : 1.6, ...local(e)); });
+  const pts = new Map(); let moved = false, last = null, pinch = null;
+  map.addEventListener('pointerdown', e => {
+    if (e.target.closest('.pop, .zoom') || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    pts.set(e.pointerId, local(e)); moved = false; cancelAnimationFrame(anim);
+    if (pts.size === 1) last = local(e);
+    if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]) }; }
+  });
+  map.addEventListener('pointermove', e => {
+    if (!pts.has(e.pointerId)) return;
+    const p = local(e); pts.set(e.pointerId, p);
+    if (pts.size === 2 && pinch) {
+      const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+      zoomAt(d / pinch.d, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); pinch.d = d; moved = true; return;
+    }
+    if (!last) return;
+    const dx = p[0] - last[0], dy = p[1] - last[1];
+    if (!moved && Math.hypot(dx, dy) < 5) return;
+    if (!moved) { moved = true; map.setPointerCapture(e.pointerId); map.classList.add('drag'); }
+    Z.x += dx; Z.y += dy; last = p; clamp(); place();
+  });
+  const up = e => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (!pts.size) { last = null; map.classList.remove('drag'); } else last = [...pts.values()][0]; };
+  map.addEventListener('pointerup', up); map.addEventListener('pointercancel', up);
+  map.addEventListener('click', e => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+  addEventListener('resize', () => { clamp(); place(); });
   $('chips').addEventListener('click', e => { const b = e.target.closest('.f'); if (!b) return; kat = b.dataset.k; sel = null; draw(); });
   $('ledig').addEventListener('click', () => { only = !only; draw(); });
   $('sort').addEventListener('change', draw);
