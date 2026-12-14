@@ -8,15 +8,19 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%279%27 fill=%27%230a6bd6%27/%3E%3Cpath d=%27M16 6.3c-4.5 0-8.1 3.5-8.1 7.9 0 5.7 8.1 12 8.1 12s8.1-6.3 8.1-12c0-4.4-3.6-7.9-8.1-7.9z%27 fill=%27%23fff%27/%3E%3Ccircle cx=%2716%27 cy=%2714.3%27 r=%273.2%27 fill=%27%230a6bd6%27/%3E%3C/svg%3E">
 <link rel="stylesheet" href="v2.css">
 <style>
-  body { min-height: 100dvh; display: flex; flex-direction: column; }
+  body { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+  .split { overflow: hidden; }
   .top { border-bottom: 1px solid var(--line); }
   .sbar { border-bottom: 1px solid var(--line); background: var(--bg); }
   .sbar .wrap { width: calc(100% - 32px); max-width: none; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 0; }
   .sum { display: flex; align-items: center; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
-  .sum span { padding: 9px 16px; font-weight: 700; font-size: 15px; border-right: 1px solid var(--line); white-space: nowrap; }
-  .sum span small { display: block; font-weight: 500; font-size: 12px; color: var(--ink-3); }
+  .sum label { padding: 7px 14px; border-right: 1px solid var(--line); display: grid; cursor: text; }
+  .sum small { font-weight: 500; font-size: 12px; color: var(--ink-3); }
+  .sum input { border: 0; padding: 0; background: none; font: 700 15px inherit; font-family: inherit; color: var(--ink); width: 150px; }
+  .sum input:focus { outline: none; }
   .sum .btn { height: 40px; margin: 4px; padding: 0 18px; }
-  .f { height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font-weight: 600; font-size: 14px; cursor: pointer; }
+  .chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+  .f { flex: none; height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font-weight: 600; font-size: 14px; cursor: pointer; }
   .f[aria-pressed="true"] { background: var(--sky); border-color: var(--blue); color: var(--blue); }
 
   .split { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 1fr); }
@@ -41,11 +45,20 @@
   .pin::after { content: ""; position: absolute; left: 50%; bottom: -6px; margin-left: -6px; border: 6px solid transparent; border-bottom: 0; border-top-color: var(--bg); }
   .pin.on { background: var(--blue); color: #fff; z-index: 2; }
   .pin.on::after { border-top-color: var(--blue); }
-  .pin.later { color: var(--orange); }
+  .pin { border: 0; font-family: inherit; cursor: pointer; }
+  .pin small { font-weight: 600; opacity: .75; }
+  .pin.hl { background: var(--ink); color: #fff; z-index: 2; } .pin.hl::after { border-top-color: var(--ink); }
+  .empty { background: var(--bg); border-radius: var(--r); box-shadow: var(--shadow); padding: 24px; display: grid; gap: 8px; justify-items: start; }
+  .empty p { margin: 0; color: var(--ink-2); }
+  .mapnote { position: absolute; left: 12px; bottom: 10px; margin: 0; background: rgba(255,255,255,.92); border-radius: 8px; padding: 6px 10px; font-size: 13px; color: var(--ink-2); }
   .you { position: absolute; width: 16px; height: 16px; border-radius: 50%; background: var(--blue); border: 3px solid #fff; box-shadow: 0 0 0 10px rgba(10,107,214,.18); transform: translate(-50%,-50%); }
-  .pop { position: absolute; left: 26%; top: 74%; transform: translate(-50%, 12px); width: 260px; background: var(--bg); border-radius: var(--r); box-shadow: var(--shadow); overflow: hidden; z-index: 3; }
+  .pop { position: absolute; transform: translate(-50%, 10px); width: 270px; background: var(--bg); border-radius: var(--r); box-shadow: var(--shadow); overflow: hidden; z-index: 3; }
   .pop img { width: 100%; height: 110px; object-fit: cover; }
-  .pop div { padding: 10px 12px 12px; display: grid; gap: 2px; font-size: 14px; }
+  .pop div { padding: 10px 12px 12px; display: grid; gap: 3px; font-size: 14px; }
+  .pop span { color: var(--ink-2); }
+  .pop a { color: var(--blue); font-weight: 700; text-decoration: none; }
+  .pop[hidden] { display: none; }
+  .pop.up { transform: translate(-50%, calc(-100% - 44px)); }
   .zoom { position: absolute; right: 16px; top: 16px; display: grid; background: var(--bg); border-radius: 8px; box-shadow: var(--shadow); }
   .zoom button { width: 40px; height: 40px; border: 0; background: none; font-size: 20px; font-weight: 700; color: var(--ink); cursor: pointer; }
   .zoom button + button { border-top: 1px solid var(--line); }
@@ -54,14 +67,17 @@
 
   .mtoggle { display: none; }
   @media (max-width: 900px) {
-    body { display: block; }
+    body { display: block; height: auto; overflow: visible; }
+    .split { overflow: visible; }
     .split { grid-template-columns: 1fr; }
     .map { height: 52vh; min-height: 0; order: -1; }
     .list { overflow: visible; }
-    .pop { display: none; }
+    .pop { width: 240px; }
+    .pop img { height: 80px; }
     .sum { width: 100%; }
-    .sum span { flex: 1; }
-    .sum span:nth-child(3) { display: none; }
+    .sum label { flex: 1; }
+    .sum input { width: 100%; }
+    .pin small { display: none; }
   }
   @media (max-width: 480px) { .res { grid-template-columns: 112px minmax(0,1fr); } .res img { width: 112px; } .res .btn { display: none; } }
 </style>
@@ -76,25 +92,23 @@
 </div></header>
 
 <div class="sbar"><div class="wrap">
-  <div class="sum"><span><small>Hvad</small>Trailer</span><span><small>Hvor</small>Odense</span><span><small>Hvornår</small>18.–20. dec.</span><button class="btn" type="button">Søg</button></div>
-  <button class="f" type="button" aria-pressed="true">Kun ledige</button>
-  <button class="f" type="button" aria-pressed="false">Kørekort B</button>
-  <button class="f" type="button" aria-pressed="false">Lukket</button>
-  <button class="f" type="button" aria-pressed="false">Levering</button>
-  <button class="f" type="button" aria-pressed="false">Pris</button>
+  <form class="sum" id="sf" role="search">
+    <label><small>Hvad</small><input name="q" placeholder="Alt udstyr" aria-label="Hvad skal du leje"></label>
+    <label><small>Hvor</small><input name="hvor" value="Odense" aria-label="Hvor"></label>
+    <button class="btn" type="submit">Søg</button>
+  </form>
+  <div class="chips" id="chips"></div>
+  <button class="f" type="button" id="ledig" aria-pressed="false">Kun ledige nu</button>
 </div></div>
 
 <div class="split">
   <section class="list" aria-label="Resultater">
-    <div class="h"><h1>5 trailere nær Odense</h1><select aria-label="Sortér"><option>Nærmest først</option><option>Lavest pris</option></select></div>
-    <a class="res on" href="udstyr.html?id=trailer-750"><img src="img/trailer.webp" alt="Lukket trailer"><div class="in"><h3>Lukket trailer, 750 kg</h3><span class="loc">Odense SV · 3,2 km fra dig</span><span class="ok">Ledig nu</span><span class="deal" style="width:fit-content">Presenning og spændebånd med</span><div class="bot"><div><div class="p">245 kr. <small>pr. døgn</small></div><small style="color:var(--ink-2)">Udlejer A</small></div><span class="btn">Se ledighed</span></div></div></a>
-    <a class="res" href="udstyr.html?id=trailer-1300"><img src="img/trailer.webp" alt="Lukket trailer"><div class="in"><h3>Lukket trailer, 1.300 kg</h3><span class="loc">Odense SV · 3,2 km fra dig</span><span class="ok">Ledig hele perioden</span><span class="deal" style="width:fit-content">Kørekort B/E</span><div class="bot"><div><div class="p">345 kr. <small>pr. døgn</small></div><small style="color:var(--ink-2)">Udlejer A</small></div><span class="btn">Se ledighed</span></div></div></a>
-    <a class="res" href="udstyr.html?id=aaben-trailer"><img src="img/udlejning.webp" alt="Udlejerens plads"><div class="in"><h3>Åben trailer med net</h3><span class="loc">Højme · 5,4 km fra dig</span><span class="ok">Ledig hele perioden</span><span class="deal" style="width:fit-content">Net med</span><div class="bot"><div><div class="p">175 kr. <small>pr. døgn</small></div><small style="color:var(--ink-2)">Udlejer E</small></div><span class="btn">Se ledighed</span></div></div></a>
-    <a class="res" href="udstyr.html?id=maskintrailer"><img src="img/forside-maskinpark-poster.webp" alt="Maskinpark"><div class="in"><h3>Maskintrailer, 3.500 kg</h3><span class="loc">Tarup · 6,1 km fra dig</span><span class="ok">Ledig hele perioden</span><span class="deal" style="width:fit-content">Kørekort B/E</span><div class="bot"><div><div class="p">595 kr. <small>pr. døgn</small></div><small style="color:var(--ink-2)">Udlejer B</small></div><span class="btn">Se ledighed</span></div></div></a>
-    <a class="res" href="udstyr.html?id=trailer-bellinge"><img src="img/trailer.webp" alt="Lukket trailer"><div class="in"><h3>Lukket trailer, 750 kg</h3><span class="loc">Bellinge · 8,9 km fra dig</span><span class="ok later">Ledig fra lør. kl. 10</span><span class="deal" style="width:fit-content">Presenning med</span><div class="bot"><div><div class="p">225 kr. <small>pr. døgn</small></div><small style="color:var(--ink-2)">Udlejer F</small></div><span class="btn">Se ledighed</span></div></div></a>
+    <div class="h"><h1 id="cnt">Udstyr nær Odense</h1><select id="sort" aria-label="Sortér"><option value="km">Nærmest først</option><option value="p">Lavest pris</option></select></div>
+    <div id="res"></div>
+    <div class="empty" id="empty" hidden><h2>Intet fundet</h2><p>Prøv et andet ord, eller se alt udstyr.</p><button class="btn out" type="button" id="reset">Vis alt udstyr</button></div>
   </section>
 
-  <section class="map" aria-label="Kort">
+  <section class="map" aria-label="Kort over udlejernes pladser" id="map">
     <svg viewBox="0 0 1000 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <rect width="1000" height="800" fill="#e9eae4"/>
       <path d="M620 0C600 120 700 200 680 320s80 200 220 240l100 20V0z" fill="#cfe1ea"/>
@@ -108,18 +122,78 @@
         <path d="M600 800c40-100 0-200 40-280" stroke-width="7"/>
         <path d="M60 520c80-40 160-20 240-80" stroke-width="6"/>
       </g>
-      <g font-family="Figtree,sans-serif" font-size="15" font-weight="600" fill="#6b7280"><text x="440" y="470">Odense C</text><text x="250" y="610">Odense SV</text><text x="200" y="300">Tarup</text><text x="70" y="470">Bellinge</text><text x="520" y="150">Højme</text></g>
+      <g font-family="Figtree,sans-serif" font-size="15" font-weight="600" fill="#6b7280"><text x="440" y="470">Odense C</text><text x="250" y="610">Odense SV</text><text x="200" y="300">Tarup</text><text x="70" y="470">Bellinge</text><text x="520" y="150">Højme</text><text x="780" y="770">mod Ringe</text></g>
     </svg>
-    <div class="here"><a class="btn" href="#">Søg i dette område</a></div>
     <div class="zoom"><button type="button" aria-label="Zoom ind">+</button><button type="button" aria-label="Zoom ud">−</button></div>
     <span class="you" style="left:47%;top:55%" title="Dig"></span>
-    <a class="pin on" href="udstyr.html?id=trailer-750" style="left:26%;top:72%">245 kr.</a>
-    <a class="pin" href="udstyr.html?id=trailer-1300" style="left:33%;top:80%">345 kr.</a>
-    <a class="pin" href="udstyr.html?id=aaben-trailer" style="left:58%;top:20%">175 kr.</a>
-    <a class="pin" href="udstyr.html?id=maskintrailer" style="left:24%;top:36%">595 kr.</a>
-    <a class="pin later" href="udstyr.html?id=trailer-bellinge" style="left:10%;top:58%">225 kr.</a>
-    <div class="pop"><img src="img/trailer.webp" alt=""><div><b>Lukket trailer, 750 kg</b><span class="ok">Ledig nu</span><span>245 kr. pr. døgn · Udlejer A</span></div></div>
+    <div id="pins"></div>
+    <div class="pop" id="pop" hidden></div>
+    <p class="mapnote">Nålene viser udlejernes pladser, hvor du henter udstyret.</p>
   </section>
 </div>
+
+<script src="data.js"></script>
+<script src="site.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const kr = n => n.toLocaleString('da-DK') + ' kr.';
+  const POS = { 'Udlejer A': [26, 72], 'Udlejer B': [24, 36], 'Udlejer C': [84, 90], 'Udlejer D': [53, 46], 'Udlejer E': [58, 20], 'Udlejer F': [10, 58] };
+  const KATS = ['Alle', 'Trailere', 'Varevogne', 'Mandskabsvogne', 'Maskiner'];
+  const SYN = { trailer: 'Trailere', trailere: 'Trailere', varevogn: 'Varevogne', varevogne: 'Varevogne', flyttebil: 'Varevogne', bil: 'Varevogne', mandskabsvogn: 'Mandskabsvogne', bus: 'Mandskabsvogne', maskine: 'Maskiner', maskiner: 'Maskiner', graver: 'Maskiner', minigraver: 'Maskiner', gummiged: 'Maskiner', læsser: 'Maskiner' };
+  const url = new URLSearchParams(location.search);
+  let kat = KATS.includes(url.get('kat')) ? url.get('kat') : 'Alle', q = (url.get('q') || '').trim(), only = false, sel = null;
+  const f = $('sf'); f.q.value = q; if (url.get('hvor')) f.hvor.value = url.get('hvor');
+  if (q && SYN[q.toLowerCase()]) { kat = SYN[q.toLowerCase()]; }
+
+  $('chips').innerHTML = KATS.map(k => `<button class="f" type="button" data-k="${k}">${k}</button>`).join('');
+  const km = i => parseFloat(i.km.replace(',', '.'));
+  function list() {
+    const ql = q.toLowerCase();
+    let r = NEMLEJ.filter(i => (kat === 'Alle' || i.k === kat) && (!only || !i.later) &&
+      (!ql || SYN[ql] || (i.t + ' ' + i.k + ' ' + i.l + ' ' + i.x).toLowerCase().includes(ql)));
+    r.sort((a, b) => $('sort').value === 'p' ? a.p - b.p : km(a) - km(b));
+    return r;
+  }
+  function draw() {
+    document.querySelectorAll('#chips .f').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === kat));
+    $('ledig').setAttribute('aria-pressed', only);
+    const r = list(), hvor = f.hvor.value.trim() || 'dig';
+    const navn = kat === 'Alle' ? 'stykker udstyr' : kat.toLowerCase();
+    $('cnt').textContent = r.length === 1 ? `1 resultat nær ${hvor}` : `${r.length} ${navn} nær ${hvor}`;
+    $('empty').hidden = r.length > 0;
+    $('res').innerHTML = r.map(i => `<a class="res${sel === i.w ? ' on' : ''}" href="udstyr.html?id=${i.id}" data-w="${i.w}">
+      <img src="img/${i.img}.webp" alt="${i.t}" loading="lazy">
+      <div class="in"><h3>${i.t}</h3><span class="loc">${i.l} · ${i.km} km fra dig</span><span class="ok${i.later ? ' later' : ''}">${i.s}</span><span class="deal" style="width:fit-content">${i.x}</span>
+      <div class="bot"><div><div class="p">${kr(i.p)} <small>pr. døgn</small></div><small style="color:var(--ink-2)">${i.w}</small></div><span class="btn">Se ledighed</span></div></div></a>`).join('');
+    const by = {};
+    r.forEach(i => { (by[i.w] = by[i.w] || []).push(i); });
+    $('pins').innerHTML = Object.entries(by).map(([w, its]) => {
+      const [x, y] = POS[w], min = Math.min(...its.map(i => i.p));
+      return `<button type="button" class="pin${sel === w ? ' on' : ''}" data-w="${w}" style="left:${x}%;top:${y}%" aria-label="${w}, ${its.length} stk. fra ${kr(min)}">${its.length > 1 ? 'fra ' : ''}${kr(min)}${its.length > 1 ? ` <small>· ${its.length} stk.</small>` : ''}</button>`;
+    }).join('');
+    const pop = $('pop');
+    if (sel && by[sel]) {
+      const its = by[sel], [x, y] = POS[sel];
+      pop.style.left = Math.min(Math.max(x, 16), 84) + '%'; pop.style.top = y + '%';
+      pop.classList.toggle('up', y > 60);
+      pop.innerHTML = `<img src="img/${its[0].img}.webp" alt=""><div><b>${sel}</b><span>${its[0].l} · ${its.length} ${its.length > 1 ? 'stykker udstyr' : 'stk. udstyr'}</span>${its.map(i => `<a href="udstyr.html?id=${i.id}">${i.t} · ${kr(i.p)}</a>`).join('')}</div>`;
+      pop.hidden = false;
+    } else pop.hidden = true;
+  }
+  $('chips').addEventListener('click', e => { const b = e.target.closest('.f'); if (!b) return; kat = b.dataset.k; sel = null; draw(); });
+  $('ledig').addEventListener('click', () => { only = !only; draw(); });
+  $('sort').addEventListener('change', draw);
+  $('pins').addEventListener('click', e => { const b = e.target.closest('.pin'); if (!b) return; sel = sel === b.dataset.w ? null : b.dataset.w; draw();
+    const first = document.querySelector('.res.on'); if (first && innerWidth > 900) first.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); });
+  $('map').addEventListener('click', e => { if (e.target.closest('.pin, .pop, .zoom')) return; if (sel) { sel = null; draw(); } });
+  $('res').addEventListener('mouseover', e => { const a = e.target.closest('.res'); document.querySelectorAll('.pin').forEach(p => p.classList.toggle('hl', !!a && p.dataset.w === a.dataset.w)); });
+  $('res').addEventListener('mouseleave', () => document.querySelectorAll('.pin').forEach(p => p.classList.remove('hl')));
+  f.addEventListener('submit', e => { e.preventDefault(); q = f.q.value.trim(); const s = SYN[q.toLowerCase()]; kat = s || (q ? 'Alle' : kat); sel = null;
+    const u = new URLSearchParams(); if (q) u.set('q', q); if (f.hvor.value) u.set('hvor', f.hvor.value); history.replaceState(null, '', '?' + u); draw(); });
+  $('reset').addEventListener('click', () => { q = ''; f.q.value = ''; kat = 'Alle'; only = false; draw(); });
+  draw();
+}
+</script>
 </body>
 </html>

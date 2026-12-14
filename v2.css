@@ -70,3 +70,14 @@ h3 { font-size: 1.05rem; font-weight: 700; }
 .navbtn { position: absolute; top: 38%; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg); box-shadow: var(--shadow); cursor: pointer; display: grid; place-items: center; color: var(--ink); z-index: 2; }
 .navbtn[hidden] { display: none; }
 @media (max-width: 600px) { .navbtn { display: none; } }
+
+/* Menu */
+.drawer { position: fixed; inset: 0; z-index: 50; display: flex; justify-content: flex-end; background: rgba(23,26,31,.35); opacity: 0; pointer-events: none; transition: opacity .2s; }
+.drawer.open { opacity: 1; pointer-events: auto; }
+.drawer nav { width: min(340px, 88vw); height: 100%; background: var(--bg); padding: 18px 20px 28px; display: flex; flex-direction: column; gap: 2px; overflow-y: auto; transform: translateX(24px); transition: transform .25s cubic-bezier(.2,.8,.2,1); }
+.drawer.open nav { transform: none; }
+.drawer .x { align-self: flex-end; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); font-size: 22px; line-height: 1; cursor: pointer; color: var(--ink); }
+.drawer b { font-size: 12.5px; color: var(--ink-3); text-transform: uppercase; letter-spacing: .06em; margin: 16px 0 4px; }
+.drawer a { text-decoration: none; font-weight: 700; font-size: 17px; padding: 10px 0; border-bottom: 1px solid #eef1f5; }
+.drawer a:hover { color: var(--blue); }
+@media (prefers-reduced-motion: reduce) { .drawer, .drawer nav { transition: none; } }

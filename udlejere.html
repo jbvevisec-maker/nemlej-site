@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Nemlej · for udlejere</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%279%27 fill=%27%230a6bd6%27/%3E%3Cpath d=%27M16 6.3c-4.5 0-8.1 3.5-8.1 7.9 0 5.7 8.1 12 8.1 12s8.1-6.3 8.1-12c0-4.4-3.6-7.9-8.1-7.9z%27 fill=%27%23fff%27/%3E%3Ccircle cx=%2716%27 cy=%2714.3%27 r=%273.2%27 fill=%27%230a6bd6%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="v2.css">
+<style>
+  .hero { background: linear-gradient(180deg, #dcebfb 0%, #eaf2fc 60%, var(--page) 100%); padding: 48px 0 56px; }
+  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 40px; align-items: center; }
+  .hero h1 { font-size: clamp(1.9rem, 4vw, 2.7rem); }
+  .hero p { font-size: 18px; color: var(--ink-2); margin: 12px 0 22px; max-width: 46ch; }
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; }
+  .shot { position: relative; }
+  .shot .card { background: var(--bg); border-radius: 14px; box-shadow: var(--shadow); overflow: hidden; width: min(320px, 100%); margin-left: auto; }
+  .shot img { width: 100%; aspect-ratio: 16/10; object-fit: cover; filter: brightness(1.08); }
+  .shot .in { padding: 14px; display: grid; gap: 4px; }
+  .shot .p { font-size: 21px; font-weight: 800; }
+  .shot .p small { font-size: 13px; font-weight: 500; color: var(--ink-2); }
+  .shot .tag { position: absolute; left: 0; bottom: 26px; background: var(--bg); border-radius: 12px; box-shadow: var(--shadow); padding: 10px 14px; display: flex; gap: 10px; align-items: center; font-size: 14px; }
+  .shot .tag b { display: block; }
+  .shot .tag .i { width: 34px; height: 34px; border-radius: 9px; background: var(--green-soft); display: grid; place-items: center; }
+  @media (max-width: 820px) { .hero .wrap { grid-template-columns: 1fr; } .shot .card { margin: 0 auto; } .shot .tag { left: 8px; } }
+
+  section.b { margin-top: 64px; }
+  section.b > p.lead { color: var(--ink-2); margin: 6px 0 22px; max-width: 60ch; }
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px; counter-reset: s; }
+  .step { background: var(--bg); border-radius: 14px; box-shadow: var(--shadow); padding: 22px; display: grid; gap: 6px; align-content: start; }
+  .step::before { counter-increment: s; content: counter(s); width: 34px; height: 34px; border-radius: 50%; background: var(--sky); color: var(--blue); font-weight: 800; display: grid; place-items: center; margin-bottom: 6px; }
+  .step p { margin: 0; color: var(--ink-2); font-size: 15.5px; }
+  @media (max-width: 820px) { .steps { grid-template-columns: 1fr; } }
+
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; }
+  @media (max-width: 820px) { .two { grid-template-columns: 1fr; } }
+  .box { background: var(--bg); border-radius: 14px; box-shadow: var(--shadow); padding: 24px; display: grid; gap: 10px; align-content: start; }
+  .box p { margin: 0; color: var(--ink-2); }
+  ul.chk { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  ul.chk li { display: flex; gap: 10px; align-items: start; }
+  ul.chk li::before { content: ""; flex: none; width: 20px; height: 20px; margin-top: 2px; border-radius: 50%; background: var(--green-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231b8a3c' stroke-width='3'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center/13px no-repeat; }
+  .path { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-weight: 700; font-size: 15px; }
+  .path span { background: var(--page); border: 1px solid var(--line); border-radius: 6px; padding: 3px 9px; }
+
+  .login { grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 16px 24px; }
+  @media (max-width: 640px) { .login { grid-template-columns: 1fr; } .login .btn { width: 100%; } }
+  details { background: var(--bg); border-radius: 12px; box-shadow: var(--shadow); }
+  details + details { margin-top: 10px; }
+  summary { cursor: pointer; padding: 16px 20px; font-weight: 700; font-size: 16.5px; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--blue); font-size: 22px; line-height: 1; }
+  details[open] summary::after { content: "−"; }
+  details p { margin: 0; padding: 0 20px 18px; color: var(--ink-2); }
+</style>
+</head>
+<body>
+<div class="note">Testside under opbygning · udlejere, priser og billeder er eksempler</div>
+
+<header class="top"><div class="wrap">
+  <a class="logo" href="/" aria-label="Nemlej forside"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0a6bd6"/><path d="M16 6.3c-4.5 0-8.1 3.5-8.1 7.9 0 5.7 8.1 12 8.1 12s8.1-6.3 8.1-12c0-4.4-3.6-7.9-8.1-7.9z" fill="#fff"/><circle cx="16" cy="14.3" r="3.2" fill="#0a6bd6"/></svg>nemlej</a>
+  <a class="hbtn" href="#login"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="9" r="3.5"/><path d="M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5"/></svg><span class="t">Log ind</span></a>
+  <button class="hbtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="t">Menu</span></button>
+</div></header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Få jeres udstyr ud til flere lejere</h1>
+      <p>Nemlej viser jeres trailere, biler og maskiner for folk, der leder i nærheden. De booker direkte hos jer, med jeres priser og jeres betingelser.</p>
+      <div class="cta"><a class="btn" href="https://nemtrack.dk/kontakt/">Skriv til os</a><a class="btn out" href="#saadan">Sådan virker det</a></div>
+    </div>
+    <div class="shot" aria-hidden="true">
+      <div class="card"><img src="img/minigraver-poster.webp" alt=""><div class="in"><b>Minigraver, 1,8 t</b><span style="color:var(--ink-2);font-size:14px">Jeres plads · 3,2 km fra lejeren</span><span class="ok">Ledig nu</span><div class="p">1.150 kr. <small>pr. døgn</small></div></div></div>
+      <div class="tag"><span class="i"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1b8a3c" stroke-width="2.6"><path d="m5 12 4.5 4.5L19 7"/></svg></span><span><b>Ny booking fra Nemlej</b>Lagt i Lejemål</span></div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <section class="b" id="saadan" aria-labelledby="h-s">
+    <h2 id="h-s">Sådan virker det</h2>
+    <p class="lead">Nemlej bygger på jeres bookingside i Nemtrack. Der er intet nyt system at holde styr på.</p>
+    <div class="steps">
+      <div class="step"><h3>I vælger, hvad der vises</h3><p>Slå "Vis på Nemlej" til, og vælg de maskintyper, I vil have med. Resten bliver på jeres egen side.</p></div>
+      <div class="step"><h3>Lejeren finder jer på kortet</h3><p>Folk i nærheden ser jeres udstyr, jeres pris og om det er ledigt i deres periode.</p></div>
+      <div class="step"><h3>Bookingen lander hos jer</h3><p>Lejeren booker på jeres bookingside. Bookingen kommer ind i Lejemål, mærket "Nemlej", og følger jeres regler.</p></div>
+    </div>
+  </section>
+
+  <section class="b two" aria-label="Det får I">
+    <div class="box">
+      <h2>Kunden er jeres</h2>
+      <ul class="chk">
+        <li>Jeres priser, betingelser og lejeaftale</li>
+        <li>Ledigheden kommer fra jeres egen kalender i Nemtrack</li>
+        <li>I godkender bookingen, som I plejer</li>
+        <li>I kan slå Nemlej fra igen med det samme</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h2>Det skal der til</h2>
+      <p>I bruger Nemtrack til udlejning og har booking på hjemmesiden slået til. Nemlej åbner for udvalgte udlejere først, så skriv til os, hvis I vil være med.</p>
+      <div><a class="link" href="https://nemtrack.dk/funktioner/udlejning/">Læs om udlejning i Nemtrack →</a></div>
+    </div>
+  </section>
+
+  <section class="b" id="login" aria-labelledby="h-l">
+    <div class="box login">
+      <div style="display:grid;gap:8px">
+        <h2 id="h-l">Log ind som udlejer</h2>
+        <p>I styrer Nemlej inde i Nemtrack:</p>
+        <div class="path"><span>Udlejning</span>›<span>Indstillinger</span>›<span>Vis på Nemlej</span></div>
+      </div>
+      <a class="btn" href="https://app.nemtrack.dk/">Log ind i Nemtrack</a>
+    </div>
+  </section>
+
+  <section class="b" aria-labelledby="h-q">
+    <h2 id="h-q" style="margin-bottom:16px">Spørgsmål</h2>
+    <details><summary>Skal vi taste vores udstyr ind to steder?</summary><p>Nej. Nemlej henter de maskintyper, I har valgt, fra jeres bookingside i Nemtrack. Ændrer I en pris dér, ændrer den sig også på Nemlej.</p></details>
+    <details><summary>Hvem betaler lejeren til?</summary><p>Jer. Lejeren booker på jeres bookingside, og betalingen aftales, som I plejer.</p></details>
+    <details><summary>Kan lejerne se, hvor vores maskiner kører?</summary><p>Nej. Kortet viser kun jeres plads, hvor udstyret hentes. Hvor maskinerne er, bliver i Nemtrack.</p></details>
+    <details><summary>Kan vi vælge kun at vise noget af udstyret?</summary><p>Ja. I vælger selv, hvilke maskintyper der kommer med, og kan ændre det når som helst.</p></details>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <div><b>Lej</b><a href="kort.html?kat=Trailere">Trailere</a><a href="kort.html?kat=Varevogne">Varevogne</a><a href="kort.html?kat=Mandskabsvogne">Mandskabsvogne</a><a href="kort.html?kat=Maskiner">Maskiner</a></div>
+  <div><b>Udlejere</b><a href="udlejere.html">Kom på Nemlej</a><a href="#login">Log ind</a></div>
+  <div><b>Nemlej</b><a href="udlejere.html#saadan">Sådan virker det</a><a href="https://nemtrack.dk/kontakt/">Kontakt</a></div>
+  <div><b>Drives af</b>Vevisec ApS, Odense</div>
+</div></footer>
+<script src="site.js"></script>
+</body>
+</html>
