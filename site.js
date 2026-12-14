@@ -1,7 +1,7 @@
 // Fælles: menuen i toppen
 {
   const logo = document.querySelector('.top .logo');
-  if (logo && !document.querySelector('.hnav') && !location.pathname.endsWith('logoer.html')) {
+  if (logo && !document.querySelector('.hnav')) {
     const here = new URLSearchParams(location.search).get('k');
     logo.insertAdjacentHTML('afterend', `<nav class="hnav" aria-label="Kategorier">${[['trailere', 'Trailere'], ['varevogne', 'Varevogne'], ['mandskabsvogne', 'Mandskabsvogne'], ['maskiner', 'Maskiner']].map(([id, k]) => `<a href="kategori.html?k=${id}"${here === id ? ' aria-current="page"' : ''}>${k}</a>`).join('')}<a href="udlejere.html"${location.pathname.endsWith('udlejere.html') ? ' aria-current="page"' : ''}>For udlejere</a></nav>`);
   }
