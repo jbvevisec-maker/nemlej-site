@@ -59,6 +59,8 @@
   @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
   .pc { display: flex; flex-direction: column; background: var(--band); border-radius: 18px; padding: 10px; text-decoration: none; transition: box-shadow .15s, transform .15s; }
   .pc:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+  .sub:active, .pc:active { transform: translateY(-1px) scale(.985); }
+  @media (prefers-reduced-motion: reduce) { .sub:hover, .pc:hover, .sub:active, .pc:active { transform: none; } }
   .pc img { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 12px; filter: brightness(1.06); }
   .pc .in { background: var(--bg); border-radius: 12px; margin-top: 10px; padding: 14px 14px 16px; display: grid; gap: 4px; flex: 1; }
   .pc h3 { font-size: 17px; }

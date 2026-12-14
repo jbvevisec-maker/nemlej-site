@@ -97,3 +97,23 @@ h3 { font-size: 1.05rem; font-weight: 700; }
 /* Kørekortmærke og udlejeroplysninger */
 .kk { display: inline-flex; align-items: center; gap: 5px; background: var(--sky); color: #3730a3; font-weight: 700; font-size: 12.5px; border-radius: 6px; padding: 3px 8px; white-space: nowrap; width: fit-content; }
 .kk svg { flex: none; }
+
+/* Følelse ved tryk: reaktion straks ved tryk ned, ikke først ved slip */
+html { -webkit-tap-highlight-color: transparent; }
+.btn, .hbtn, .navbtn, .linkbtn, .use, .opt, .book, .pin, .tabs button, .types a, .types button, .jump a, .x {
+  transition: transform .12s ease-out, background-color .15s, color .15s, box-shadow .15s;
+}
+.btn:active, .hbtn:active, .navbtn:active, .linkbtn:active, .use:active, .opt:active, .book:active, .tabs button:active, .types a:active, .types button:active, .jump a:active, .x:active { transform: scale(.97); }
+.pin:active { transform: translate(-50%, -100%) scale(.95); }
+.card, .pc, .kat, .sub, .sc, .res, .use { transition: transform .15s ease-out, box-shadow .2s; }
+.card:active, .pc:active, .kat:active, .sub:active, .sc:active, .res:active { transform: scale(.985); }
+
+/* Typografi: store overskrifter strammere, priser med faste cifre */
+h1 { letter-spacing: -.02em; text-wrap: balance; }
+h2 { text-wrap: balance; }
+.p, .pr, .price, .facts dd, #sum, .sum { font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .hbtn, .card, .pc, .kat, .sub, .sc, .res, .use, .opt, .book, .pin { transition: none; }
+  .btn:active, .hbtn:active, .card:active, .pc:active, .kat:active, .sub:active, .sc:active, .res:active, .use:active, .opt:active, .book:active, .pin:active { transform: none; }
+}
