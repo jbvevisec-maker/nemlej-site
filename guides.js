@@ -29,6 +29,34 @@ window.NEMLEJ_GUIDES = [
   "i": "img/udlejning.webp"
  },
  {
+  "s": "lej-trailer.html",
+  "k": "Trailer",
+  "t": "Lej en trailer: sådan vælger du den rigtige",
+  "d": "Lukket, åben eller maskintrailer? Sådan vælger du trailer til flytning, haveaffald eller maskiner, og det skal du tjekke om kørekort, bil, weekendleje og depositum.",
+  "i": "img/trailer.webp"
+ },
+ {
+  "s": "last-paa-trailer.html",
+  "k": "Trailer",
+  "t": "Sådan spænder du læsset fast på traileren",
+  "d": "Sådan læsser og spænder du fast på en trailer: tunge ting nederst og over akslen, spændebånd og net, og hvad loven siger om last, der falder af.",
+  "i": "img/udlejning.webp"
+ },
+ {
+  "s": "lej-flyttebil.html",
+  "k": "Varevogne",
+  "t": "Lej en flyttebil: det skal du vide før flyttedagen",
+  "d": "Sådan vælger du flyttebil eller varevogn: størrelse, kørekort, kilometer, brændstof og hvad gule plader betyder, når du flytter privat.",
+  "i": "img/varevogn.webp"
+ },
+ {
+  "s": "lej-gummiged.html",
+  "k": "Maskiner",
+  "t": "Lej en gummiged eller minilæsser",
+  "d": "Hvad kan en gummiged, hvilket tilbehør skal du have med, og hvordan får du den hjem? Det skal du vide, før du lejer en minilæsser.",
+  "i": "img/gummiged-poster.webp"
+ },
+ {
   "s": "udlejningssystem.html",
   "k": "For udlejere",
   "t": "Udlejningssystem til maskiner, trailere og biler",
@@ -74,7 +102,7 @@ window.NEMLEJ_GUIDES = [
 window.NEMLEJ_GUIDES_RENDER = () => {
   document.querySelectorAll('.gcards').forEach(el => {
     const skip = el.dataset.rel, only = el.dataset.only, max = +(el.dataset.max || 99);
-    const list = NEMLEJ_GUIDES.filter(g => g.s !== skip && (!only || only.split(',').includes(g.s))).slice(0, max);
+    const list = (only ? only.split(',').map(x => NEMLEJ_GUIDES.find(g => g.s === x)).filter(Boolean) : NEMLEJ_GUIDES).filter(g => g.s !== skip).slice(0, max);
     el.innerHTML = list.map(g => `<a class="gcard" href="${g.s}"><img src="${g.i}" alt="" loading="lazy"><span class="in"><span class="k">${g.k}</span><h3>${g.t}</h3><p>${g.d}</p></span></a>`).join('');
   });
   const v = document.getElementById('vid');

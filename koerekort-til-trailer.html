@@ -51,7 +51,7 @@
   .art th { background: #faf9fc; font-size: 13.5px; color: var(--ink-3); }
   .art td:first-child { font-weight: 700; color: var(--ink); white-space: nowrap; }
   .art td { color: var(--ink-2); font-variant-numeric: tabular-nums; }
-  @media (max-width: 560px) { .art thead { display: none; } .art table, .art tbody, .art tr, .art td { display: block; } .art tr { padding: 14px 16px; border-bottom: 1px solid #efeef3; } .art tr:last-child { border-bottom: 0; } .art td { padding: 0; border: 0; font-size: 15.5px; } .art td:first-child { font-size: 17px; margin-bottom: 4px; } .art td:nth-child(3) { margin-top: 6px; font-size: 14.5px; color: var(--ink-3); } .art td:nth-child(3)::before { content: "Typisk: "; font-weight: 700; } }
+  @media (max-width: 560px) { .art thead { display: none; } .art table, .art tbody, .art tr, .art td { display: block; } .art tr { padding: 14px 16px; border-bottom: 1px solid #efeef3; } .art tr:last-child { border-bottom: 0; } .art td { padding: 0; border: 0; font-size: 15.5px; } .art td:first-child { font-size: 17px; margin-bottom: 4px; } .art td:nth-child(3) { margin-top: 6px; font-size: 14.5px; color: var(--ink-3); } .art td:nth-child(3)::before { content: attr(data-l) ": "; font-weight: 700; } }
   .art .tip { border-left: 0; background: #faf9fc; border: 1px solid #e4e2ea; border-radius: 14px; padding: 16px 18px; }
   .art .tip p { margin: 0; font-size: 16px; }
   .art .calc { font-variant-numeric: tabular-nums; }
@@ -127,9 +127,9 @@
 <div class="tbl"><table>
 <thead><tr><th>Kørekort</th><th>Hvad du må trække</th><th>Typisk trailer</th></tr></thead>
 <tbody>
-<tr><td>B</td><td>Trailer op til 750 kg tilladt totalvægt. Eller en tungere trailer, hvis bil og trailer tilsammen højst må veje 3.500 kg.</td><td>Almindelig åben trailer, lille lukket trailer</td></tr>
-<tr><td>B+</td><td>Trailer over 750 kg, når bil og trailer tilsammen højst må veje 4.250 kg.</td><td>Større lukket trailer, biltrailer</td></tr>
-<tr><td>BE</td><td>Trailer op til 3.500 kg tilladt totalvægt.</td><td>Maskintrailer med minigraver, tung biltrailer</td></tr>
+<tr><td>B</td><td>Trailer op til 750 kg tilladt totalvægt. Eller en tungere trailer, hvis bil og trailer tilsammen højst må veje 3.500 kg.</td><td data-l="Typisk trailer">Almindelig åben trailer, lille lukket trailer</td></tr>
+<tr><td>B+</td><td>Trailer over 750 kg, når bil og trailer tilsammen højst må veje 4.250 kg.</td><td data-l="Typisk trailer">Større lukket trailer, biltrailer</td></tr>
+<tr><td>BE</td><td>Trailer op til 3.500 kg tilladt totalvægt.</td><td data-l="Typisk trailer">Maskintrailer med minigraver, tung biltrailer</td></tr>
 </tbody></table></div>
 
 <h2 id="regn">Sådan regner du det ud</h2>
@@ -166,7 +166,7 @@
       <div class="box dark"><b>Find en trailer nær dig</b><p>Kørekortkravet står på hver trailer.</p><a class="btn wh" href="kategori.html?k=trailere">Se trailere</a></div>
     </aside>
   </div>
-  <section class="rel" aria-labelledby="h-rel"><h2 id="h-rel">Flere guides</h2><div class="gcards" data-rel="koerekort-til-trailer.html" data-only="koerekort-til-trailer.html,lej-minigraver.html,lej-mandskabsvogn.html,afhentning-og-aflevering.html"></div></section>
+  <section class="rel" aria-labelledby="h-rel"><h2 id="h-rel">Flere guides</h2><div class="gcards" data-rel="koerekort-til-trailer.html" data-only="lej-trailer.html,last-paa-trailer.html,afhentning-og-aflevering.html"></div></section>
 </main>
 
 <footer class="foot"><div class="wrap">
