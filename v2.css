@@ -1,0 +1,66 @@
+/* Nemlej v2 – rejsebureau-stil (14/12-2026) */
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap');
+
+:root {
+  color-scheme: light;
+  --ink: #171a1f;
+  --ink-2: #4b5260;
+  --ink-3: #737b88;
+  --bg: #ffffff;
+  --band: #f2f3f5;
+  --line: #dcdfe4;
+  --blue: #0a6bd6;
+  --blue-2: #0857b0;
+  --sky: #d9ecff;
+  --green: #1b8a3c;
+  --green-soft: #e3f4e8;
+  --orange: #c2560c;
+  --yellow: #ffc21a;
+  --r: 12px;
+  --shadow: 0 2px 6px rgba(23,26,31,.06), 0 10px 30px rgba(23,26,31,.08);
+  font-family: 'Figtree', -apple-system, 'Segoe UI', system-ui, sans-serif;
+}
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-size: 16px; line-height: 1.5; overflow-x: clip; }
+img { display: block; max-width: 100%; }
+.card img, .use img, .res img, .pop img { filter: brightness(1.1) saturate(1.08); }
+a { color: inherit; }
+button { font: inherit; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: 6px; }
+.wrap { width: min(1280px, 100% - 32px); margin-inline: auto; }
+h1, h2, h3 { margin: 0; line-height: 1.15; letter-spacing: -.01em; }
+h1 { font-size: clamp(1.6rem, 3.2vw, 2.1rem); font-weight: 800; }
+h2 { font-size: clamp(1.3rem, 2.4vw, 1.6rem); font-weight: 800; }
+h3 { font-size: 1.05rem; font-weight: 700; }
+
+.note { background: var(--sky); color: var(--ink-2); font-size: 12.5px; text-align: center; padding: 6px 12px; }
+.note a { color: var(--blue); font-weight: 700; }
+
+/* Header */
+.top { background: var(--bg); }
+.top .wrap { display: flex; align-items: center; gap: 10px; height: 68px; }
+.logo { display: flex; align-items: center; gap: 7px; text-decoration: none; font-weight: 800; font-size: 27px; letter-spacing: -.03em; margin-right: auto; }
+.logo svg { width: 28px; height: 28px; }
+.hbtn { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); font-weight: 700; font-size: 15px; text-decoration: none; cursor: pointer; }
+.hbtn svg { width: 18px; height: 18px; }
+@media (max-width: 640px) { .hbtn.lang, .hbtn .t { display: none; } }
+
+/* Knapper */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 46px; padding: 0 22px; border-radius: 8px; border: 0; background: var(--blue); color: #fff; font-weight: 700; font-size: 16px; text-decoration: none; cursor: pointer; }
+.btn:hover { background: var(--blue-2); }
+.btn.out { background: var(--bg); color: var(--blue); border: 1px solid var(--blue); }
+.link { color: var(--blue); font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+
+/* Badges */
+.ok { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--green); }
+.ok::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+.later { color: var(--orange); }
+.later::before { background: var(--orange); }
+.pill { display: inline-block; background: var(--green); color: #fff; font-weight: 700; font-size: 13px; border-radius: 6px; padding: 1px 7px; }
+.deal { display: inline-flex; align-items: center; gap: 6px; background: var(--green-soft); color: var(--green); font-weight: 700; font-size: 12.5px; border-radius: 6px; padding: 3px 8px; }
+
+.foot { margin-top: 80px; background: var(--band); padding: 40px 0 56px; color: var(--ink-2); font-size: 14px; }
+.foot .wrap { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 24px; }
+.foot b { display: block; color: var(--ink); margin-bottom: 8px; }
+.foot a { display: block; text-decoration: none; padding: 3px 0; }
+@media (max-width: 760px) { .foot .wrap { grid-template-columns: 1fr 1fr; } }

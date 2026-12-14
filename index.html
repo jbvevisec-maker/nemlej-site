@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Nemlej · lej trailere, biler og maskiner</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cpath d=%27M4 10a4 4 0 0 1 4-4h12.5L29 16l-8.5 10H8a4 4 0 0 1-4-4z%27 fill=%27%230a6bd6%27/%3E%3Ccircle cx=%2721%27 cy=%2716%27 r=%272.8%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="v2.css">
+<style>
+  .hero { background: var(--band); padding: 40px 0 48px; }
+  .box { background: var(--bg); border-radius: 16px; box-shadow: var(--shadow); padding: 32px 36px 24px; }
+  .box p.sub { margin: 6px 0 24px; font-size: 18px; color: var(--ink-2); }
+  form.s { display: grid; grid-template-columns: minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr) auto; border: 1px solid var(--line); border-radius: 10px; }
+  form.s label { display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-right: 1px solid var(--line); cursor: text; }
+  form.s label:nth-child(3) { border-right: 0; }
+  form.s svg { width: 22px; height: 22px; flex: none; color: var(--ink-2); }
+  form.s span { display: grid; }
+  form.s small { font-size: 12.5px; color: var(--ink-3); }
+  form.s input { border: 0; padding: 0; background: transparent; color: var(--ink); font: 700 15.5px/1.3 inherit; font-family: inherit; width: 100%; }
+  form.s input:focus { outline: none; }
+  form.s .btn { margin: 7px; height: auto; min-height: 46px; padding: 0 30px; }
+  @media (max-width: 860px) {
+    form.s { grid-template-columns: 1fr; }
+    form.s label { border-right: 0; border-bottom: 1px solid var(--line); }
+    form.s .btn { height: 50px; }
+    .box { padding: 22px 18px 18px; }
+  }
+  .owners { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 36px; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--ink-2); }
+  .owners b { font-size: 15px; font-weight: 800; letter-spacing: -.01em; color: var(--ink-2); }
+  .owners small { margin-left: auto; font-size: 13.5px; color: var(--ink-3); }
+
+  section.b { margin-top: 56px; }
+  .hd { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+  .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; margin-bottom: 20px; }
+  .tabs button { flex: none; border: 0; background: none; padding: 12px 18px; font-weight: 700; font-size: 15.5px; color: var(--ink); cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap; }
+  .tabs button[aria-selected="true"] { color: var(--blue); border-bottom-color: var(--blue); }
+
+  .rail { position: relative; }
+  .cards { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 4 * 18px) / 4.4); gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 16px; scrollbar-width: none; }
+  .cards::-webkit-scrollbar { display: none; }
+  @media (max-width: 1000px) { .cards { grid-auto-columns: 42%; } }
+  @media (max-width: 600px) { .cards { grid-auto-columns: 82%; } }
+  .card { scroll-snap-align: start; display: flex; flex-direction: column; background: var(--bg); border-radius: var(--r); box-shadow: var(--shadow); overflow: hidden; text-decoration: none; }
+  .card[hidden] { display: none; }
+  .card img { width: 100%; aspect-ratio: 16/10; object-fit: cover; }
+  .card .in { display: grid; gap: 3px; padding: 14px 14px 16px; flex: 1; }
+  .card h3 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .card .loc { font-size: 14px; color: var(--ink-2); }
+  .card .row { display: flex; align-items: center; gap: 8px; font-size: 14px; margin: 4px 0 10px; }
+  .card .who { font-size: 13.5px; color: var(--ink-2); margin-top: 8px; }
+  .card .bot { display: flex; align-items: end; justify-content: space-between; gap: 10px; margin-top: auto; }
+  .card .p { font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
+  .card .p small { font-size: 13px; font-weight: 500; color: var(--ink-2); letter-spacing: 0; }
+  .card .d { font-size: 13.5px; color: var(--ink-2); }
+  .card .go { flex: none; width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 8px; display: grid; place-items: center; color: var(--blue); }
+  .next { position: absolute; right: -6px; top: 38%; width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--bg); box-shadow: var(--shadow); cursor: pointer; display: grid; place-items: center; }
+  @media (max-width: 600px) { .next { display: none; } }
+
+  .banner { display: flex; align-items: center; gap: 18px; background: var(--sky); color: var(--ink); border-radius: var(--r); padding: 16px 20px; margin-top: 56px; }
+  .banner .ic { flex: none; width: 44px; height: 44px; border-radius: 10px; background: #fff; display: grid; place-items: center; }
+  .banner p { margin: 0; flex: 1; font-size: 16.5px; }
+  
+  @media (max-width: 700px) { .banner { flex-wrap: wrap; } .banner .btn { width: 100%; } }
+
+  .mapcard { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.4fr); background: var(--bg); border-radius: 16px; box-shadow: var(--shadow); overflow: hidden; }
+  .mapcard .txt { padding: 32px; display: grid; gap: 12px; align-content: center; }
+  .mapcard .txt p { margin: 0; color: var(--ink-2); }
+  .mini { position: relative; min-height: 300px; background: #e9eae4; }
+  .mini svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .pin { position: absolute; transform: translate(-50%,-100%); background: var(--bg); color: var(--ink); font-weight: 800; font-size: 13px; padding: 5px 9px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,.2); white-space: nowrap; }
+  .pin::after { content: ""; position: absolute; left: 50%; bottom: -6px; margin-left: -6px; border: 6px solid transparent; border-bottom: 0; border-top-color: var(--bg); }
+  .pin.on { background: var(--blue); color: #fff; }
+  .pin.on::after { border-top-color: var(--blue); }
+  @media (max-width: 800px) { .mapcard { grid-template-columns: 1fr; } .mini { min-height: 240px; order: -1; } .mapcard .txt { padding: 22px; } }
+  
+
+  .uses { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 18px; }
+  .use { position: relative; border-radius: var(--r); overflow: hidden; text-decoration: none; color: #fff; aspect-ratio: 4/3; background: #333; }
+  .use img { width: 100%; height: 100%; object-fit: cover; }
+  .use::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 40%, rgba(0,0,0,.7)); }
+  .use div { position: absolute; left: 16px; bottom: 14px; right: 16px; z-index: 1; }
+  .use b { display: block; font-size: 19px; }
+  .use small { font-size: 14px; opacity: .9; }
+  @media (max-width: 900px) { .uses { grid-template-columns: 1fr 1fr; } }
+
+  .how { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 24px; }
+  .how div { display: grid; grid-template-columns: 48px 1fr; gap: 4px 14px; }
+  .how svg { grid-row: span 2; width: 48px; height: 48px; padding: 11px; border-radius: 12px; background: var(--sky); color: var(--blue); }
+  .how p { margin: 0; color: var(--ink-2); font-size: 15px; }
+  @media (max-width: 760px) { .how { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="note">Testside under opbygning · udlejere, priser og billeder er eksempler</div>
+
+<header class="top"><div class="wrap">
+  <a class="logo" href="/" aria-label="Nemlej forside"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 10a4 4 0 0 1 4-4h12.5L29 16l-8.5 10H8a4 4 0 0 1-4-4z" fill="#0a6bd6"/><circle cx="21" cy="16" r="2.8" fill="#fff"/></svg>nemlej</a>
+  <button class="hbtn lang" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>DA · kr.</button>
+  <a class="hbtn" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="9" r="3.5"/><path d="M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5"/></svg><span class="t">Log ind</span></a>
+  <button class="hbtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="t">Menu</span></button>
+</div></header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="box">
+      <h1>Lej trailere, biler og maskiner tæt på dig</h1>
+      <p class="sub">Vi samler ledigt udstyr fra lokale udlejere, så du kan se priser og booke ét sted</p>
+      <form class="s" role="search" action="kort.html">
+        <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span><small>Hvad skal du leje?</small><input name="q" placeholder="Fx trailer, minigraver, 9-personers bus"></span></label>
+        <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10" r="2.4"/></svg><span><small>Hvor</small><input name="hvor" value="Odense"></span></label>
+        <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span><small>Afhent og aflevér</small><input name="dato" placeholder="Vælg datoer"></span></label>
+        <button class="btn" type="submit">Søg</button>
+      </form>
+      <div class="owners" aria-label="Udlejere på Nemlej (eksempler)">
+        <b>Udlejer A</b><b>Udlejer B</b><b>Udlejer C</b><small>og flere udlejere på vej</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <section class="b" aria-labelledby="h-led">
+    <div class="hd"><h2 id="h-led">Ledigt i weekenden nær dig</h2><a class="link" href="kort.html">Se alt på kortet <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="rail">
+      <div class="cards" id="cards"></div>
+      <button class="next" type="button" id="next" aria-label="Flere"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m9 6 6 6-6 6"/></svg></button>
+    </div>
+  </section>
+
+  <section class="b">
+    <div class="mapcard">
+      <div class="txt">
+        <h2>Find det på kortet</h2>
+        <p>Se, hvor du kan hente udstyret, og hvad der er ledigt i din periode. Udstyret har GPS, så det, der står som ledigt, også holder på pladsen.</p>
+        <div><a class="btn" href="kort.html">Åbn kortet</a></div>
+      </div>
+      <div class="mini" aria-hidden="true">
+        <svg viewBox="0 0 600 320" preserveAspectRatio="xMidYMid slice"><rect width="600" height="320" fill="#e9eae4"/><path d="M380 0c-10 60 40 100 30 160s50 110 190 120V0z" fill="#cfe1ea"/><g fill="none" stroke="#fff" stroke-linecap="round"><path d="M0 170c120-10 240 20 330-20s170-30 270-10" stroke-width="12"/><path d="M230 0c10 70-20 130 20 180s30 100 20 140" stroke-width="10"/><path d="M0 70c120 20 170-20 270 20s130 0 170-40" stroke-width="6"/><path d="M60 320c30-60 90-90 180-100s200 10 260-30" stroke-width="6"/></g><g font-family="Figtree,sans-serif" font-size="12" font-weight="600" fill="#6b7280"><text x="262" y="200">Odense C</text><text x="120" y="240">Odense SV</text><text x="110" y="120">Tarup</text></g></svg>
+        <span class="pin on" style="left:26%;top:70%">245 kr.</span>
+        <span class="pin" style="left:20%;top:40%">1.150 kr.</span>
+        <span class="pin" style="left:52%;top:30%">695 kr.</span>
+        <span class="pin" style="left:62%;top:78%">175 kr.</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="banner">
+    <span class="ic"><svg width="26" height="26" viewBox="0 0 32 32"><path d="M4 10a4 4 0 0 1 4-4h12.5L29 16l-8.5 10H8a4 4 0 0 1-4-4z" fill="#0a6bd6"/><circle cx="21" cy="16" r="2.8" fill="#fff"/></svg></span>
+    <p><b>Er du udlejer?</b> Kom gratis på Nemlej, og få bookingerne direkte ind i jeres eget system.</p>
+    <a class="btn out" href="#">Læs mere</a>
+  </div>
+
+  <section class="b" aria-labelledby="h-use">
+    <div class="hd"><h2 id="h-use">Lej til opgaven</h2></div>
+    <div class="uses">
+      <a class="use" href="#"><img src="img/trailer.webp" alt="Lukket trailer"><div><b>Flytning</b><small>Trailere og varevogne</small></div></a>
+      <a class="use" href="#"><img src="img/minigraver-poster.webp" alt="Minigraver"><div><b>Have og grund</b><small>Minigravere og fræsere</small></div></a>
+      <a class="use" href="#"><img src="img/gummiged-poster.webp" alt="Gummiged"><div><b>Byggeplads</b><small>Læssere og mandskabsvogne</small></div></a>
+      <a class="use" href="#"><img src="img/autocamper.webp" alt="Autocamper"><div><b>Ferie</b><small>Autocampere</small></div></a>
+    </div>
+  </section>
+
+  <section class="b" aria-labelledby="h-how">
+    <div class="hd"><h2 id="h-how">Sådan lejer du</h2></div>
+    <div class="how">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><h3>Søg og sammenlign</h3><p>Se priser og ledighed hos flere udlejere på én gang.</p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><h3>Send en booking</h3><p>Den går direkte til udlejeren. Det koster ikke noget at booke.</p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10a3 3 0 0 1 3-3h9l5 5-5 5H7a3 3 0 0 1-3-3z"/><circle cx="16" cy="12" r="1.5"/></svg><h3>Hent og kør</h3><p>Udlejeren bekræfter, og du får lejeaftalen på mail.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <div><b>Lej</b><a href="#">Trailere</a><a href="#">Varevogne</a><a href="#">Mandskabsvogne</a><a href="#">Maskiner</a></div>
+  <div><b>Udlejere</b><a href="#">Kom på Nemlej</a><a href="#">Log ind</a></div>
+  <div><b>Nemlej</b><a href="#">Sådan virker det</a><a href="#">Kontakt</a></div>
+  <div><b>Drives af</b>Vevisec ApS, Odense</div>
+</div></footer>
+
+<script>
+{
+  const items = [
+    { k: 'Maskiner', t: 'Minigraver, 1,8 t', l: 'Tarup', img: 'minigraver-poster', s: 'Ledig nu', x: 'Levering mulig', w: 'Udlejer B', p: '1.150', d: '18. dec. – 20. dec.' },
+    { k: 'Maskiner', t: 'Gummiged med pallegafler', l: 'Tarup', img: 'gummiged-poster', s: 'Ledig fra lørdag', later: true, x: 'Levering mulig', w: 'Udlejer B', p: '1.350', d: '19. dec. – 20. dec.' },
+    { k: 'Varevogne', t: 'Varevogn, 12 m³', l: 'Odense C', img: 'varevogn', s: 'Ledig nu', x: '150 km inkluderet pr. døgn', w: 'Udlejer D', p: '695', d: '18. dec. – 20. dec.' },
+    { k: 'Trailere', t: 'Lukket trailer, 750 kg', l: 'Odense SV', img: 'trailer', s: 'Ledig nu', x: 'Presenning og spændebånd med', w: 'Udlejer A', p: '245', d: '18. dec. – 20. dec.' },
+    { k: 'Mandskabsvogne', t: 'Mandskabsvogn, 6 pers.', l: 'Ringe', img: 'forside-maskinpark-poster', s: 'Ledig nu', x: 'Værktøjsrum og trækkrog', w: 'Udlejer C', p: '650', d: '18. dec. – 20. dec.' },
+    { k: 'Trailere', t: 'Åben trailer med net', l: 'Højme', img: 'udlejning', s: 'Ledig nu', x: 'Net med', w: 'Udlejer E', p: '175', d: '18. dec. – 20. dec.' },
+  ];
+  const tabsEl = document.getElementById('tabs'), cardsEl = document.getElementById('cards');
+  const tabs = ['Alle', 'Trailere', 'Varevogne', 'Mandskabsvogne', 'Maskiner'];
+  tabsEl.innerHTML = tabs.map((t, i) => `<button role="tab" aria-selected="${i === 0}" data-k="${t}">${t}</button>`).join('');
+  cardsEl.innerHTML = items.map(i => `<a class="card" href="kort.html" data-k="${i.k}">
+    <img src="img/${i.img}.webp" alt="${i.t}" loading="lazy">
+    <div class="in"><h3>${i.t}</h3><span class="loc">${i.l}</span>
+      <div class="row"><span class="ok${i.later ? ' later' : ''}">${i.s}</span></div>
+      <span class="deal">${i.x}</span>
+      <span class="who">${i.w}</span>
+      <div class="bot"><div><div class="p">${i.p} kr. <small>pr. døgn</small></div><div class="d">${i.d}</div></div><span class="go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m9 6 6 6-6 6"/></svg></span></div>
+    </div></a>`).join('');
+  tabsEl.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    tabsEl.querySelectorAll('button').forEach(x => x.setAttribute('aria-selected', x === b));
+    cardsEl.querySelectorAll('.card').forEach(c => c.hidden = b.dataset.k !== 'Alle' && c.dataset.k !== b.dataset.k);
+    cardsEl.scrollTo({ left: 0 });
+  });
+  document.getElementById('next').addEventListener('click', () => cardsEl.scrollBy({ left: cardsEl.clientWidth * .8, behavior: 'smooth' }));
+}
+</script>
+</body>
+</html>
