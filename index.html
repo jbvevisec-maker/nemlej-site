@@ -8,8 +8,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 48%27%3E%3Crect x=%275%27 y=%279%27 width=%2738%27 height=%2734%27 rx=%277%27 fill=%27%234f46e5%27/%3E%3Crect x=%275%27 y=%279%27 width=%2738%27 height=%2710%27 rx=%275%27 fill=%27%234338ca%27/%3E%3Cpath d=%27M14 5v8M34 5v8%27 stroke=%27%230a1b2b%27 stroke-width=%273.5%27 stroke-linecap=%27round%27/%3E%3Cpath d=%27m15.5 30 6 6 11-12%27 fill=%27none%27 stroke=%27%23fff%27 stroke-width=%274%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
 <link rel="stylesheet" href="v2.css">
 <style>
-  .hero { background: linear-gradient(180deg, #e2e5ff 0%, #eef0ff 60%, var(--page) 100%); padding: 40px 0 48px; }
-  .box { background: var(--bg); border-radius: 16px; box-shadow: var(--shadow); padding: 32px 36px 24px; }
+  .hero { padding: 40px 0 44px; }
+  .box { color: var(--ink); background: var(--bg); border-radius: 16px; box-shadow: var(--shadow); padding: 32px 36px 24px; }
   .box p.sub { margin: 6px 0 24px; font-size: 18px; color: var(--ink-2); }
   form.s { display: grid; grid-template-columns: minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr) auto; border: 1px solid var(--line); border-radius: 10px; }
   form.s label { display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-right: 1px solid var(--line); cursor: text; }
@@ -37,7 +37,7 @@
   .hd .lead { margin: 4px 0 0; color: var(--ink-2); font-size: 15.5px; }
   .hd { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
   section.b:not(.alt) .card, section.b:not(.alt) .help > div { border: 1px solid #e7e9f5; }
-  section.b:not(.alt) .help > div { background: var(--page); box-shadow: none; }
+  section.b:not(.alt) .help > div { background: #f5f6fe; box-shadow: none; }
   @media (max-width: 700px) { section.b { padding: 22px 16px 24px; border-radius: 16px; margin-top: 16px; } .hd { flex-wrap: wrap; align-items: start; } .hd .lead { font-size: 14.5px; } }
   .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; margin-bottom: 20px; }
   .tabs button { flex: none; border: 0; background: none; padding: 12px 18px; font-weight: 700; font-size: 15.5px; color: var(--ink); cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap; }
@@ -93,9 +93,9 @@
   .how p { margin: 0; color: var(--ink-2); font-size: 15px; }
   @media (max-width: 760px) { .how { grid-template-columns: 1fr; } }
   .trust { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
-  .trust li { display: flex; gap: 12px; align-items: center; background: rgba(255,255,255,.7); border-radius: 12px; padding: 12px 14px; font-size: 14px; color: var(--ink-2); }
+  .trust li { display: flex; gap: 12px; align-items: center; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2); border-radius: 12px; padding: 12px 14px; font-size: 14px; color: #e0e7ff; }
   .trust svg { flex: none; width: 34px; height: 34px; padding: 7px; border-radius: 9px; background: var(--bg); color: var(--blue); }
-  .trust b { display: block; color: var(--ink); font-size: 15px; }
+  .trust b { display: block; color: #fff; font-size: 15px; }
   @media (max-width: 860px) { .trust { grid-template-columns: 1fr; gap: 8px; } .trust li { padding: 10px 12px; } }
   .kats { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
   .kat { display: flex; align-items: center; gap: 14px; background: var(--bg); border-radius: 12px; box-shadow: 0 1px 3px rgba(10,27,43,.06); border: 1px solid #e7e9f5; padding: 14px 16px; text-decoration: none; transition: border-color .15s, box-shadow .15s; }
@@ -111,8 +111,6 @@
   .udl h2 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); }
   .udl p { margin: 10px 0 20px; color: #e0e7ff; font-size: 17px; max-width: 48ch; }
   .udl .cta { display: flex; flex-wrap: wrap; gap: 10px; }
-  .btn.wh { background: #fff; color: var(--blue); } .btn.wh:hover { background: #eef2ff; }
-  .btn.ghost { background: transparent; border: 1px solid rgba(255,255,255,.7); color: #fff; } .btn.ghost:hover { background: rgba(255,255,255,.1); }
   .mock { background: #fff; color: var(--ink); border-radius: 14px; box-shadow: 0 20px 40px rgba(10,27,43,.25); padding: 16px 18px; transform: rotate(1.5deg); }
   .mh { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
   .mh small { color: var(--ink-3); font-size: 12.5px; }
@@ -142,7 +140,7 @@
   <button class="hbtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="t">Menu</span></button>
 </div></header>
 
-<section class="hero">
+<section class="hero blue-top">
   <div class="wrap">
     <div class="box">
       <h1>Lej trailere, biler og maskiner tæt på dig</h1>

@@ -8,10 +8,11 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 48%27%3E%3Crect x=%275%27 y=%279%27 width=%2738%27 height=%2734%27 rx=%277%27 fill=%27%234f46e5%27/%3E%3Crect x=%275%27 y=%279%27 width=%2738%27 height=%2710%27 rx=%275%27 fill=%27%234338ca%27/%3E%3Cpath d=%27M14 5v8M34 5v8%27 stroke=%27%230a1b2b%27 stroke-width=%273.5%27 stroke-linecap=%27round%27/%3E%3Cpath d=%27m15.5 30 6 6 11-12%27 fill=%27none%27 stroke=%27%23fff%27 stroke-width=%274%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
 <link rel="stylesheet" href="v2.css">
 <style>
-  .hero { background: linear-gradient(180deg, #e2e5ff 0%, #eef0ff 60%, var(--page) 100%); padding: 48px 0 56px; }
+  .hero { padding: 48px 0 56px; }
   .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 40px; align-items: center; }
   .hero h1 { font-size: clamp(1.9rem, 4vw, 2.7rem); }
-  .hero p { font-size: 18px; color: var(--ink-2); margin: 12px 0 22px; max-width: 46ch; }
+  .hero .shot { color: var(--ink); }
+  .hero p { font-size: 18px; color: #e0e7ff; margin: 12px 0 22px; max-width: 46ch; }
   .cta { display: flex; flex-wrap: wrap; gap: 10px; }
   .shot { position: relative; }
   .shot .card { background: var(--bg); border-radius: 14px; box-shadow: var(--shadow); overflow: hidden; width: min(320px, 100%); margin-left: auto; }
@@ -62,12 +63,12 @@
   <button class="hbtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="t">Menu</span></button>
 </div></header>
 
-<section class="hero">
+<section class="hero blue-top">
   <div class="wrap">
     <div>
       <h1>Få jeres udstyr ud til flere lejere</h1>
       <p>Nemlej viser jeres trailere, biler og maskiner for folk, der leder i nærheden. De booker direkte hos jer, med jeres priser og jeres betingelser.</p>
-      <div class="cta"><a class="btn" href="https://nemtrack.dk/kontakt/">Skriv til os</a><a class="btn out" href="#saadan">Sådan virker det</a></div>
+      <div class="cta"><a class="btn wh" href="https://nemtrack.dk/kontakt/">Skriv til os</a><a class="btn ghost" href="#saadan">Sådan virker det</a></div>
     </div>
     <div class="shot" aria-hidden="true">
       <div class="card"><img src="img/minigraver-poster.webp" alt=""><div class="in"><b>Minigraver, 1,8 t</b><span style="color:var(--ink-2);font-size:14px">Jeres plads · 3,2 km fra lejeren</span><span class="ok">Ledig nu</span><div class="p">1.150 kr. <small>pr. døgn</small></div></div></div>

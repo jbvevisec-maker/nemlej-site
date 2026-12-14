@@ -7,8 +7,8 @@
   --ink-2: #3b4a5c;
   --ink-3: #6b7787;
   --bg: #ffffff;
-  --band: #eff1fb;
-  --page: #f6f7fd;
+  --band: #e3e7fc;
+  --page: #eef0fc;
   --line: #dcdfe4;
   --blue: #4f46e5;
   --blue-2: #4338ca;
@@ -61,7 +61,7 @@ h3 { font-size: 1.05rem; font-weight: 700; }
 .pill { display: inline-block; background: var(--green); color: #fff; font-weight: 700; font-size: 13px; border-radius: 6px; padding: 1px 7px; }
 .deal { display: inline-flex; align-items: center; gap: 6px; background: var(--green-soft); color: var(--green); font-weight: 700; font-size: 12.5px; border-radius: 6px; padding: 3px 8px; }
 
-.foot { margin-top: 80px; background: #eceefa; padding: 40px 0 56px; color: var(--ink-2); font-size: 14px; }
+.foot { margin-top: 80px; background: #dfe3fb; padding: 40px 0 56px; color: var(--ink-2); font-size: 14px; }
 .foot .wrap { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 24px; }
 .foot b { display: block; color: var(--ink); margin-bottom: 8px; }
 .foot a { display: block; text-decoration: none; padding: 3px 0; }
@@ -88,3 +88,8 @@ h3 { font-size: 1.05rem; font-weight: 700; }
 .hnav a { text-decoration: none; font-weight: 600; font-size: 15px; color: var(--ink-2); padding: 8px 12px; border-radius: 8px; }
 .hnav a:hover, .hnav a[aria-current="page"] { color: var(--blue); background: var(--sky); }
 @media (min-width: 1100px) { .hnav { display: flex; } .top .logo:has(+ .hnav) { margin-right: 18px; } }
+
+/* Farvet top (Nemtrack-blå) */
+.blue-top { background: radial-gradient(1200px 400px at 85% -10%, rgba(129,140,248,.55), transparent 60%), linear-gradient(160deg, #3f37c9 0%, #4f46e5 50%, #6366f1 100%); color: #fff; }
+.btn.wh { background: #fff; color: var(--blue); border: 0; } .btn.wh:hover { background: #eef2ff; }
+.btn.ghost { background: transparent; border: 1px solid rgba(255,255,255,.75); color: #fff; } .btn.ghost:hover { background: rgba(255,255,255,.12); }
