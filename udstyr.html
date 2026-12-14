@@ -120,6 +120,11 @@
   .sc div { padding: 10px 12px 12px; display: grid; gap: 2px; }
   .sc b { font-size: 15px; } .sc small { color: var(--ink-2); font-size: 13px; }
   .sc .p { font-weight: 800; font-size: 17px; margin-top: 4px; } .sc .p span { font-weight: 500; font-size: 12.5px; color: var(--ink-2); }
+  .steps { list-style: none; margin: 0 0 16px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; counter-reset: st; }
+  .steps li { counter-increment: st; display: grid; gap: 6px; font-size: 12.5px; font-weight: 700; color: var(--ink-3); }
+  .steps li::before { content: counter(st); display: grid; place-items: center; height: 6px; border-radius: 3px; background: var(--line); font-size: 0; }
+  .steps li.done, .steps li[aria-current] { color: var(--blue); }
+  .steps li.done::before, .steps li[aria-current]::before { background: var(--blue); }
   [hidden] { display: none !important; }
 
   .mbar { display: none; }
@@ -148,14 +153,14 @@
 </div></header>
 
 <main class="wrap">
-  <nav class="crumbs" aria-label="Brødkrummer"><a href="/">Nemlej</a><span>›</span><a href="kort.html" id="c-kat">Trailere</a><span>›</span><span id="c-sted">Odense</span></nav>
+  <nav class="crumbs" aria-label="Brødkrummer"><a href="/">Forside</a><span>›</span><a href="kategori.html" id="c-kat">Trailere</a><span id="c-subw"><span>›</span> <a href="kategori.html" id="c-sub">Lukkede trailere</a></span><span>›</span><span id="c-sted">Odense</span></nav>
 
   <div class="head">
     <div>
       <h1 id="t">Udstyr</h1>
       <div class="meta"><span id="status" class="ok">Ledig nu</span><span id="sted"></span><span id="who"></span></div>
     </div>
-    <a class="link back" href="kort.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Tilbage til kortet</a>
+    <a class="link back" href="kort.html" id="backlink"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span id="backt">Tilbage til kortet</span></a>
   </div>
 
   <div class="gal" id="gal"></div>
@@ -200,6 +205,7 @@
     </div>
 
     <aside class="book" id="book" aria-label="Booking">
+      <ol class="steps" id="steps" aria-label="Trin i bookingen"><li aria-current="step">Datoer</li><li>Dine oplysninger</li><li>Sendt</li></ol>
       <div id="s1">
         <div class="price"><b id="bp">245 kr.</b><span>pr. døgn</span></div>
         <div class="when" style="margin-top:14px">
@@ -243,7 +249,7 @@
 <div class="mbar"><div><b id="mb">545 kr.</b><small id="ms">18.–21. dec.</small></div><a class="btn" href="#book">Book</a></div>
 
 <footer class="foot"><div class="wrap">
-  <div><b>Lej</b><a href="kort.html?kat=Trailere">Trailere</a><a href="kort.html?kat=Varevogne">Varevogne</a><a href="kort.html?kat=Mandskabsvogne">Mandskabsvogne</a><a href="kort.html?kat=Maskiner">Maskiner</a></div>
+  <div><b>Lej</b><a href="kategori.html?k=trailere">Trailere</a><a href="kategori.html?k=varevogne">Varevogne</a><a href="kategori.html?k=mandskabsvogne">Mandskabsvogne</a><a href="kategori.html?k=maskiner">Maskiner</a><a href="kort.html">Alt på kortet</a></div>
   <div><b>Udlejere</b><a href="udlejere.html">Kom på Nemlej</a><a href="udlejere.html#login">Log ind</a></div>
   <div><b>Nemlej</b><a href="udlejere.html#saadan">Sådan virker det</a><a href="https://nemtrack.dk/kontakt/">Kontakt</a></div>
   <div><b>Drives af</b>Vevisec ApS, Odense</div>
@@ -267,7 +273,14 @@
   $('status').textContent = it.s; $('status').className = 'ok' + (it.later ? ' later' : '');
   $('sted').textContent = it.l + ' · ' + it.km + ' km fra dig';
   $('who').textContent = 'Udlejes af ' + it.w;
-  $('c-kat').textContent = it.k; $('c-sted').textContent = it.l;
+  const KAT = NEMLEJ_KAT.find(c => c.k === it.k), SUB = KAT && KAT.subs.find(x => x.id === it.u);
+  $('c-kat').textContent = it.k; $('c-sted').textContent = it.t;
+  if (KAT) {
+    $('c-kat').href = 'kategori.html?k=' + KAT.id;
+    const subHref = KAT.subs.length > 1 ? `kategori.html?k=${KAT.id}&t=${SUB.id}` : 'kategori.html?k=' + KAT.id;
+    if (KAT.subs.length > 1) { $('c-sub').textContent = SUB.t; $('c-sub').href = subHref; } else $('c-subw').remove();
+    $('backlink').href = subHref; $('backt').textContent = 'Tilbage til ' + SUB.t.toLowerCase();
+  }
   const g = it.gal.slice(0, 3);
   $('gal').className = 'gal' + (g.length === 1 ? ' one' : g.length === 2 ? ' two' : '');
   $('gal').innerHTML = g.map((f, n) => `<img src="img/${f}.webp" alt="${n ? 'Billede ' + (n + 1) + ' af ' : ''}${it.t}"${n ? ' loading="lazy"' : ''}>`).join('');
@@ -279,7 +292,8 @@
   const km = i => parseFloat(i.km.replace(',', '.'));
   const sim = NEMLEJ.filter(i => i.id !== it.id).sort((a, b) => (b.k === it.k) - (a.k === it.k) || km(a) - km(b)).slice(0, 4);
   $('sim').innerHTML = sim.map(i => `<a class="sc" href="udstyr.html?id=${i.id}"><img src="img/${i.img}.webp" alt="${i.t}" loading="lazy"><div><b>${i.t}</b><small>${i.l} · ${i.w}</small><span class="ok${i.later ? ' later' : ''}">${i.s}</span><span class="p">${kr(i.p)} <span>pr. døgn</span></span></div></a>`).join('');
-  $('simall').href = 'kort.html?kat=' + encodeURIComponent(it.k);
+  $('simall').href = KAT ? 'kategori.html?k=' + KAT.id : 'kort.html';
+  $('simall').textContent = 'Se alle ' + it.k.toLowerCase() + ' →';
   $('av').textContent = it.w.slice(-1);
   $('own').textContent = it.w;
   $('ownp').textContent = 'Afhentning i ' + it.l + '. Åbent hverdage 7 til 17 og lørdag 8 til 12.';
@@ -334,15 +348,16 @@
   $('go').addEventListener('click', () => {
     const tot = draw();
     $('recap').innerHTML = `<b>${it.t}</b><br>${lbl(s)} ${$('t1').value} til ${lbl(e).toLowerCase()} ${$('t2').value}<br>I alt ${kr(tot)} hos ${it.w}`;
-    $('s1').hidden = true; $('s2').hidden = false; $('s2').querySelector('input').focus();
+    $('s1').hidden = true; $('s2').hidden = false; $('s2').querySelector('input').focus(); step(1);
   });
-  $('back').addEventListener('click', () => { $('s2').hidden = true; $('s1').hidden = false; });
+  const step = n => [...$('steps').children].forEach((li, i) => { li.classList.toggle('done', i < n); if (i === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); });
+  $('back').addEventListener('click', () => { $('s2').hidden = true; $('s1').hidden = false; step(0); });
   $('s2').addEventListener('submit', ev => {
     ev.preventDefault();
     $('donep').textContent = `${it.w} får din booking og bekræfter den. Du får lejeaftalen på ${ev.target.mail.value}.`;
-    $('s2').hidden = true; $('s3').hidden = false;
+    $('s2').hidden = true; $('s3').hidden = false; step(2); $('steps').lastElementChild.classList.add('done');
   });
-  $('again').addEventListener('click', () => { $('s2').reset(); $('s3').hidden = true; $('s1').hidden = false; });
+  $('again').addEventListener('click', () => { $('s2').reset(); $('s3').hidden = true; $('s1').hidden = false; $('steps').lastElementChild.classList.remove('done'); step(0); });
   draw();
 }
 </script>

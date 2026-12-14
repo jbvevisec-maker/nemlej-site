@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Nemlej · lej udstyr</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 48%27%3E%3Crect x=%275%27 y=%279%27 width=%2738%27 height=%2734%27 rx=%277%27 fill=%27%234f46e5%27/%3E%3Crect x=%275%27 y=%279%27 width=%2738%27 height=%2710%27 rx=%275%27 fill=%27%234338ca%27/%3E%3Cpath d=%27M14 5v8M34 5v8%27 stroke=%27%230a1b2b%27 stroke-width=%273.5%27 stroke-linecap=%27round%27/%3E%3Cpath d=%27m15.5 30 6 6 11-12%27 fill=%27none%27 stroke=%27%23fff%27 stroke-width=%274%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="v2.css">
+<style>
+  .khero { background: linear-gradient(180deg, #e2e5ff 0%, #eef0ff 60%, var(--page) 100%); padding: 20px 0 36px; }
+  .crumbs { font-size: 14px; color: var(--ink-3); display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+  .crumbs a { color: var(--blue); text-decoration: none; font-weight: 600; }
+  .kh { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); gap: 36px; align-items: center; background: var(--bg); border-radius: 20px; box-shadow: var(--shadow); padding: 20px; }
+  .kh .tx { padding: 12px 8px 12px 16px; }
+  .kh h1 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); letter-spacing: -.02em; line-height: 1.1; text-wrap: balance; }
+  .kh p { margin: 12px 0 18px; color: var(--ink-2); font-size: 17px; max-width: 52ch; }
+  .kh .cta { display: flex; flex-wrap: wrap; gap: 10px; }
+  .kh img { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 14px; filter: brightness(1.06); }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .facts span { background: var(--sky); color: var(--blue); font-weight: 700; font-size: 13.5px; border-radius: 999px; padding: 5px 12px; }
+  @media (max-width: 820px) { .kh { grid-template-columns: 1fr; gap: 6px; padding: 12px; } .kh .tx { padding: 8px 6px 10px; order: 2; } .kh p { font-size: 16px; } .kh .cta .btn { flex: 1; } }
+
+  section.b { margin-top: 24px; padding: 32px 36px 36px; border-radius: 20px; background: var(--bg); border: 1px solid #e7e9f5; }
+  section.b.alt { background: var(--band); border-color: transparent; }
+  .hd { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+  .hd .lead { margin: 4px 0 0; color: var(--ink-2); font-size: 15.5px; }
+  @media (max-width: 700px) { section.b { padding: 22px 16px 24px; border-radius: 16px; margin-top: 16px; } }
+
+  /* Underkategorier */
+  .subs { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0,1fr)); gap: 18px; }
+  .sub { display: flex; flex-direction: column; background: var(--bg); border-radius: 18px; padding: 12px; text-decoration: none; transition: box-shadow .15s, transform .15s; }
+  .sub:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+  .sub img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 12px; filter: brightness(1.06); }
+  .sub .in { display: flex; flex-direction: column; gap: 6px; padding: 14px 8px 6px; flex: 1; }
+  .sub b { font-size: 20px; letter-spacing: -.01em; }
+  .sub small { color: var(--ink-2); font-size: 14.5px; }
+  .sub .meta { margin-top: 8px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; font-size: 14px; color: var(--ink-2); align-items: center; }
+  .sub .meta strong { color: var(--ink); font-size: 17px; }
+  .sub .go { margin-top: 12px; align-self: stretch; justify-content: center; }
+  @media (max-width: 860px) { .subs { grid-template-columns: 1fr; } }
+
+  /* Skift mellem typer */
+  .types { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-bottom: 18px; }
+  .types a { flex: none; text-decoration: none; font-weight: 700; font-size: 15px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; }
+  .types a[aria-current="page"] { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+  /* Liste */
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+  .bar b { font-size: 17px; }
+  .bar .ctl { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .tog { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14.5px; cursor: pointer; }
+  .tog input { width: 18px; height: 18px; accent-color: var(--blue); }
+  .bar select { height: 40px; border: 1px solid var(--line); border-radius: 8px; padding: 0 10px; font: 600 14.5px inherit; font-family: inherit; color: var(--ink); background: var(--bg); }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px; }
+  @media (max-width: 980px) { .grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+  @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+  .pc { display: flex; flex-direction: column; background: var(--band); border-radius: 18px; padding: 10px; text-decoration: none; transition: box-shadow .15s, transform .15s; }
+  .pc:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+  .pc img { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 12px; filter: brightness(1.06); }
+  .pc .in { background: var(--bg); border-radius: 12px; margin-top: 10px; padding: 14px 14px 16px; display: grid; gap: 4px; flex: 1; }
+  .pc h3 { font-size: 17px; }
+  .pc .loc { font-size: 14px; color: var(--ink-2); }
+  .pc .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 4px 0 8px; }
+  .pc .bot { display: flex; align-items: end; justify-content: space-between; gap: 10px; margin-top: auto; }
+  .pc .p { font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
+  .pc .p small { font-size: 13px; font-weight: 500; color: var(--ink-2); letter-spacing: 0; }
+  .pc .vis { color: var(--blue); font-weight: 700; font-size: 14.5px; }
+  .empty { background: var(--bg); border-radius: 14px; padding: 24px; text-align: center; color: var(--ink-2); }
+
+  /* Godt at vide */
+  .gv { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; list-style: none; margin: 0; padding: 0; }
+  .gv li { background: var(--bg); border-radius: 14px; padding: 16px 18px; font-size: 15px; color: var(--ink-2); display: flex; gap: 12px; align-items: start; }
+  .gv svg { flex: none; width: 22px; height: 22px; color: var(--blue); margin-top: 1px; }
+  @media (max-width: 860px) { .gv { grid-template-columns: 1fr; } }
+  .mapcta { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .mapcta p { margin: 4px 0 0; color: var(--ink-2); }
+  main { padding-bottom: 48px; }
+</style>
+</head>
+<body>
+<div class="note">Testside under opbygning · udlejere, priser og billeder er eksempler</div>
+
+<header class="top"><div class="wrap">
+  <a class="logo" href="/" aria-label="Nemlej forside"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="38" height="34" rx="7" fill="#4f46e5"/><rect x="5" y="9" width="38" height="10" rx="5" fill="#4338ca"/><path d="M14 5v8M34 5v8" stroke="#0a1b2b" stroke-width="3.5" stroke-linecap="round"/><path d="m15.5 30 6 6 11-12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lw">nemlej</span></a>
+  <a class="hbtn" href="udlejere.html#login"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="9" r="3.5"/><path d="M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5"/></svg><span class="t">Log ind</span></a>
+  <button class="hbtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="t">Menu</span></button>
+</div></header>
+
+<section class="khero"><div class="wrap">
+  <nav class="crumbs" aria-label="Brødkrummer" id="crumbs"></nav>
+  <div class="kh">
+    <div class="tx">
+      <h1 id="h1">Trailere</h1>
+      <p id="intro"></p>
+      <div class="cta" id="cta"></div>
+      <div class="facts" id="facts"></div>
+    </div>
+    <img id="himg" src="img/trailer.webp" alt="">
+  </div>
+</div></section>
+
+<main class="wrap" id="main"></main>
+
+<footer class="foot"><div class="wrap">
+  <div><b>Lej</b><a href="kategori.html?k=trailere">Trailere</a><a href="kategori.html?k=varevogne">Varevogne</a><a href="kategori.html?k=mandskabsvogne">Mandskabsvogne</a><a href="kategori.html?k=maskiner">Maskiner</a><a href="kort.html">Alt på kortet</a></div>
+  <div><b>Udlejere</b><a href="udlejere.html">Kom på Nemlej</a><a href="udlejere.html#login">Log ind</a></div>
+  <div><b>Nemlej</b><a href="udlejere.html#saadan">Sådan virker det</a><a href="https://nemtrack.dk/kontakt/">Kontakt</a></div>
+  <div><b>Drives af</b>Vevisec ApS, Odense</div>
+</div></footer>
+
+<script src="data.js"></script>
+<script src="site.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const kr = n => n.toLocaleString('da-DK') + ' kr.';
+  const km = i => parseFloat(i.km.replace(',', '.'));
+  const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  const check = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+  const q = new URLSearchParams(location.search);
+  const kat = NEMLEJ_KAT.find(c => c.id === q.get('k')) || NEMLEJ_KAT[0];
+  const single = kat.subs.length === 1;
+  const sub = single ? kat.subs[0] : kat.subs.find(s => s.id === q.get('t'));
+  const items = NEMLEJ.filter(i => i.k === kat.k);
+  const inSub = s => items.filter(i => i.u === s.id);
+  const ledig = i => !i.later;
+  const kHref = `kategori.html?k=${kat.id}`;
+
+  // Brødkrummer
+  $('crumbs').innerHTML = `<a href="/">Forside</a><span>›</span>` + (sub && !single
+    ? `<a href="${kHref}">${kat.k}</a><span>›</span><span>${sub.t}</span>`
+    : `<span>${kat.k}</span>`);
+
+  // Top
+  const title = sub ? sub.t : kat.k;
+  document.title = 'Nemlej · ' + title;
+  $('h1').textContent = (sub && !single ? '' : 'Lej ') + (sub && !single ? sub.t : kat.k.toLowerCase());
+  if (sub && !single) $('h1').textContent = sub.t;
+  $('intro').textContent = sub && !single ? sub.d + '. Vælg det udstyr, du vil leje, og send en booking direkte til udlejeren.' : kat.intro;
+  $('himg').src = `img/${(sub && !single ? sub.img : kat.img)}.webp`;
+  $('himg').alt = title;
+  const shown = sub ? inSub(sub) : items;
+  const fra = Math.min(...shown.map(i => i.p));
+  const udl = new Set(shown.map(i => i.w)).size;
+  $('facts').innerHTML = `<span>${shown.length} stk.</span><span>Fra ${kr(fra)} pr. døgn</span><span>${udl} ${udl === 1 ? 'udlejer' : 'udlejere'}</span>`;
+  $('cta').innerHTML = sub
+    ? `<a class="btn" href="#liste">Se ${title.toLowerCase()}</a><a class="btn out" href="kort.html?kat=${encodeURIComponent(kat.k)}">Se på kortet</a>`
+    : `<a class="btn" href="#typer">Vælg type</a><a class="btn out" href="kort.html?kat=${encodeURIComponent(kat.k)}">Se på kortet</a>`;
+
+  const godt = `<section class="b alt" aria-labelledby="h-gv">
+    <div class="hd"><div><h2 id="h-gv">Godt at vide om ${kat.fl}</h2><p class="lead">Det er godt at have styr på, før du henter</p></div></div>
+    <ul class="gv">${kat.godt.map(g => `<li>${check}<span>${g}</span></li>`).join('')}</ul>
+  </section>`;
+  const map = `<section class="b"><div class="mapcta"><div><h2>Vil du hellere se det på kortet?</h2><p>Se alle udlejernes pladser, og find det, der er tættest på dig.</p></div><a class="btn" href="kort.html?kat=${encodeURIComponent(kat.k)}">Åbn kortet</a></div></section>`;
+
+  if (!sub) {
+    // Trin 1: vælg type
+    $('main').innerHTML = `<section class="b alt" id="typer" aria-labelledby="h-typer">
+      <div class="hd"><div><h2 id="h-typer">Hvilken type ${kat.ent} skal du bruge?</h2><p class="lead">Vælg en type for at se, hvad der er ledigt</p></div></div>
+      <div class="subs" style="--n:${kat.subs.length}">${kat.subs.map(s => {
+        const r = inSub(s), led = r.filter(ledig).length;
+        return `<a class="sub" href="${kHref}&t=${s.id}"><img src="img/${s.img}.webp" alt="${s.t}" loading="lazy"><span class="in"><b>${s.t}</b><small>${s.d}</small><span class="meta"><span>Fra <strong>${kr(Math.min(...r.map(i => i.p)))}</strong> pr. døgn</span><span class="ok">${led} af ${r.length} ledige nu</span></span><span class="btn go">Se ${s.t.toLowerCase()}</span></span></a>`;
+      }).join('')}</div>
+    </section>` + godt + map;
+  } else {
+    // Trin 2: vælg udstyr
+    const types = single ? '' : `<nav class="types" aria-label="Typer">${kat.subs.map(s => `<a href="${kHref}&t=${s.id}"${s === sub ? ' aria-current="page"' : ''}>${s.t}</a>`).join('')}</nav>`;
+    $('main').innerHTML = `<section class="b" id="liste" aria-labelledby="h-liste">
+      ${types}
+      <div class="bar"><b id="h-liste"></b><div class="ctl"><label class="tog"><input type="checkbox" id="kun">Kun ledige nu</label><select id="sort" aria-label="Sortér"><option value="km">Nærmest først</option><option value="p">Billigst først</option></select></div></div>
+      <div class="grid" id="grid"></div>
+    </section>` + godt + map;
+    const draw = () => {
+      let r = inSub(sub).slice();
+      if ($('kun').checked) r = r.filter(ledig);
+      r.sort($('sort').value === 'p' ? (a, b) => a.p - b.p : (a, b) => km(a) - km(b));
+      $('h-liste').textContent = `${r.length} ${r.length === 1 ? 'resultat' : 'resultater'} nær Odense`;
+      $('grid').innerHTML = r.length ? r.map(i => `<a class="pc" href="udstyr.html?id=${i.id}"><img src="img/${i.img}.webp" alt="${i.t}" loading="lazy"><div class="in"><h3>${i.t}</h3><span class="loc">${i.w} · ${i.l} · ${i.km} km</span><div class="row"><span class="ok${i.later ? ' later' : ''}">${i.s}</span>${i.x ? `<span class="deal">${i.x}</span>` : ''}</div><div class="bot"><span class="p">${kr(i.p)} <small>pr. døgn</small></span><span class="vis">Vælg ${arrow}</span></div></div></a>`).join('')
+        : `<div class="empty" style="grid-column:1/-1">Intet er ledigt lige nu. <a class="link" href="#" id="vis">Vis alle</a></div>`;
+      const v = $('vis'); if (v) v.onclick = e => { e.preventDefault(); $('kun').checked = false; draw(); };
+    };
+    $('kun').onchange = draw; $('sort').onchange = draw; draw();
+  }
+}
+</script>
+</body>
+</html>

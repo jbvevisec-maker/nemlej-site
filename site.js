@@ -2,8 +2,8 @@
 {
   const logo = document.querySelector('.top .logo');
   if (logo && !document.querySelector('.hnav') && !location.pathname.endsWith('logoer.html')) {
-    const here = new URLSearchParams(location.search).get('kat');
-    logo.insertAdjacentHTML('afterend', `<nav class="hnav" aria-label="Kategorier">${['Trailere', 'Varevogne', 'Mandskabsvogne', 'Maskiner'].map(k => `<a href="kort.html?kat=${k}"${here === k ? ' aria-current="page"' : ''}>${k}</a>`).join('')}<a href="udlejere.html"${location.pathname.endsWith('udlejere.html') ? ' aria-current="page"' : ''}>For udlejere</a></nav>`);
+    const here = new URLSearchParams(location.search).get('k');
+    logo.insertAdjacentHTML('afterend', `<nav class="hnav" aria-label="Kategorier">${[['trailere', 'Trailere'], ['varevogne', 'Varevogne'], ['mandskabsvogne', 'Mandskabsvogne'], ['maskiner', 'Maskiner']].map(([id, k]) => `<a href="kategori.html?k=${id}"${here === id ? ' aria-current="page"' : ''}>${k}</a>`).join('')}<a href="udlejere.html"${location.pathname.endsWith('udlejere.html') ? ' aria-current="page"' : ''}>For udlejere</a></nav>`);
   }
   const btn = [...document.querySelectorAll('.top .hbtn')].find(b => b.textContent.trim() === 'Menu');
   if (btn) {
@@ -13,10 +13,10 @@
       <button class="x" type="button" aria-label="Luk menu">×</button>
       <b>Lej</b>
       <a href="kort.html">Alt udstyr på kortet</a>
-      <a href="kort.html?kat=Trailere">Trailere</a>
-      <a href="kort.html?kat=Varevogne">Varevogne</a>
-      <a href="kort.html?kat=Mandskabsvogne">Mandskabsvogne</a>
-      <a href="kort.html?kat=Maskiner">Maskiner</a>
+      <a href="kategori.html?k=trailere">Trailere</a>
+      <a href="kategori.html?k=varevogne">Varevogne</a>
+      <a href="kategori.html?k=mandskabsvogne">Mandskabsvogne</a>
+      <a href="kategori.html?k=maskiner">Maskiner</a>
       <b>Nemlej</b>
       <a href="udlejere.html">For udlejere</a>
       <a href="udlejere.html#saadan">Sådan virker det</a>

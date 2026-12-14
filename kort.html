@@ -167,7 +167,7 @@
     const INTRO = { Trailere: 'Lukkede trailere til flytning, åbne trailere til haveaffald og maskintrailere til de tunge ting. De fleste kan trækkes på almindeligt kørekort B.',
       Varevogne: 'Varevogne til flytning og varetransport. Prisen er pr. døgn, og du kan se, hvor mange kilometer der er med.',
       Mandskabsvogne: 'Mandskabsvogne med plads til holdet og værktøjet. Mange har trækkrog, så traileren kan komme med.',
-      Maskiner: 'Minigravere og læssere til haven, grunden og byggepladsen. Mange udlejere kan levere maskinen.' };
+      Maskiner: 'Minigravere og læssere til haven, grunden og byggepladsen. Nogle udlejere kan levere maskinen.' };
     $('intro').textContent = INTRO[kat] || ''; $('intro').hidden = !INTRO[kat];
     $('res').innerHTML = r.map(i => `<a class="res${sel === i.w ? ' on' : ''}" href="udstyr.html?id=${i.id}" data-w="${i.w}">
       <img src="img/${i.img}.webp" alt="${i.t}" loading="lazy">
