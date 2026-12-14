@@ -313,7 +313,7 @@
   $('gal').className = 'gal' + (g.length === 1 ? ' one' : g.length === 2 ? ' two' : '');
   $('gal').innerHTML = g.map((f, n) => `<img src="img/${f}.webp" alt="${n ? 'Billede ' + (n + 1) + ' af ' : ''}${it.t}"${n ? ' loading="lazy"' : ''}>`).join('');
   $('spec').innerHTML = it.spec.map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('');
-  $('pr').innerHTML = `<tr><td>Pr. døgn</td><td>${kr(it.p)}</td></tr><tr><td>Weekend, fre. kl. 12 til man. kl. 9</td><td>${kr(it.wk)}</td></tr><tr><td>Uge</td><td>${kr(it.uge)}</td></tr><tr><td>Depositum, betales ved afhentning</td><td>${kr(it.dep)}</td></tr>`;
+  $('pr').innerHTML = `<tr><td>Pr. døgn</td><td>${kr(it.p)}</td></tr><tr><td>Weekend, fre.&nbsp;kl.&nbsp;12 til man.&nbsp;kl.&nbsp;9</td><td>${kr(it.wk)}</td></tr><tr><td>Uge</td><td>${kr(it.uge)}</td></tr><tr><td>Depositum (tilbagebetales, ingen moms)</td><td>${kr(it.dep)}</td></tr>`;
   $('inc').innerHTML = it.inc.map(x => `<li>${x}</li>`).join('');
   $('til').innerHTML = (it.til || []).map(x => `<li>${x}</li>`).join('');
   $('krav').innerHTML = (it.krav || []).map(x => `<li>${x}</li>`).join('');
@@ -375,7 +375,7 @@
     const tot = rows.reduce((a, r) => a + r[1], 0);
     $('l1').textContent = lev ? 'Levering' : 'Afhent'; $('l2').textContent = lev ? 'Afhentning' : 'Aflevér';
     $('sum').innerHTML = rows.map(r => `<div><span>${r[0]}</span><span>${kr(r[1])}</span></div>`).join('') + (lev && it.lev.aftales ? '<div><span>Levering og afhentning</span><span>Aftales</span></div>' : '') +
-      `<div class="tot"><span>I alt</span><span>${kr(tot)}</span></div><div class="dim"><span>Depositum${lev ? '' : ' ved afhentning'}</span><span>${kr(it.dep)}</span></div>`;
+      `<div class="tot"><span>I alt</span><span>${kr(tot)}</span></div><div class="dim"><span>Depositum (tilbagebetales, ingen moms)</span><span>${kr(it.dep)}</span></div>`;
     $('go').disabled = pick !== null; $('go').style.opacity = pick !== null ? .5 : 1;
     $('mb').textContent = kr(tot); $('ms').textContent = lbl(s).toLowerCase() + ' til ' + lbl(e).toLowerCase();
     return tot;
