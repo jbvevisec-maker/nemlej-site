@@ -48,6 +48,7 @@
   .pin { border: 0; font-family: inherit; cursor: pointer; }
   .pin small { font-weight: 600; opacity: .75; }
   .pin.hl { background: var(--ink); color: #fff; z-index: 2; } .pin.hl::after { border-top-color: var(--ink); }
+  .sortnote { margin: -6px 4px 12px; font-size: 13px; color: var(--ink-3); } .sortnote a { color: var(--blue); font-weight: 600; }
   .intro { margin: -4px 4px 14px; color: var(--ink-2); font-size: 15px; }
   .empty { background: var(--bg); border-radius: var(--r); box-shadow: var(--shadow); padding: 24px; display: grid; gap: 8px; justify-items: start; }
   .empty p { margin: 0; color: var(--ink-2); }
@@ -105,6 +106,7 @@
 <div class="split">
   <section class="list" aria-label="Resultater">
     <div class="h"><h1 id="cnt">Udstyr nær Odense</h1><select id="sort" aria-label="Sortér"><option value="km">Nærmest først</option><option value="p">Lavest pris</option></select></div>
+    <p class="sortnote">Priser inkl. moms · <a href="sortering.html">Sådan sorterer vi</a></p>
     <p class="intro" id="intro" hidden></p>
     <div id="res"></div>
     <div class="empty" id="empty" hidden><h2>Intet fundet</h2><p>Prøv et andet ord, eller se alt udstyr.</p><button class="btn out" type="button" id="reset">Vis alt udstyr</button></div>
@@ -171,7 +173,7 @@
     $('intro').textContent = INTRO[kat] || ''; $('intro').hidden = !INTRO[kat];
     $('res').innerHTML = r.map(i => `<a class="res${sel === i.w ? ' on' : ''}" href="udstyr.html?id=${i.id}" data-w="${i.w}">
       <img src="img/${i.img}.webp" alt="${i.t}" loading="lazy">
-      <div class="in"><h3>${i.t}</h3><span class="loc">${i.l} · ${i.km} km fra dig</span><span class="ok${i.later ? ' later' : ''}">${i.s}</span><span class="deal" style="width:fit-content">${i.x}</span>
+      <div class="in"><h3>${i.t}</h3><span class="loc">${i.l} · ${i.km} km fra dig</span><span class="ok${i.later ? ' later' : ''}">${i.s}</span>${NEMLEJ_KK(i)}<span class="deal" style="width:fit-content">${i.x}</span>
       <div class="bot"><div><div class="p">${kr(i.p)} <small>pr. døgn</small></div><small style="color:var(--ink-2)">${i.w}</small></div><span class="btn">Se ledighed</span></div></div></a>`).join('');
     const by = {};
     r.forEach(i => { (by[i.w] = by[i.w] || []).push(i); });

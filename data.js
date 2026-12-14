@@ -1,22 +1,22 @@
 // Eksempeldata til testsiden. Udlejere, priser og specifikationer er opdigtede eksempler.
 window.NEMLEJ = [
-  { id: 'trailer-750', u: 'lukket', til: ['Flytning af møbler og hvidevarer', 'Tur til genbrugspladsen', 'Varer, der skal holdes tørre'], krav: ['Kørekort B er nok', 'Tjek, at bilen har trækkrog og 13-polet stik eller adapter', 'Medbring kørekort ved afhentning'], k: 'Trailere', t: 'Lukket trailer, 750 kg', l: 'Odense SV', km: '3,2', img: 'trailer', gal: ['trailer', 'udlejning', 'forside-maskinpark-poster'],
+  { id: 'trailer-750', kk: 'B', u: 'lukket', til: ['Flytning af møbler og hvidevarer', 'Tur til genbrugspladsen', 'Varer, der skal holdes tørre'], krav: ['Kørekort B er nok', 'Tjek, at bilen har trækkrog og 13-polet stik eller adapter', 'Medbring kørekort ved afhentning'], k: 'Trailere', t: 'Lukket trailer, 750 kg', l: 'Odense SV', km: '3,2', img: 'trailer', gal: ['trailer', 'udlejning', 'forside-maskinpark-poster'],
     s: 'Ledig nu', x: 'Presenning og spændebånd med', w: 'Udlejer A', p: 245, wk: 545, uge: 1195, dep: 1000, front: true,
     spec: [['Totalvægt', '750 kg'], ['Lasteevne', '520 kg'], ['Kørekort', 'B'], ['Indvendigt lad', '251 × 130 × 150 cm'], ['Stik', '13-polet, adapter med'], ['Bremser', 'Ingen']],
     inc: ['Presenning og 4 spændebånd', 'Kaskoforsikring på traileren', 'Lejeaftale på mail', 'Fotos ved udlevering og retur'], busy: [0, 1, 9, 10, 11] },
-  { id: 'trailer-1300', u: 'lukket', til: ['Større flytninger', 'Byggematerialer og paller', 'Varer, der skal holdes tørre'], krav: ['Kræver kørekort B/E eller B+ (kode 96)', 'Bilen skal kunne trække 1.300 kg. Det står på registreringsattesten', 'Medbring kørekort ved afhentning'], k: 'Trailere', t: 'Lukket trailer, 1.300 kg', l: 'Odense SV', km: '3,2', img: 'trailer', gal: ['trailer', 'udlejning', 'forside-maskinpark-poster'],
-    s: 'Ledig hele perioden', x: 'Kørekort B/E', w: 'Udlejer A', p: 345, wk: 745, uge: 1695, dep: 1500,
-    spec: [['Totalvægt', '1.300 kg'], ['Lasteevne', '950 kg'], ['Kørekort', 'B/E eller B+'], ['Indvendigt lad', '301 × 150 × 180 cm'], ['Stik', '13-polet'], ['Bremser', 'Påløbsbremse']],
+  { id: 'trailer-1300', kk: 'B, B+ eller BE', u: 'lukket', til: ['Større flytninger', 'Byggematerialer og paller', 'Varer, der skal holdes tørre'], krav: ['Kørekort B er nok, hvis bilens og trailerens tilladte totalvægt højst er 3.500 kg tilsammen', 'Ellers skal du have B+ (kode 96, op til 4.250 kg) eller BE', 'Bilen skal kunne trække 1.300 kg. Det står på registreringsattesten', 'Medbring kørekort ved afhentning'], k: 'Trailere', t: 'Lukket trailer, 1.300 kg', l: 'Odense SV', km: '3,2', img: 'trailer', gal: ['trailer', 'udlejning', 'forside-maskinpark-poster'],
+    s: 'Ledig hele perioden', x: 'Presenning og spændebånd med', w: 'Udlejer A', p: 345, wk: 745, uge: 1695, dep: 1500,
+    spec: [['Totalvægt', '1.300 kg'], ['Lasteevne', '950 kg'], ['Kørekort', 'B, B+ eller BE'], ['Indvendigt lad', '301 × 150 × 180 cm'], ['Stik', '13-polet'], ['Bremser', 'Påløbsbremse']],
     inc: ['Presenning og 6 spændebånd', 'Kaskoforsikring på traileren', 'Lejeaftale på mail'], busy: [2, 3] },
-  { id: 'aaben-trailer', u: 'aaben', til: ['Haveaffald og jord', 'Tur til genbrugspladsen', 'Lange emner som brædder'], krav: ['Kørekort B er nok', 'Læsset skal dækkes med net', 'Medbring kørekort ved afhentning'], k: 'Trailere', t: 'Åben trailer med net', l: 'Højme', km: '5,4', img: 'udlejning', gal: ['udlejning', 'trailer'],
+  { id: 'aaben-trailer', kk: 'B', u: 'aaben', til: ['Haveaffald og jord', 'Tur til genbrugspladsen', 'Lange emner som brædder'], krav: ['Kørekort B er nok', 'Læsset skal dækkes med net', 'Medbring kørekort ved afhentning'], k: 'Trailere', t: 'Åben trailer med net', l: 'Højme', km: '5,4', img: 'udlejning', gal: ['udlejning', 'trailer'],
     s: 'Ledig nu', x: 'Net med', w: 'Udlejer E', p: 175, wk: 395, uge: 895, dep: 500, front: true,
     spec: [['Totalvægt', '750 kg'], ['Lasteevne', '560 kg'], ['Kørekort', 'B'], ['Lad', '200 × 120 × 35 cm'], ['Stik', '7-polet']],
     inc: ['Net og 4 spændebånd', 'Lejeaftale på mail'], busy: [5, 6] },
-  { id: 'maskintrailer', u: 'maskin', til: ['Transport af minigraver eller minilæsser', 'Paller og tunge emner'], krav: ['Kræver kørekort B/E', 'Bilen skal kunne trække 3.500 kg', 'Maskinen skal spændes fast med kæder'], k: 'Trailere', t: 'Maskintrailer, 3.500 kg', l: 'Tarup', km: '6,1', img: 'forside-maskinpark-poster', gal: ['forside-maskinpark-poster', 'minigraver-poster'],
-    s: 'Ledig hele perioden', x: 'Kørekort B/E', w: 'Udlejer B', p: 595, wk: 1295, uge: 2795, dep: 2500,
-    spec: [['Totalvægt', '3.500 kg'], ['Lasteevne', '2.700 kg'], ['Kørekort', 'B/E'], ['Lad', '400 × 180 cm'], ['Ramper', 'Ja, 2 stk.'], ['Bremser', 'Påløbsbremse']],
+  { id: 'maskintrailer', kk: 'BE', u: 'maskin', til: ['Transport af minigraver eller minilæsser', 'Paller og tunge emner'], krav: ['Kræver kørekort BE (trailerkort)', 'Bilen skal kunne trække 3.500 kg', 'Maskinen skal spændes fast med kæder'], k: 'Trailere', t: 'Maskintrailer, 3.500 kg', l: 'Tarup', km: '6,1', img: 'forside-maskinpark-poster', gal: ['forside-maskinpark-poster', 'minigraver-poster'],
+    s: 'Ledig hele perioden', x: 'Ramper og kæder med', w: 'Udlejer B', p: 595, wk: 1295, uge: 2795, dep: 2500,
+    spec: [['Totalvægt', '3.500 kg'], ['Lasteevne', '2.700 kg'], ['Kørekort', 'BE'], ['Lad', '400 × 180 cm'], ['Ramper', 'Ja, 2 stk.'], ['Bremser', 'Påløbsbremse']],
     inc: ['Ramper og 4 kædespændere', 'Kaskoforsikring', 'Lejeaftale på mail'], busy: [] },
-  { id: 'trailer-bellinge', u: 'lukket', til: ['Flytning', 'Tur til genbrugspladsen'], krav: ['Kørekort B er nok', 'Medbring kørekort ved afhentning'], k: 'Trailere', t: 'Lukket trailer, 750 kg', l: 'Bellinge', km: '8,9', img: 'trailer', gal: ['trailer'],
+  { id: 'trailer-bellinge', kk: 'B', u: 'lukket', til: ['Flytning', 'Tur til genbrugspladsen'], krav: ['Kørekort B er nok', 'Medbring kørekort ved afhentning'], k: 'Trailere', t: 'Lukket trailer, 750 kg', l: 'Bellinge', km: '8,9', img: 'trailer', gal: ['trailer'],
     s: 'Ledig fra lør. kl. 10', later: true, x: 'Presenning med', w: 'Udlejer F', p: 225, wk: 495, uge: 1095, dep: 1000,
     spec: [['Totalvægt', '750 kg'], ['Lasteevne', '500 kg'], ['Kørekort', 'B'], ['Indvendigt lad', '250 × 130 × 140 cm']],
     inc: ['Presenning', 'Lejeaftale på mail'], busy: [0, 1, 2, 3, 4] },
@@ -28,11 +28,11 @@ window.NEMLEJ = [
     s: 'Ledig fra lørdag', later: true, x: 'Levering mulig', w: 'Udlejer B', p: 1350, wk: 2695, uge: 5795, dep: 3000, front: true,
     spec: [['Vægt', '2,4 t'], ['Løftekapacitet', '1.000 kg'], ['Redskaber', 'Skovl og pallegafler'], ['Brændstof', 'Diesel'], ['Kørekort', 'Ingen krav']],
     inc: ['Skovl og pallegafler', 'Kort introduktion ved udlevering', 'Lejeaftale på mail'], busy: [0, 1, 2, 3, 4] },
-  { id: 'varevogn', u: 'varevogne', til: ['Flytning', 'Indkøb af store møbler', 'Varetransport for firmaet'], krav: ['Kørekort B er nok', 'Mindstealder 21 år', 'Bilen afleveres med fuld tank'], k: 'Varevogne', t: 'Varevogn, 12 m³', l: 'Odense C', km: '1,1', img: 'varevogn', gal: ['varevogn', 'udlejning'],
+  { id: 'varevogn', kk: 'B', u: 'varevogne', til: ['Flytning', 'Indkøb af store møbler', 'Varetransport for firmaet'], krav: ['Kørekort B er nok', 'Mindstealder 21 år', 'Bilen afleveres med fuld tank'], k: 'Varevogne', t: 'Varevogn, 12 m³', l: 'Odense C', km: '1,1', img: 'varevogn', gal: ['varevogn', 'udlejning'],
     s: 'Ledig nu', x: '150 km inkluderet pr. døgn', w: 'Udlejer D', p: 695, wk: 1495, uge: 3495, dep: 2000, front: true,
     spec: [['Lastrum', '12 m³'], ['Lasteevne', '1.150 kg'], ['Kørekort', 'B'], ['Sæder', '3'], ['Km inkluderet', '150 pr. døgn, derefter 2,50 kr./km'], ['Gear', 'Manuel']],
     inc: ['Sækkevogn og 6 flyttetæpper', 'Vejhjælp', 'Lejeaftale på mail'], busy: [7, 8] },
-  { id: 'mandskabsvogn', u: 'mandskabsvogne', til: ['Hold på op til 6 personer', 'Værktøj og materialer med på samme tur', 'Kan trække trailer op til 2.500 kg'], krav: ['Kørekort B er nok', 'Bilen afleveres med fuld tank'], k: 'Mandskabsvogne', t: 'Mandskabsvogn, 6 pers.', l: 'Ringe', km: '27', img: 'forside-maskinpark-poster', gal: ['forside-maskinpark-poster', 'varevogn'],
+  { id: 'mandskabsvogn', kk: 'B', u: 'mandskabsvogne', til: ['Hold på op til 6 personer', 'Værktøj og materialer med på samme tur', 'Kan trække trailer op til 2.500 kg'], krav: ['Kørekort B er nok', 'Bilen afleveres med fuld tank'], k: 'Mandskabsvogne', t: 'Mandskabsvogn, 6 pers.', l: 'Ringe', km: '27', img: 'forside-maskinpark-poster', gal: ['forside-maskinpark-poster', 'varevogn'],
     s: 'Ledig nu', x: 'Værktøjsrum og trækkrog', w: 'Udlejer C', p: 650, wk: 1395, uge: 3195, dep: 2000, front: true,
     spec: [['Sæder', '6'], ['Kørekort', 'B'], ['Trækkrog', '2.500 kg'], ['Værktøjsrum', 'Ja, aflåst'], ['Km inkluderet', '200 pr. døgn']],
     inc: ['Vejhjælp', 'Lejeaftale på mail'], busy: [10, 11, 12] },
@@ -64,3 +64,10 @@ window.NEMLEJ_KAT = [
       { id: 'minigravere', t: 'Minigravere', d: 'Til grøfter, dræn og fundament', img: 'minigraver-poster' },
       { id: 'laessere', t: 'Læssere', d: 'Gummigeder og minilæssere til jord, grus og paller', img: 'gummiged-poster' } ] }
 ];
+
+// Kørekortmærke (danske regler: B = trailer op til 750 kg eller vogntog op til 3.500 kg, B+ (kode 96) = vogntog op til 4.250 kg, BE = trailer op til 3.500 kg)
+window.NEMLEJ_KK = i => {
+  if (!i.kk) return '';
+  const t = i.kk === 'B' ? 'Almindeligt kørekort B er nok' : i.kk === 'BE' ? 'Kræver kørekort BE (trailerkort)' : 'Afhænger af bilens vægt. Se Godt at vide';
+  return `<span class="kk" title="${t}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.4 1.7-2 3-2s2.4.6 3 2M14 10h4M14 13h3"/></svg>Kørekort ${i.kk}</span>`;
+};

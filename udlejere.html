@@ -33,6 +33,12 @@
   .step p { margin: 0; color: var(--ink-2); font-size: 15.5px; }
   @media (max-width: 820px) { .steps { grid-template-columns: 1fr; } }
 
+  .promise { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
+  .promise li { background: var(--bg); border-radius: 14px; box-shadow: var(--shadow); padding: 20px; display: flex; gap: 14px; align-items: start; }
+  .promise svg { flex: none; width: 34px; height: 34px; padding: 7px; border-radius: 10px; background: var(--sky); color: var(--blue); }
+  .promise h3 { font-size: 1.05rem; } .promise p { margin: 4px 0 0; color: var(--ink-2); font-size: 15px; }
+  @media (max-width: 900px) { .promise { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .promise { grid-template-columns: 1fr; } }
   .two { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; }
   @media (max-width: 820px) { .two { grid-template-columns: 1fr; } }
   .box { background: var(--bg); border-radius: 14px; box-shadow: var(--shadow); padding: 24px; display: grid; gap: 10px; align-content: start; }
@@ -88,6 +94,19 @@
     </div>
   </section>
 
+  <section class="b" id="loefte" aria-labelledby="h-lo">
+    <h2 id="h-lo">Vores løfte til udlejerne</h2>
+    <p class="lead">Fællessider tager ofte mere, end de giver. Det gør Nemlej ikke. Det her står vi ved.</p>
+    <ul class="promise">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><div><h3>Kunden er jeres</h3><p>Bookingen sker på jeres egen bookingside. Lejeren, fakturaen og oplysningerne er jeres, ikke vores.</p></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><div><h3>I sætter selv prisen</h3><p>Vi kræver ikke, at I har samme pris som andre steder, og vi laver aldrig tilbud eller rabatter på jeres regning.</p></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><div><h3>Placering kan ikke købes</h3><p>Lejeren sorterer efter afstand eller pris. Viser vi en dag annoncer, står der "Annonce" på dem.</p></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><div><h3>Jeres maskiner er i sikkerhed</h3><p>Vi viser aldrig, hvor en maskine står. Kun den afhentningsadresse, I selv vælger at vise.</p></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><div><h3>I kan se, hvad I får</h3><p>Vi viser jer visninger, klik og bookinger fra Nemlej, så I selv kan vurdere, om det kan betale sig.</p></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><div><h3>Ingen overraskelser</h3><p>Ændrer vi noget i vilkårene, får I besked i god tid. I kan altid slå Nemlej fra med ét klik.</p></div></li>
+    </ul>
+  </section>
+
   <section class="b two" aria-label="Det får I">
     <div class="box">
       <h2>Kunden er jeres</h2>
@@ -128,8 +147,8 @@
 <footer class="foot"><div class="wrap">
   <div><b>Lej</b><a href="kategori.html?k=trailere">Trailere</a><a href="kategori.html?k=varevogne">Varevogne</a><a href="kategori.html?k=mandskabsvogne">Mandskabsvogne</a><a href="kategori.html?k=maskiner">Maskiner</a><a href="kort.html">Alt på kortet</a></div>
   <div><b>Udlejere</b><a href="udlejere.html">Kom på Nemlej</a><a href="#login">Log ind</a></div>
-  <div><b>Nemlej</b><a href="udlejere.html#saadan">Sådan virker det</a><a href="https://nemtrack.dk/kontakt/">Kontakt</a></div>
-  <div><b>Drives af</b>Vevisec ApS, Odense</div>
+  <div><b>Nemlej</b><a href="udlejere.html#saadan">Sådan virker det</a><a href="sortering.html">Sådan sorterer vi</a><a href="https://nemtrack.dk/kontakt/">Kontakt</a></div>
+  <div><b>Drives af</b>Vevisec ApS<br>CVR 42668524<br>Lumbyvej 11B st. th., 5000 Odense C</div>
 </div></footer>
 <script src="site.js"></script>
 </body>

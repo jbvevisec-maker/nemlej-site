@@ -48,7 +48,8 @@
 
   /* Liste */
   .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
-  .bar b { font-size: 17px; }
+  .bar b { font-size: 17px; display: block; }
+  .sortnote { font-size: 13px; color: var(--ink-3); } .sortnote a { color: var(--blue); font-weight: 600; }
   .bar .ctl { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
   .tog { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14.5px; cursor: pointer; }
   .tog input { width: 18px; height: 18px; accent-color: var(--blue); }
@@ -106,8 +107,8 @@
 <footer class="foot"><div class="wrap">
   <div><b>Lej</b><a href="kategori.html?k=trailere">Trailere</a><a href="kategori.html?k=varevogne">Varevogne</a><a href="kategori.html?k=mandskabsvogne">Mandskabsvogne</a><a href="kategori.html?k=maskiner">Maskiner</a><a href="kort.html">Alt på kortet</a></div>
   <div><b>Udlejere</b><a href="udlejere.html">Kom på Nemlej</a><a href="udlejere.html#login">Log ind</a></div>
-  <div><b>Nemlej</b><a href="udlejere.html#saadan">Sådan virker det</a><a href="https://nemtrack.dk/kontakt/">Kontakt</a></div>
-  <div><b>Drives af</b>Vevisec ApS, Odense</div>
+  <div><b>Nemlej</b><a href="udlejere.html#saadan">Sådan virker det</a><a href="sortering.html">Sådan sorterer vi</a><a href="https://nemtrack.dk/kontakt/">Kontakt</a></div>
+  <div><b>Drives af</b>Vevisec ApS<br>CVR 42668524<br>Lumbyvej 11B st. th., 5000 Odense C</div>
 </div></footer>
 
 <script src="data.js"></script>
@@ -169,7 +170,7 @@
     const types = single ? '' : `<nav class="types" aria-label="Typer">${kat.subs.map(s => `<a href="${kHref}&t=${s.id}"${s === sub ? ' aria-current="page"' : ''}>${s.t}</a>`).join('')}</nav>`;
     $('main').innerHTML = `<section class="b" id="liste" aria-labelledby="h-liste">
       ${types}
-      <div class="bar"><b id="h-liste"></b><div class="ctl"><label class="tog"><input type="checkbox" id="kun">Kun ledige nu</label>${inSub(sub).some(i => i.lev) ? '<label class="tog"><input type="checkbox" id="levf">Kan leveres</label>' : ''}<select id="sort" aria-label="Sortér"><option value="km">Nærmest først</option><option value="p">Billigst først</option></select></div></div>
+      <div class="bar"><div><b id="h-liste"></b><small class="sortnote">Priser inkl. moms · <a href="sortering.html">Sådan sorterer vi</a></small></div><div class="ctl"><label class="tog"><input type="checkbox" id="kun">Kun ledige nu</label>${inSub(sub).some(i => i.lev) ? '<label class="tog"><input type="checkbox" id="levf">Kan leveres</label>' : ''}<select id="sort" aria-label="Sortér"><option value="km">Nærmest først</option><option value="p">Billigst først</option></select></div></div>
       <div class="grid" id="grid"></div>
     </section>` + godt + map;
     const draw = () => {
@@ -178,7 +179,7 @@
       if ($('levf') && $('levf').checked) r = r.filter(i => i.lev);
       r.sort($('sort').value === 'p' ? (a, b) => a.p - b.p : (a, b) => km(a) - km(b));
       $('h-liste').textContent = `${r.length} ${r.length === 1 ? 'resultat' : 'resultater'} nær Odense`;
-      $('grid').innerHTML = r.length ? r.map(i => `<a class="pc" href="udstyr.html?id=${i.id}"><img src="img/${i.img}.webp" alt="${i.t}" loading="lazy"><div class="in"><h3>${i.t}</h3><span class="loc">${i.w} · ${i.l} · ${i.km} km</span><div class="row"><span class="ok${i.later ? ' later' : ''}">${i.s}</span>${i.x ? `<span class="deal">${i.x}</span>` : ''}</div><div class="bot"><span class="p">${kr(i.p)} <small>pr. døgn</small></span><span class="vis">Vælg ${arrow}</span></div></div></a>`).join('')
+      $('grid').innerHTML = r.length ? r.map(i => `<a class="pc" href="udstyr.html?id=${i.id}"><img src="img/${i.img}.webp" alt="${i.t}" loading="lazy"><div class="in"><h3>${i.t}</h3><span class="loc">${i.w} · ${i.l} · ${i.km} km</span><div class="row"><span class="ok${i.later ? ' later' : ''}">${i.s}</span>${NEMLEJ_KK(i)}${i.x ? `<span class="deal">${i.x}</span>` : ''}</div><div class="bot"><span class="p">${kr(i.p)} <small>pr. døgn</small></span><span class="vis">Vælg ${arrow}</span></div></div></a>`).join('')
         : `<div class="empty" style="grid-column:1/-1">Intet er ledigt lige nu. <a class="link" href="#" id="vis">Vis alle</a></div>`;
       const v = $('vis'); if (v) v.onclick = e => { e.preventDefault(); $('kun').checked = false; draw(); };
     };
