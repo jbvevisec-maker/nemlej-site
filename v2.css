@@ -90,9 +90,9 @@ h3 { font-size: 1.05rem; font-weight: 700; }
 @media (min-width: 1100px) { .hnav { display: flex; } .top .logo:has(+ .hnav) { margin-right: 18px; } }
 
 /* Farvet top (Nemtrack-blå) */
-.blue-top { background: radial-gradient(1200px 400px at 85% -10%, rgba(129,140,248,.55), transparent 60%), linear-gradient(160deg, #3f37c9 0%, #4f46e5 50%, #6366f1 100%); color: #fff; }
-.btn.wh { background: #fff; color: var(--blue); border: 0; } .btn.wh:hover { background: #eef2ff; }
-.btn.ghost { background: transparent; border: 1px solid rgba(255,255,255,.75); color: #fff; } .btn.ghost:hover { background: rgba(255,255,255,.12); }
+.blue-top { background: #0a1b2b; color: #fff; }
+.btn.wh { background: var(--blue); color: #fff; border: 0; } .btn.wh:hover { background: #4338ca; }
+.btn.ghost { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.28); color: #fff; } .btn.ghost:hover { background: rgba(255,255,255,.16); }
 
 /* Kørekortmærke og udlejeroplysninger */
 .kk { display: inline-flex; align-items: center; gap: 5px; background: var(--sky); color: #3730a3; font-weight: 700; font-size: 12.5px; border-radius: 6px; padding: 3px 8px; white-space: nowrap; width: fit-content; }
