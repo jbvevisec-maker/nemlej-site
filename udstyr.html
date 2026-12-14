@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Nemlej · udstyr</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%279%27 fill=%27%230a6bd6%27/%3E%3Cpath d=%27M16 6.3c-4.5 0-8.1 3.5-8.1 7.9 0 5.7 8.1 12 8.1 12s8.1-6.3 8.1-12c0-4.4-3.6-7.9-8.1-7.9z%27 fill=%27%23fff%27/%3E%3Ccircle cx=%2716%27 cy=%2714.3%27 r=%273.2%27 fill=%27%230a6bd6%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="v2.css">
+<style>
+  main { padding: 20px 0 40px; }
+  .crumbs { font-size: 14px; color: var(--ink-3); display: flex; flex-wrap: wrap; gap: 6px; }
+  .crumbs a { color: var(--blue); text-decoration: none; font-weight: 600; }
+  .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; margin: 14px 0 18px; }
+  .head .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin-top: 8px; color: var(--ink-2); font-size: 15px; }
+  .back { font-size: 15px; }
+
+  .gal { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; gap: 8px; height: clamp(260px, 38vw, 440px); border-radius: 16px; overflow: hidden; }
+  .gal img { width: 100%; height: 100%; object-fit: cover; filter: brightness(1.08) saturate(1.06); }
+  .gal img:first-child { grid-row: span 2; }
+  .gal.one { grid-template-columns: 1fr; } .gal.one img:first-child { grid-row: auto; }
+  .gal.two { grid-template-rows: 1fr; } .gal.two img:first-child { grid-row: auto; }
+  @media (max-width: 760px) {
+    .gal, .gal.two { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; height: 240px; border-radius: 12px; scrollbar-width: none; }
+    .gal img { flex: 0 0 88%; scroll-snap-align: start; border-radius: 12px; }
+    .gal.one img { flex-basis: 100%; }
+  }
+
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 24px; align-items: start; margin-top: 24px; }
+  @media (max-width: 980px) { .layout { grid-template-columns: 1fr; } }
+  .panel { background: var(--bg); border-radius: 14px; box-shadow: var(--shadow); padding: 22px 24px; }
+  .panel + .panel { margin-top: 16px; }
+  .panel h2 { font-size: 1.2rem; margin-bottom: 14px; }
+  .gps { display: flex; gap: 12px; align-items: center; background: var(--green-soft); color: #145f2b; border-radius: 10px; padding: 12px 14px; font-size: 15px; }
+  .gps svg { flex: none; }
+
+  .spec { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .spec div { background: var(--bg); padding: 12px 14px; display: grid; gap: 2px; }
+  .spec span { font-size: 13px; color: var(--ink-3); }
+  .spec b { font-size: 15.5px; }
+  @media (max-width: 600px) { .spec { grid-template-columns: 1fr 1fr; } }
+
+  table.pr { width: 100%; border-collapse: collapse; font-size: 15.5px; }
+  table.pr td { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  table.pr td:last-child { white-space: nowrap; padding-left: 12px; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+  table.pr tr:last-child td { border-bottom: 0; color: var(--ink-2); font-weight: 500; }
+  .fine { font-size: 13.5px; color: var(--ink-3); margin: 10px 0 0; }
+
+  .calhd { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px; }
+  .calhd h2 { margin: 0; }
+  .calhd small { color: var(--ink-3); }
+  .cal { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 4px; }
+  .cal .h { text-align: center; font-size: 12.5px; font-weight: 700; color: var(--ink-3); padding-bottom: 4px; }
+  .cal button { height: 46px; border: 0; border-radius: 8px; background: var(--bg); color: var(--ink); font-weight: 700; font-size: 15px; cursor: pointer; display: grid; place-items: center; line-height: 1.05; }
+  .cal button small { display: block; font-size: 10.5px; font-weight: 600; color: var(--ink-3); }
+  .cal button:hover:not(:disabled) { background: var(--sky); }
+  .cal button:disabled { color: #b4bac4; text-decoration: line-through; cursor: not-allowed; background: #f3f5f8; }
+  .cal button.in { background: var(--sky); border-radius: 0; }
+  .cal button.s, .cal button.e { background: var(--blue); color: #fff; }
+  .cal button.s small, .cal button.e small { color: #d6e8ff; }
+  .cal button.s { border-radius: 8px 0 0 8px; } .cal button.e { border-radius: 0 8px 8px 0; }
+  .cal button.s.e { border-radius: 8px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px; font-size: 13.5px; color: var(--ink-2); }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 6px; }
+
+  ul.inc { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; }
+  ul.inc li { display: flex; gap: 10px; align-items: start; font-size: 15.5px; }
+  ul.inc li::before { content: ""; flex: none; width: 18px; height: 18px; margin-top: 2px; border-radius: 50%; background: var(--green-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231b8a3c' stroke-width='3'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center/12px no-repeat; }
+  @media (max-width: 600px) { ul.inc { grid-template-columns: 1fr; } }
+  .owner { display: flex; gap: 14px; align-items: center; }
+  .owner .av { flex: none; width: 48px; height: 48px; border-radius: 12px; background: var(--sky); color: var(--blue); display: grid; place-items: center; font-weight: 800; font-size: 18px; }
+  .owner p { margin: 2px 0 0; color: var(--ink-2); font-size: 14.5px; }
+
+  /* Booking */
+  .book { position: sticky; top: 16px; background: var(--bg); border-radius: 14px; box-shadow: var(--shadow); padding: 22px; display: grid; gap: 14px; }
+  .book .price { display: flex; align-items: baseline; gap: 8px; }
+  .book .price b { font-size: 28px; font-weight: 800; letter-spacing: -.02em; }
+  .book .price span { color: var(--ink-2); font-size: 14px; }
+  .when { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); border-radius: 10px; }
+  .when > div { padding: 10px 12px; display: grid; gap: 2px; }
+  .when > div + div { border-left: 1px solid var(--line); }
+  .when small { font-size: 12.5px; color: var(--ink-3); }
+  .when b { font-size: 15px; }
+  .when select { border: 0; padding: 0; background: none; font: 600 14px inherit; font-family: inherit; color: var(--blue); cursor: pointer; width: fit-content; }
+  .sum { display: grid; gap: 8px; font-size: 15px; }
+  .sum div { display: flex; justify-content: space-between; gap: 10px; }
+  .sum span:last-child { font-variant-numeric: tabular-nums; }
+  .sum .tot { border-top: 1px solid var(--line); padding-top: 10px; font-weight: 800; font-size: 17px; }
+  .sum .dim { color: var(--ink-2); font-size: 14px; }
+  .book .btn { width: 100%; height: 50px; }
+  .book .free { margin: 0; text-align: center; font-size: 13.5px; color: var(--ink-2); }
+  .step2 { display: grid; gap: 12px; }
+  .step2 h3 { font-size: 1.1rem; }
+  .step2 label { display: grid; gap: 4px; font-size: 14px; font-weight: 600; }
+  .step2 input[type=text], .step2 input[type=tel], .step2 input[type=email] { height: 46px; border: 1px solid var(--line); border-radius: 8px; padding: 0 12px; font: 500 16px inherit; font-family: inherit; color: var(--ink); }
+  .step2 input:focus { outline: 2px solid var(--blue); outline-offset: -1px; }
+  .step2 .chk { display: flex; gap: 10px; align-items: start; font-weight: 500; }
+  .step2 .chk input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--blue); }
+  .recap { background: var(--page); border-radius: 10px; padding: 10px 12px; font-size: 14px; color: var(--ink-2); }
+  .recap b { color: var(--ink); }
+  .linkbtn { border: 0; background: none; color: var(--blue); font-weight: 700; cursor: pointer; padding: 0; }
+  .done { text-align: center; display: grid; gap: 10px; justify-items: center; padding: 8px 0; }
+  .done .ic { width: 56px; height: 56px; border-radius: 50%; background: var(--green-soft); display: grid; place-items: center; }
+  .done p { margin: 0; color: var(--ink-2); }
+  [hidden] { display: none !important; }
+
+  .mbar { display: none; }
+  @media (max-width: 980px) {
+    .book { position: static; order: 2; }
+    .col { display: contents; }
+    .col .panel { order: 3; margin: 0 !important; }
+    .col .panel.first { order: 1; }
+    .layout { gap: 16px; }
+    .mbar { display: flex; position: fixed; inset: auto 0 0 0; z-index: 10; background: var(--bg); border-top: 1px solid var(--line); padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); align-items: center; justify-content: space-between; gap: 12px; box-shadow: 0 -6px 20px rgba(23,26,31,.08); }
+    .mbar b { font-size: 19px; display: block; }
+    .mbar small { color: var(--ink-2); font-size: 13px; }
+    .mbar .btn { height: 46px; }
+    body { padding-bottom: 76px; }
+  }
+</style>
+</head>
+<body>
+<div class="note">Testside under opbygning · udlejere, priser og billeder er eksempler</div>
+
+<header class="top"><div class="wrap">
+  <a class="logo" href="/" aria-label="Nemlej forside"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0a6bd6"/><path d="M16 6.3c-4.5 0-8.1 3.5-8.1 7.9 0 5.7 8.1 12 8.1 12s8.1-6.3 8.1-12c0-4.4-3.6-7.9-8.1-7.9z" fill="#fff"/><circle cx="16" cy="14.3" r="3.2" fill="#0a6bd6"/></svg>nemlej</a>
+  <button class="hbtn lang" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>DA · kr.</button>
+  <a class="hbtn" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="9" r="3.5"/><path d="M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5"/></svg><span class="t">Log ind</span></a>
+  <button class="hbtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="t">Menu</span></button>
+</div></header>
+
+<main class="wrap">
+  <nav class="crumbs" aria-label="Brødkrummer"><a href="/">Nemlej</a><span>›</span><a href="kort.html" id="c-kat">Trailere</a><span>›</span><span id="c-sted">Odense</span></nav>
+
+  <div class="head">
+    <div>
+      <h1 id="t">Udstyr</h1>
+      <div class="meta"><span id="status" class="ok">Ledig nu</span><span id="sted"></span><span id="who"></span></div>
+    </div>
+    <a class="link back" href="kort.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Tilbage til kortet</a>
+  </div>
+
+  <div class="gal" id="gal"></div>
+
+  <div class="layout">
+    <div class="col">
+      <section class="panel first">
+        <div class="gps"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10" r="2.4"/></svg><span>Udstyret har GPS. Når der står ledig, står det også på udlejerens plads.</span></div>
+      </section>
+
+      <section class="panel first" aria-labelledby="h-cal">
+        <div class="calhd"><h2 id="h-cal">Vælg datoer</h2><small>December 2026</small></div>
+        <div class="cal" id="cal"></div>
+        <div class="legend"><span><i style="background:var(--blue)"></i>Dine datoer</span><span><i style="background:#f3f5f8;border:1px solid var(--line)"></i>Udlejet</span></div>
+      </section>
+
+      <section class="panel" aria-labelledby="h-spec">
+        <h2 id="h-spec">Det får du</h2>
+        <div class="spec" id="spec"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="h-pr">
+        <h2 id="h-pr">Priser</h2>
+        <table class="pr" id="pr"></table>
+        <p class="fine">Priserne er inkl. moms og sat af udlejeren.</p>
+      </section>
+
+      <section class="panel" aria-labelledby="h-inc">
+        <h2 id="h-inc">Med i lejen</h2>
+        <ul class="inc" id="inc"></ul>
+      </section>
+
+      <section class="panel" aria-labelledby="h-own">
+        <h2 id="h-own">Udlejer og afhentning</h2>
+        <div class="owner"><span class="av" id="av">A</span><div><b id="own">Udlejer A</b><p id="ownp"></p></div></div>
+      </section>
+    </div>
+
+    <aside class="book" id="book" aria-label="Booking">
+      <div id="s1">
+        <div class="price"><b id="bp">245 kr.</b><span>pr. døgn</span></div>
+        <div class="when" style="margin-top:14px">
+          <div><small>Afhent</small><b id="d1">Fre. 18. dec.</b><select id="t1" aria-label="Tidspunkt for afhentning"></select></div>
+          <div><small>Aflevér</small><b id="d2">Man. 21. dec.</b><select id="t2" aria-label="Tidspunkt for aflevering"></select></div>
+        </div>
+        <div class="sum" id="sum" style="margin-top:14px"></div>
+        <button class="btn" type="button" id="go" style="margin-top:16px">Fortsæt</button>
+        <p class="free" style="margin-top:10px">Det koster ikke noget at booke. Du betaler hos udlejeren.</p>
+      </div>
+
+      <form class="step2" id="s2" hidden>
+        <button class="linkbtn" type="button" id="back" style="justify-self:start">‹ Ret datoer</button>
+        <h3>Dine oplysninger</h3>
+        <div class="recap" id="recap"></div>
+        <label>Navn<input type="text" name="navn" autocomplete="name" required></label>
+        <label>Telefon<input type="tel" name="tlf" autocomplete="tel" inputmode="tel" required></label>
+        <label>Mail<input type="email" name="mail" autocomplete="email" required></label>
+        <label class="chk"><input type="checkbox" required><span id="lic">Jeg har det kørekort, der skal til</span></label>
+        <button class="btn" type="submit">Send booking til udlejeren</button>
+        <p class="free">Udlejeren bekræfter bookingen, og du får lejeaftalen på mail.</p>
+      </form>
+
+      <div class="done" id="s3" hidden>
+        <span class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1b8a3c" stroke-width="2.6"><path d="m5 12 4.5 4.5L19 7"/></svg></span>
+        <h3>Booking sendt</h3>
+        <p id="donep"></p>
+        <p style="font-size:13px;color:var(--ink-3)">Det er en testside, så der er ikke sendt noget.</p>
+        <button class="linkbtn" type="button" id="again">Start forfra</button>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<div class="mbar"><div><b id="mb">545 kr.</b><small id="ms">18.–21. dec.</small></div><a class="btn" href="#book">Book</a></div>
+
+<footer class="foot"><div class="wrap">
+  <div><b>Lej</b><a href="kort.html">Trailere</a><a href="kort.html">Varevogne</a><a href="kort.html">Mandskabsvogne</a><a href="kort.html">Maskiner</a></div>
+  <div><b>Udlejere</b><a href="#">Kom på Nemlej</a><a href="#">Log ind</a></div>
+  <div><b>Nemlej</b><a href="#">Sådan virker det</a><a href="#">Kontakt</a></div>
+  <div><b>Drives af</b>Vevisec ApS, Odense</div>
+</div></footer>
+
+<script src="data.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const kr = n => n.toLocaleString('da-DK') + ' kr.';
+  const id = new URLSearchParams(location.search).get('id');
+  const it = NEMLEJ.find(i => i.id === id) || NEMLEJ[0];
+  const DAYS = 21, WD = ['søn.', 'man.', 'tirs.', 'ons.', 'tors.', 'fre.', 'lør.'];
+  const date = d => { const x = new Date(NEMLEJ_START); x.setDate(x.getDate() + d); return x; };
+  const lbl = d => { const x = date(d); const w = WD[x.getDay()]; return w[0].toUpperCase() + w.slice(1) + ' ' + x.getDate() + '. ' + (x.getMonth() === 11 ? 'dec.' : 'jan.'); };
+  const busy = new Set(it.busy);
+
+  document.title = 'Nemlej · ' + it.t;
+  $('t').textContent = it.t;
+  $('status').textContent = it.s; $('status').className = 'ok' + (it.later ? ' later' : '');
+  $('sted').textContent = it.l + ' · ' + it.km + ' km fra dig';
+  $('who').textContent = 'Udlejes af ' + it.w;
+  $('c-kat').textContent = it.k; $('c-sted').textContent = it.l;
+  const g = it.gal.slice(0, 3);
+  $('gal').className = 'gal' + (g.length === 1 ? ' one' : g.length === 2 ? ' two' : '');
+  $('gal').innerHTML = g.map((f, n) => `<img src="img/${f}.webp" alt="${n ? 'Billede ' + (n + 1) + ' af ' : ''}${it.t}"${n ? ' loading="lazy"' : ''}>`).join('');
+  $('spec').innerHTML = it.spec.map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('');
+  $('pr').innerHTML = `<tr><td>Pr. døgn</td><td>${kr(it.p)}</td></tr><tr><td>Weekend, fre. kl. 12 til man. kl. 9</td><td>${kr(it.wk)}</td></tr><tr><td>Uge</td><td>${kr(it.uge)}</td></tr><tr><td>Depositum, betales ved afhentning</td><td>${kr(it.dep)}</td></tr>`;
+  $('inc').innerHTML = it.inc.map(x => `<li>${x}</li>`).join('');
+  $('av').textContent = it.w.slice(-1);
+  $('own').textContent = it.w;
+  $('ownp').textContent = 'Afhentning i ' + it.l + '. Åbent hverdage 7 til 17 og lørdag 8 til 12.';
+  $('bp').textContent = kr(it.p);
+  const lic = (it.spec.find(s => s[0] === 'Kørekort') || [])[1];
+  $('lic').textContent = lic && lic !== 'Ingen krav' ? 'Jeg har kørekort ' + lic : 'Jeg har læst udlejerens vilkår';
+
+  const times = [];
+  for (let h = 7; h <= 17; h++) times.push(String(h).padStart(2, '0') + ':00');
+  $('t1').innerHTML = times.map(t => `<option${t === '12:00' ? ' selected' : ''}>kl. ${t}</option>`).join('');
+  $('t2').innerHTML = times.map(t => `<option${t === '09:00' ? ' selected' : ''}>kl. ${t}</option>`).join('');
+
+  // Første ledige periode fra fredag 18. dec.
+  let s = 4, e = 7;
+  const free = (a, b) => { for (let d = a; d < b; d++) if (busy.has(d)) return false; return true; };
+  while (s < DAYS - 2 && !free(s, s + 2)) s++;
+  e = s === 4 && free(4, 7) ? 7 : s + 2;
+  let pick = null;
+
+  function price() {
+    const n = e - s, sd = date(s).getDay();
+    if (sd === 5 && n === 3) return [['Weekend', it.wk]];
+    if (n >= 7) { const w = Math.floor(n / 7), r = n % 7; const rows = [[w + (w > 1 ? ' uger' : ' uge'), w * it.uge]]; if (r) rows.push([r + (r > 1 ? ' døgn' : ' døgn'), Math.min(r * it.p, it.uge)]); return rows; }
+    return [[n + ' døgn × ' + kr(it.p), n * it.p]];
+  }
+  function draw() {
+    let h = ['ma', 'ti', 'on', 'to', 'fr', 'lø', 'sø'].map(d => `<span class="h">${d}</span>`).join('');
+    for (let d = 0; d < DAYS; d++) {
+      const x = date(d), b = busy.has(d);
+      let c = '';
+      if (pick === null) { if (d === s) c = 's'; if (d === e) c += ' e'; if (d > s && d < e) c = 'in'; }
+      else if (d === pick) c = 's e';
+      h += `<button type="button" data-d="${d}" class="${c}"${b ? ' disabled' : ''} aria-label="${lbl(d)}${b ? ', udlejet' : ''}">${x.getDate()}<small>${x.getMonth() === 11 ? 'dec' : 'jan'}</small></button>`;
+    }
+    $('cal').innerHTML = h;
+    $('d1').textContent = lbl(s); $('d2').textContent = pick === null ? lbl(e) : 'Vælg dato';
+    const rows = price(), tot = rows.reduce((a, r) => a + r[1], 0);
+    $('sum').innerHTML = rows.map(r => `<div><span>${r[0]}</span><span>${kr(r[1])}</span></div>`).join('') +
+      `<div class="tot"><span>I alt</span><span>${kr(tot)}</span></div><div class="dim"><span>Depositum ved afhentning</span><span>${kr(it.dep)}</span></div>`;
+    $('go').disabled = pick !== null; $('go').style.opacity = pick !== null ? .5 : 1;
+    $('mb').textContent = kr(tot); $('ms').textContent = lbl(s).toLowerCase() + ' til ' + lbl(e).toLowerCase();
+    return tot;
+  }
+  $('cal').addEventListener('click', ev => {
+    const b = ev.target.closest('button'); if (!b || b.disabled) return;
+    const d = +b.dataset.d;
+    if (pick === null) { pick = d; s = d; e = d + 1; }
+    else if (d > pick && free(pick, d)) { s = pick; e = d; pick = null; }
+    else { pick = d; s = d; e = d + 1; }
+    draw();
+  });
+  $('go').addEventListener('click', () => {
+    const tot = draw();
+    $('recap').innerHTML = `<b>${it.t}</b><br>${lbl(s)} ${$('t1').value} til ${lbl(e).toLowerCase()} ${$('t2').value}<br>I alt ${kr(tot)} hos ${it.w}`;
+    $('s1').hidden = true; $('s2').hidden = false; $('s2').querySelector('input').focus();
+  });
+  $('back').addEventListener('click', () => { $('s2').hidden = true; $('s1').hidden = false; });
+  $('s2').addEventListener('submit', ev => {
+    ev.preventDefault();
+    $('donep').textContent = `${it.w} får din booking og bekræfter den. Du får lejeaftalen på ${ev.target.mail.value}.`;
+    $('s2').hidden = true; $('s3').hidden = false;
+  });
+  $('again').addEventListener('click', () => { $('s2').reset(); $('s3').hidden = true; $('s1').hidden = false; });
+  draw();
+}
+</script>
+</body>
+</html>
