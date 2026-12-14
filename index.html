@@ -12,9 +12,9 @@
   .box { color: var(--ink); background: var(--bg); border-radius: 16px; box-shadow: var(--shadow); padding: 32px 36px 24px; }
   /* Foto i toppen, søgeboks rykket ned over kanten af fotoet */
   .hero { padding: 24px 0 44px; }
-  .topfoto { position: relative; border-radius: 20px; overflow: hidden; height: clamp(260px, 34vw, 420px); background: #13263a url(img/top-drone-poster.webp) center 55% / cover; }
-  .topfoto video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 55%; }
-  .topfoto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,27,43,0) 30%, rgba(10,27,43,.82) 100%), linear-gradient(90deg, rgba(10,27,43,.55) 0%, rgba(10,27,43,0) 60%); }
+  .topfoto { position: relative; border-radius: 20px; overflow: hidden; height: clamp(260px, 34vw, 420px); background: #13263a; }
+  .topfoto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 60%; }
+  .topfoto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,27,43,0) 20%, rgba(10,27,43,.88) 100%), linear-gradient(90deg, rgba(10,27,43,.72) 0%, rgba(10,27,43,.25) 55%, rgba(10,27,43,0) 75%); }
   .topfoto .txt { position: absolute; left: 36px; right: 36px; bottom: 86px; z-index: 1; color: #fff; }
   .topfoto h1 { color: #fff; font-size: clamp(1.9rem, 3.6vw, 2.9rem); letter-spacing: -.025em; line-height: 1.08; max-width: 18ch; text-wrap: balance; }
   .topfoto p { margin: 10px 0 0; color: #dfe6ee; font-size: 18px; max-width: 52ch; }
@@ -22,11 +22,11 @@
   .hero .box { position: relative; margin: -62px 24px 0; padding-top: 24px; }
   @media (max-width: 860px) {
     .topfoto { height: 300px; border-radius: 16px; }
+    .topfoto img { object-position: 12% 60%; }
     .topfoto .txt { left: 18px; right: 18px; bottom: 58px; }
     .topfoto p { font-size: 16px; }
     .hero .box { margin: -40px 10px 0; padding-top: 18px; }
   }
-  @media (prefers-reduced-motion: reduce) { .topfoto video { display: none; } }
   .box p.sub { margin: 6px 0 24px; font-size: 18px; color: var(--ink-2); }
   form.s { display: grid; grid-template-columns: minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr) auto; border: 1px solid var(--line); border-radius: 10px; }
   form.s label { display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-right: 1px solid var(--line); cursor: text; }
@@ -160,7 +160,7 @@
 <section class="hero blue-top">
   <div class="wrap">
     <div class="topfoto">
-      <video autoplay muted loop playsinline preload="metadata" poster="img/top-drone-poster.webp" aria-hidden="true"><source src="video/forside-maskinpark.mp4" type="video/mp4"></video>
+      <img src="img/top-udstyr.webp" alt="Minigraver, læsser, lift, trailer og mindre maskiner foran en udlejers hal" width="2000" height="667" fetchpriority="high">
       <span class="tag">Eksempelbillede</span>
       <div class="txt"><h1>Lej trailere, biler og maskiner tæt på dig</h1><p>Vi samler ledigt udstyr fra lokale udlejere, så du kan se priser og booke ét sted</p></div>
     </div>
