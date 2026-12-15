@@ -18,6 +18,10 @@
     Maskiner: 'Minigravere og læssere til haven, grunden og byggepladsen. Nogle udlejere kan levere maskinen.' };
 
   const url = new URLSearchParams(location.search);
+  const per = () => { const e = $('sf').elements; return e.fra && !e.fra.disabled ? [e.fra.value, e.til && !e.til.disabled ? e.til.value : null] : null; };
+  const ok = i => { const p = per(); return p ? NEMLEJ_LEDIG(i, p[0], p[1]) : !i.later; };
+  const stat = i => { const p = per(); return p ? (NEMLEJ_LEDIG(i, p[0], p[1]) ? 'Ledig i dine datoer' : 'Optaget i dine datoer') : i.s; };
+  const dq = () => { const e = $('sf').elements, p = []; if (e.fra && !e.fra.disabled) p.push('fra=' + e.fra.value); if (e.til && !e.til.disabled) p.push('til=' + e.til.value); return p.length ? '&' + p.join('&') : ''; };
   let kat = KATS.includes(url.get('kat')) ? url.get('kat') : 'Alle', q = (url.get('q') || '').trim(), only = false, sel = null;
   let here = START, miss = '';
   const f = $('sf'); f.q.value = q; if (url.get('hvor')) f.hvor.value = url.get('hvor');
@@ -79,14 +83,14 @@
   $('chips').append($('ledig'));
   function list() {
     const ql = q.toLowerCase();
-    const r = NEMLEJ.filter(i => (kat === 'Alle' || i.k === kat) && (!only || !i.later) &&
+    const r = NEMLEJ.filter(i => (kat === 'Alle' || i.k === kat) && (!only || ok(i)) &&
       (!ql || SYN[ql] || (i.t + ' ' + i.k + ' ' + i.l + ' ' + i.x).toLowerCase().includes(ql)));
-    r.sort((a, b) => $('sort').value === 'p' ? a.p - b.p : dist(a) - dist(b));
+    r.sort((a, b) => (per() ? ok(b) - ok(a) : 0) || ($('sort').value === 'p' ? a.p - b.p : dist(a) - dist(b)));
     return r;
   }
   function draw(move) {
     document.querySelectorAll('#chips .f[data-k]').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === kat));
-    $('ledig').setAttribute('aria-pressed', only);
+    $('ledig').setAttribute('aria-pressed', only); $('ledig').textContent = per() ? 'Kun ledige i dine datoer' : 'Kun ledige nu';
     const r = list(), near = r.length ? Math.min(...r.map(dist)) : 0;
     const navn = kat === 'Alle' ? 'stykker udstyr' : kat.toLowerCase();
     const far = $('far');
@@ -112,9 +116,9 @@
     if (miss || !(r.length && near > NEAR)) mapmsg('');
     $('empty').hidden = r.length > 0;
     $('intro').textContent = INTRO[kat] || ''; $('intro').hidden = !INTRO[kat];
-    $('res').innerHTML = r.map(i => `<a class="res${sel === i.w ? ' on' : ''}" href="udstyr.html?id=${i.id}" data-w="${i.w}">
+    $('res').innerHTML = r.map(i => `<a class="res${sel === i.w ? ' on' : ''}" href="udstyr.html?id=${i.id}${dq()}" data-w="${i.w}">
       <img src="img/${i.img}.webp" alt="${i.t}" loading="lazy">
-      <div class="in"><h3>${i.t}</h3><span class="loc">${i.l} · ${fmt(dist(i))} km væk</span><span class="ok${i.later ? ' later' : ''}">${i.s}</span>${NEMLEJ_KK(i)}<span class="deal" style="width:fit-content">${i.x}</span>
+      <div class="in"><h3>${i.t}</h3><span class="loc">${i.l} · ${fmt(dist(i))} km væk</span><span class="ok${ok(i) ? '' : ' later'}">${stat(i)}</span>${NEMLEJ_KK(i)}<span class="deal" style="width:fit-content">${i.x}</span>
       <div class="bot"><div><div class="p">${kr(i.p)} <small>pr. døgn</small></div><small style="color:var(--ink-2)">${i.w}</small></div><span class="btn">Se ledighed</span></div></div></a>`).join('');
     const by = {};
     r.forEach(i => { (by[i.w] = by[i.w] || []).push(i); });
@@ -122,7 +126,7 @@
     you.setLatLng(here.at);
     if (sel && by[sel]) {
       const its = by[sel];
-      pop.setLatLng(POS[sel]).setContent(`<img src="img/${its[0].img}.webp" alt=""><div class="pd"><b>${sel}</b><span>${its[0].l} · ${its.length} ${its.length > 1 ? 'stykker udstyr' : 'stk. udstyr'}</span>${its.map(i => `<a href="udstyr.html?id=${i.id}">${i.t} · ${kr(i.p)}</a>`).join('')}</div>`);
+      pop.setLatLng(POS[sel]).setContent(`<img src="img/${its[0].img}.webp" alt=""><div class="pd"><b>${sel}</b><span>${its[0].l} · ${its.length} ${its.length > 1 ? 'stykker udstyr' : 'stk. udstyr'}</span>${its.map(i => `<a href="udstyr.html?id=${i.id}${dq()}">${i.t} · ${kr(i.p)}</a>`).join('')}</div>`);
       if (!lmap.hasLayer(pop)) pop.openOn(lmap);
     } else if (lmap.hasLayer(pop)) lmap.closePopup(pop);
     if (move) {
@@ -184,8 +188,15 @@
   $('res').addEventListener('mouseleave', () => document.querySelectorAll('.pin').forEach(p => p.classList.remove('hl')));
   f.addEventListener('submit', e => {
     e.preventDefault(); document.activeElement.blur(); q = f.q.value.trim(); const s = SYN[q.toLowerCase()]; kat = s || (q ? 'Alle' : kat);
-    const u = new URLSearchParams(); if (q) u.set('q', q); if (f.hvor.value) u.set('hvor', f.hvor.value); history.replaceState(null, '', '?' + u);
+    const u = new URLSearchParams(); if (q) u.set('q', q); if (f.hvor.value) u.set('hvor', f.hvor.value); if (f.elements.fra && !f.elements.fra.disabled) u.set('fra', f.elements.fra.value); if (f.elements.til && !f.elements.til.disabled) u.set('til', f.elements.til.value); history.replaceState(null, '', '?' + u);
     search(true);
+  });
+  f.addEventListener('change', e => {
+    if (!e.target.matches('[data-datoer]')) return;
+    const u = new URLSearchParams(location.search); u.delete('fra'); u.delete('til');
+    dq().slice(1).split('&').filter(Boolean).forEach(kv => { const [k, v] = kv.split('='); u.set(k, v); });
+    history.replaceState(null, '', '?' + u);
+    draw(false);
   });
   $('reset').addEventListener('click', () => { q = ''; f.q.value = ''; kat = 'Alle'; only = false; draw(true); });
   addEventListener('resize', () => lmap.invalidateSize());

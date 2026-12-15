@@ -34,8 +34,8 @@
   .gps { display: flex; gap: 12px; align-items: center; background: var(--green-soft); color: #145f2b; border-radius: 10px; padding: 12px 14px; font-size: 15px; }
   .gps svg { flex: none; }
 
-  .spec { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
-  .spec div { background: var(--bg); padding: 12px 14px; display: grid; gap: 2px; }
+  .spec { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .spec div { padding: 12px 14px; display: grid; gap: 2px; align-content: start; box-shadow: 1px 0 0 var(--line), 0 1px 0 var(--line); }
   .spec span { font-size: 13px; color: var(--ink-3); }
   .spec b { font-size: 15.5px; }
   @media (max-width: 600px) { .spec { grid-template-columns: 1fr 1fr; } }
@@ -49,12 +49,14 @@
   .calhd { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px; }
   .calhd h2 { margin: 0; }
   .calhd small { color: var(--ink-3); }
+  .dnote { margin: -4px 0 12px; padding: 10px 14px; border-radius: 10px; background: #fff6e5; color: #7a4a00; font-size: 14.5px; }
   .cal { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 4px; }
   .cal .h { text-align: center; font-size: 12.5px; font-weight: 700; color: var(--ink-3); padding-bottom: 4px; }
   .cal button { height: 46px; border: 0; border-radius: 8px; background: var(--bg); color: var(--ink); font-weight: 700; font-size: 15px; cursor: pointer; display: grid; place-items: center; line-height: 1.05; }
   .cal button small { display: block; font-size: 10.5px; font-weight: 600; color: var(--ink-3); }
   .cal button:hover:not(:disabled) { background: var(--sky); }
   .cal button:disabled { color: #b4bac4; text-decoration: line-through; cursor: not-allowed; background: #f3f5f8; }
+  .cal button[data-past] { text-decoration: none; background: transparent; color: #c9cdd4; cursor: default; }
   .cal button.in { background: var(--sky); border-radius: 0; }
   .cal button.s, .cal button.e { background: var(--blue); color: #fff; }
   .cal button.s small, .cal button.e small { color: #d6e8ff; }
@@ -102,6 +104,8 @@
   .done { text-align: center; display: grid; gap: 10px; justify-items: center; padding: 8px 0; }
   .done .ic { width: 56px; height: 56px; border-radius: 50%; background: var(--green-soft); display: grid; place-items: center; }
   .done p { margin: 0; color: var(--ink-2); }
+  .donerec { width: 100%; text-align: left; }
+  .cal.laast { pointer-events: none; opacity: .55; }
   .panel.two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
   .panel.two h2 { margin-bottom: 10px; }
   @media (max-width: 600px) { .panel.two { grid-template-columns: 1fr; } }
@@ -160,7 +164,6 @@
 
 <header class="top"><div class="wrap">
   <a class="logo" href="/" aria-label="Nemlej forside"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="38" height="34" rx="7" fill="#4f46e5"/><rect x="5" y="9" width="38" height="10" rx="5" fill="#4338ca"/><path d="M14 5v8M34 5v8" stroke="#0a1b2b" stroke-width="3.5" stroke-linecap="round"/><path d="m15.5 30 6 6 11-12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lw">nemlej</span></a>
-  <button class="hbtn lang" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>DA · kr.</button>
   <a class="hbtn" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="9" r="3.5"/><path d="M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5"/></svg><span class="t">Log ind</span></a>
   <button class="hbtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="t">Menu</span></button>
 </div></header>
@@ -185,7 +188,8 @@
       </section>
 
       <section class="panel first" aria-labelledby="h-cal">
-        <div class="calhd"><h2 id="h-cal">Vælg datoer</h2><small>December 2026</small></div>
+        <div class="calhd"><h2 id="h-cal">Vælg datoer</h2><small id="calm"></small></div>
+        <p class="dnote" id="dnote" hidden></p>
         <div class="cal" id="cal"></div>
         <div class="legend"><span><i style="background:var(--blue)"></i>Dine datoer</span><span><i style="background:#f3f5f8;border:1px solid var(--line)"></i>Udlejet</span></div>
       </section>
@@ -261,6 +265,7 @@
         <span class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1b8a3c" stroke-width="2.6"><path d="m5 12 4.5 4.5L19 7"/></svg></span>
         <h3>Booking sendt</h3>
         <p id="donep"></p>
+        <div class="recap donerec" id="donerec"></div>
         <p style="font-size:13px;color:var(--ink-3)">Det er en testside, så der er ikke sendt noget.</p>
         <button class="linkbtn" type="button" id="again">Start forfra</button>
       </div>
@@ -288,11 +293,11 @@
 {
   const $ = id => document.getElementById(id);
   const kr = n => n.toLocaleString('da-DK') + ' kr.';
-  const id = new URLSearchParams(location.search).get('id');
+  const qp = new URLSearchParams(location.search), id = qp.get('id');
   const it = NEMLEJ.find(i => i.id === id) || NEMLEJ[0];
-  const DAYS = 21, WD = ['søn.', 'man.', 'tirs.', 'ons.', 'tors.', 'fre.', 'lør.'];
+  const DAYS = 28, D = window.NEMLEJ_DATO, T0 = Math.round((NEMLEJ_TODAY - NEMLEJ_START) / 864e5);
   const date = d => { const x = new Date(NEMLEJ_START); x.setDate(x.getDate() + d); return x; };
-  const lbl = d => { const x = date(d); const w = WD[x.getDay()]; return w[0].toUpperCase() + w.slice(1) + ' ' + x.getDate() + '. ' + (x.getMonth() === 11 ? 'dec.' : 'jan.'); };
+  const lbl = d => D.lang(date(d));
   const busy = new Set(it.busy);
 
   document.title = 'Nemlej · ' + it.t;
@@ -309,6 +314,8 @@
     if (KAT.subs.length > 1) { $('c-sub').textContent = SUB.t; $('c-sub').href = subHref; } else $('c-subw').remove();
     $('backlink').href = subHref; $('backt').textContent = 'Tilbage til ' + SUB.t.toLowerCase();
   }
+  // Kom man fra kortet, går "tilbage" til kortet med samme søgning
+  try { const r = new URL(document.referrer); if (r.origin === location.origin && r.pathname.endsWith('kort.html')) { $('backlink').href = r.pathname.slice(1) + r.search; $('backt').textContent = 'Tilbage til kortet'; } else if (r.origin === location.origin && r.pathname.endsWith('kategori.html') && r.search) $('backlink').href = r.pathname.slice(1) + r.search; } catch (e) {}
   const g = it.gal.slice(0, 3);
   $('gal').className = 'gal' + (g.length === 1 ? ' one' : g.length === 2 ? ' two' : '');
   $('gal').innerHTML = g.map((f, n) => `<img src="img/${f}.webp" alt="${n ? 'Billede ' + (n + 1) + ' af ' : ''}${it.t}"${n ? ' loading="lazy"' : ''}>`).join('');
@@ -322,7 +329,7 @@
   $('krav').insertAdjacentHTML('afterend', guideLinks(it.k));
   const km = i => parseFloat(i.km.replace(',', '.'));
   const sim = NEMLEJ.filter(i => i.id !== it.id).sort((a, b) => (b.k === it.k) - (a.k === it.k) || km(a) - km(b)).slice(0, 4);
-  $('sim').innerHTML = sim.map(i => `<a class="sc" href="udstyr.html?id=${i.id}"><img src="img/${i.img}.webp" alt="${i.t}" loading="lazy"><div><b>${i.t}</b><small>${i.l} · ${i.w}</small><span class="ok${i.later ? ' later' : ''}">${i.s}</span>${NEMLEJ_KK(i)}<span class="p">${kr(i.p)} <span>pr. døgn</span></span></div></a>`).join('');
+  $('sim').innerHTML = sim.map(i => `<a class="sc" href="udstyr.html?id=${i.id}${location.search.match(/&(fra|til)=[^&]*/g)?.join('') || ''}"><img src="img/${i.img}.webp" alt="${i.t}" loading="lazy"><div><b>${i.t}</b><small>${i.l} · ${i.w}</small>${(l => `<span class="ok${l ? '' : ' later'}">${qp.get('fra') ? (l ? 'Ledig i dine datoer' : 'Optaget i dine datoer') : i.s}</span>`)(NEMLEJ_LEDIG(i, qp.get('fra'), qp.get('til')))}${NEMLEJ_KK(i)}<span class="p">${kr(i.p)} <span>pr. døgn</span></span></div></a>`).join('');
   $('simall').href = KAT ? 'kategori.html?k=' + KAT.id : 'kort.html';
   $('simall').textContent = 'Se alle ' + it.k.toLowerCase() + ' →';
   $('av').textContent = it.w.slice(-1);
@@ -338,12 +345,22 @@
   $('t1').innerHTML = times.map(t => `<option${t === '12:00' ? ' selected' : ''}>kl. ${t}</option>`).join('');
   $('t2').innerHTML = times.map(t => `<option${t === '09:00' ? ' selected' : ''}>kl. ${t}</option>`).join('');
 
-  // Første ledige periode fra fredag 18. dec.
-  let s = 4, e = 7;
-  const free = (a, b) => { for (let d = a; d < b; d++) if (busy.has(d)) return false; return true; };
-  while (s < DAYS - 2 && !free(s, s + 2)) s++;
-  e = s === 4 && free(4, 7) ? 7 : s + 2;
+  // Forslag: den kommende weekend (fredag til mandag), ellers den første ledige periode på to døgn
+  const free = (a, b) => { if (a < T0) return false; for (let d = a; d < b; d++) if (busy.has(d)) return false; return true; };
+  let s = Math.round((NEMLEJ_WEEKEND - NEMLEJ_START) / 864e5), e = s + 3;
+  if (!free(s, e)) { s = T0 + 1; while (s < DAYS - 2 && !free(s, s + 2)) s++; e = s + 2; }
   let pick = null;
+  // Datoer fra søgningen (?fra=&til=), hvis de ligger i kalenderen og er ledige
+  let dnote = '';
+  if (D && qp.get('fra')) {
+    const f0 = D.parse(qp.get('fra')), t0 = D.parse(qp.get('til')), base = new Date(NEMLEJ_START);
+    const off = x => Math.round((x - base) / 864e5);
+    if (f0) {
+      const a = off(f0), b = t0 ? off(t0) : a + 1;
+      if (a >= 0 && b > a && b < DAYS && free(a, b)) { s = a; e = b; }
+      else dnote = `${it.t} er ikke ledig ${t0 ? 'fra ' + D.kort(f0) + ' til ' + D.kort(t0) : 'den ' + D.kort(f0)}. Vi har valgt den første ledige periode i stedet.`;
+    }
+  }
 
   function price() {
     const n = e - s, sd = date(s).getDay();
@@ -362,11 +379,11 @@
   function draw() {
     let h = ['ma', 'ti', 'on', 'to', 'fr', 'lø', 'sø'].map(d => `<span class="h">${d}</span>`).join('');
     for (let d = 0; d < DAYS; d++) {
-      const x = date(d), b = busy.has(d);
+      const x = date(d), past = d < T0, b = !past && busy.has(d);
       let c = '';
       if (pick === null) { if (d === s) c = 's'; if (d === e) c += ' e'; if (d > s && d < e) c = 'in'; }
       else if (d === pick) c = 's e';
-      h += `<button type="button" data-d="${d}" class="${c}"${b ? ' disabled' : ''} aria-label="${lbl(d)}${b ? ', udlejet' : ''}">${x.getDate()}<small>${x.getMonth() === 11 ? 'dec' : 'jan'}</small></button>`;
+      h += `<button type="button" data-d="${d}" class="${c}"${b || past ? ' disabled' : ''}${past ? ' data-past' : ''} aria-label="${lbl(d)}${b ? ', udlejet' : past ? ', passeret' : ''}">${x.getDate()}<small>${D.kort(x).split(' ')[1].replace('.', '')}</small></button>`;
     }
     $('cal').innerHTML = h;
     $('d1').textContent = lbl(s); $('d2').textContent = pick === null ? lbl(e) : 'Vælg dato';
@@ -380,6 +397,11 @@
     $('mb').textContent = kr(tot); $('ms').textContent = lbl(s).toLowerCase() + ' til ' + lbl(e).toLowerCase();
     return tot;
   }
+  { const MN = ['januar', 'februar', 'marts', 'april', 'maj', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'december'];
+    const a = date(T0 > 0 ? T0 : 0), b = date(DAYS - 1), cap = t => t[0].toUpperCase() + t.slice(1);
+    $('calm').textContent = a.getMonth() === b.getMonth() ? cap(MN[a.getMonth()]) + ' ' + a.getFullYear() : cap(MN[a.getMonth()]) + (a.getFullYear() !== b.getFullYear() ? ' ' + a.getFullYear() : '') + ' – ' + MN[b.getMonth()] + ' ' + b.getFullYear(); }
+  if (dnote) { $('dnote').textContent = dnote; $('dnote').hidden = false; }
+  if (qp.get('fra')) { const l = NEMLEJ_LEDIG(it, qp.get('fra'), qp.get('til')); $('status').textContent = l ? 'Ledig i dine datoer' : 'Optaget i dine datoer'; $('status').className = 'ok' + (l ? '' : ' later'); }
   $('cal').addEventListener('click', ev => {
     const b = ev.target.closest('button'); if (!b || b.disabled) return;
     const d = +b.dataset.d;
@@ -399,9 +421,11 @@
   $('s2').addEventListener('submit', ev => {
     ev.preventDefault();
     $('donep').textContent = `${it.w} får din booking og bekræfter den${levOn() && it.lev.aftales ? ' med en pris på levering' : ''}. Du får lejeaftalen på ${ev.target.mail.value}.`;
+    $('donerec').innerHTML = $('recap').innerHTML;
     $('s2').hidden = true; $('s3').hidden = false; step(2); $('steps').lastElementChild.classList.add('done');
+    $('cal').classList.add('laast'); $('book').scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   });
-  $('again').addEventListener('click', () => { $('s2').reset(); $('s3').hidden = true; $('s1').hidden = false; $('steps').lastElementChild.classList.remove('done'); step(0); });
+  $('again').addEventListener('click', () => { $('cal').classList.remove('laast'); $('s2').reset(); $('s3').hidden = true; $('s1').hidden = false; $('steps').lastElementChild.classList.remove('done'); step(0); });
   draw();
 }
 </script>
