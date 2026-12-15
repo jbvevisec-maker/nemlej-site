@@ -39,16 +39,19 @@
       STED.pn = d.postnr.map(([z, n, la, lo]) => ({ z, n, at: [la, lo] }));
       const cnt = {}; STED.forEach(s => cnt[s.key] = (cnt[s.key] || 0) + 1);
       STED.forEach(s => s.dup = cnt[s.key] > 1);
+      // Den største by med navnet (eller byen, der deler navn med kommunen) vises uden kommune
+      const top = {}; STED.forEach(s => { if (s.dup && s.p > 0 && !top[s.key]) top[s.key] = s; });
+      STED.forEach(s => { if (top[s.key] === s || s.key === s.kk) s.main = true; });
     });
   }
-  const label = s => s.dup && s.k ? `${s.n}, ${s.k}` : s.n;
+  const label = s => s.dup && s.k && !s.main ? `${s.n}, ${s.k}` : s.n;
   function find(v) {
     const t = norm(v); if (!t) return { label: START.label, at: START.at };
     const z = t.match(/^(\d{4})\b/);
     if (z) { const p = STED.pn.find(p => p.z === z[1]); return p && { label: `${p.z} ${p.n}`, at: p.at }; }
     const [nm, ko] = t.split(',').map(x => x && x.trim());
     const same = ko ? [] : STED.filter(s => s.key === nm);
-    let hit = STED.find(s => s.key === nm && (!ko || s.kk === ko || s.kk.startsWith(ko)))
+    let hit = (!ko && STED.find(s => s.key === nm && s.main)) || STED.find(s => s.key === nm && (!ko || s.kk === ko || s.kk.startsWith(ko)))
       || STED.find(s => s.key.startsWith(nm)) || STED.pn.find(p => norm(p.n) === nm);
     return hit && { label: hit.z ? hit.n : label(hit), at: hit.at, alt: same.length > 1 ? same.filter(s => s !== hit).slice(0, 4).map(label) : [] };
   }
@@ -73,6 +76,7 @@
   lmap.on('popupclose', () => { if (sel) { sel = null; draw(false); } });
 
   $('chips').innerHTML = KATS.map(k => `<button class="f" type="button" data-k="${k}">${k}</button>`).join('');
+  $('chips').append($('ledig'));
   function list() {
     const ql = q.toLowerCase();
     const r = NEMLEJ.filter(i => (kat === 'Alle' || i.k === kat) && (!only || !i.later) &&
@@ -81,7 +85,7 @@
     return r;
   }
   function draw(move) {
-    document.querySelectorAll('#chips .f').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === kat));
+    document.querySelectorAll('#chips .f[data-k]').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === kat));
     $('ledig').setAttribute('aria-pressed', only);
     const r = list(), near = r.length ? Math.min(...r.map(dist)) : 0;
     const navn = kat === 'Alle' ? 'stykker udstyr' : kat.toLowerCase();
@@ -95,6 +99,7 @@
       far.innerHTML = `<strong>Det nærmeste udstyr er ${fmt(near)} km væk.</strong>Testsiden har kun eksempeludlejere omkring Odense. Når udlejere tæt på ${esc(here.label)} kommer på Nemlej, står de her.<br><button type="button" id="visalt">Vis det nærmeste på kortet</button>`;
       far.hidden = false;
       $('visalt').onclick = () => fit(r, true);
+      mapmsg(`Intet udstyr i nærheden. Det nærmeste er ${fmt(near)} km væk.`, () => fit(r, true));
     } else {
       $('cnt').textContent = r.length === 1 ? `1 resultat nær ${here.label}` : `${r.length} ${navn} nær ${here.label}`;
       far.hidden = true; far.innerHTML = '';
@@ -104,6 +109,7 @@
       far.hidden = false;
       far.querySelectorAll('.altb').forEach(b => b.onclick = () => { f.hvor.value = b.dataset.v; f.requestSubmit(); });
     }
+    if (miss || !(r.length && near > NEAR)) mapmsg('');
     $('empty').hidden = r.length > 0;
     $('intro').textContent = INTRO[kat] || ''; $('intro').hidden = !INTRO[kat];
     $('res').innerHTML = r.map(i => `<a class="res${sel === i.w ? ' on' : ''}" href="udstyr.html?id=${i.id}" data-w="${i.w}">
@@ -112,13 +118,7 @@
       <div class="bot"><div><div class="p">${kr(i.p)} <small>pr. døgn</small></div><small style="color:var(--ink-2)">${i.w}</small></div><span class="btn">Se ledighed</span></div></div></a>`).join('');
     const by = {};
     r.forEach(i => { (by[i.w] = by[i.w] || []).push(i); });
-    pinLayer.clearLayers();
-    Object.entries(by).forEach(([w, its]) => {
-      const min = Math.min(...its.map(i => i.p));
-      const html = `<button type="button" class="pin${sel === w ? ' on' : ''}" data-w="${w}" aria-label="${w}, ${its.length} stk. fra ${kr(min)}">${its.length > 1 ? 'fra ' : ''}${kr(min)}${its.length > 1 ? ` <small>· ${its.length} stk.</small>` : ''}</button>`;
-      L.marker(POS[w], { icon: L.divIcon({ className: 'pinwrap', html, iconSize: [0, 0] }), keyboard: false, zIndexOffset: sel === w ? 1000 : 0 })
-        .on('click', () => pick(w, by)).addTo(pinLayer);
-    });
+    groups = by; pins();
     you.setLatLng(here.at);
     if (sel && by[sel]) {
       const its = by[sel];
@@ -131,6 +131,34 @@
     }
   }
   let first = true;
+  // Nåle, der ville ligge oven i hinanden, samles til én; et tryk zoomer ind
+  let groups = {};
+  function pins() {
+    pinLayer.clearLayers();
+    const items = Object.entries(groups).map(([w, its]) => ({ ws: [w], its, pt: lmap.latLngToContainerPoint(POS[w]) }));
+    const cl = [];
+    items.forEach(it => {
+      const c = cl.find(c => Math.abs(c.pt.x - it.pt.x) < 92 && Math.abs(c.pt.y - it.pt.y) < 40);
+      if (c) { c.ws.push(...it.ws); c.its.push(...it.its); } else cl.push({ ...it, its: [...it.its] });
+    });
+    cl.forEach(c => {
+      const min = Math.min(...c.its.map(i => i.p)), many = c.ws.length > 1, on = c.ws.includes(sel);
+      const ll = many ? L.latLngBounds(c.ws.map(w => POS[w])).getCenter() : POS[c.ws[0]];
+      const txt = many ? `fra ${kr(min)} <small>· ${c.ws.length} udlejere</small>` : `${c.its.length > 1 ? 'fra ' : ''}${kr(min)}${c.its.length > 1 ? ` <small>· ${c.its.length} stk.</small>` : ''}`;
+      const lbl = many ? `${c.ws.length} udlejere fra ${kr(min)}, tryk for at zoome ind` : `${c.ws[0]}, ${c.its.length} stk. fra ${kr(min)}`;
+      const html = `<button type="button" class="pin${on ? ' on' : ''}${many ? ' grp' : ''}" data-w="${c.ws.join('|')}" aria-label="${lbl}">${txt}</button>`;
+      L.marker(ll, { icon: L.divIcon({ className: 'pinwrap', html, iconSize: [0, 0] }), keyboard: false, zIndexOffset: on ? 1000 : many ? 500 : 0 })
+        .on('click', () => many ? lmap.flyToBounds(L.latLngBounds(c.ws.map(w => POS[w])), { padding: [70, 70], maxZoom: 16, duration: .6 }) : pick(c.ws[0]))
+        .addTo(pinLayer);
+    });
+  }
+  lmap.on('zoomend', () => pins());
+
+  function mapmsg(t, go) {
+    const m = $('mapmsg'); m.hidden = !t; if (!t) return;
+    m.innerHTML = `<span>${esc(t)}</span><button type="button">Vis</button>`;
+    m.querySelector('button').onclick = () => { go(); m.hidden = true; };
+  }
   function fit(r, all) {
     const pts = [here.at, ...new Set(r.filter(i => all || dist(i) <= NEAR).map(i => i.w))].map(p => typeof p === 'string' ? POS[p] : p);
     const pad = innerWidth > 900 ? [60, 60] : [30, 30];
@@ -149,13 +177,13 @@
     sel = null; draw(move);
   }
 
-  $('chips').addEventListener('click', e => { const b = e.target.closest('.f'); if (!b) return; kat = b.dataset.k; sel = null; draw(true); });
+  $('chips').addEventListener('click', e => { const b = e.target.closest('.f'); if (!b || !b.dataset.k) return; kat = b.dataset.k; sel = null; draw(true); });
   $('ledig').addEventListener('click', () => { only = !only; draw(false); });
   $('sort').addEventListener('change', () => draw(false));
-  $('res').addEventListener('mouseover', e => { const a = e.target.closest('.res'); document.querySelectorAll('.pin').forEach(p => p.classList.toggle('hl', !!a && p.dataset.w === a.dataset.w)); });
+  $('res').addEventListener('mouseover', e => { const a = e.target.closest('.res'); document.querySelectorAll('.pin').forEach(p => p.classList.toggle('hl', !!a && p.dataset.w.split('|').includes(a.dataset.w))); });
   $('res').addEventListener('mouseleave', () => document.querySelectorAll('.pin').forEach(p => p.classList.remove('hl')));
   f.addEventListener('submit', e => {
-    e.preventDefault(); q = f.q.value.trim(); const s = SYN[q.toLowerCase()]; kat = s || (q ? 'Alle' : kat);
+    e.preventDefault(); document.activeElement.blur(); q = f.q.value.trim(); const s = SYN[q.toLowerCase()]; kat = s || (q ? 'Alle' : kat);
     const u = new URLSearchParams(); if (q) u.set('q', q); if (f.hvor.value) u.set('hvor', f.hvor.value); history.replaceState(null, '', '?' + u);
     search(true);
   });
