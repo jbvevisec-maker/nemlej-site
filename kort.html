@@ -56,12 +56,12 @@
   .pin.hl { background: var(--ink); color: #fff; z-index: 2; } .pin.hl::after { border-top-color: var(--ink); }
   .sortnote { margin: -6px 4px 12px; font-size: 13px; color: var(--ink-3); } .sortnote a { color: var(--blue); font-weight: 600; }
   .intro { margin: -4px 4px 14px; color: var(--ink-2); font-size: 15px; }
-  .far { margin: -2px 0 14px; padding: 12px 14px; border-radius: 14px; background: var(--sky); color: var(--ink); font-size: 15px; line-height: 1.5; }
-  .far strong { display: block; font-weight: 700; }
-  .far button { margin-top: 8px; height: 36px; padding: 0 14px; border-radius: 10px; border: 0; background: var(--blue); color: #fff; font: 700 14px/1 inherit; font-family: inherit; cursor: pointer; }
-  .far button:active { transform: scale(.97); }
-  .far .alt { margin-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-  .far .alt .altb { margin: 0; height: 32px; background: var(--bg); color: var(--blue); border: 1px solid #c7d2fe; font-size: 13.5px; }
+  .sted-info { margin: -2px 0 14px; padding: 12px 14px; border-radius: 14px; background: var(--sky); color: var(--ink); font-size: 15px; line-height: 1.5; }
+  .sted-info strong { display: block; font-weight: 700; }
+  .sted-info button { margin-top: 8px; height: 36px; padding: 0 14px; border-radius: 10px; border: 0; background: var(--blue); color: #fff; font: 700 14px/1 inherit; font-family: inherit; cursor: pointer; }
+  .sted-info button:active { transform: scale(.97); }
+  .sted-info .alt { margin-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .sted-info .alt .altb { margin: 0; height: 32px; background: var(--bg); color: var(--blue); border: 1px solid #c7d2fe; font-size: 13.5px; }
   .pinwrap, .youwrap { background: none; border: 0; }
   .pinwrap .pin { position: absolute; left: 0; top: 0; }
   .youwrap .you { left: 0; top: 0; }
@@ -75,7 +75,6 @@
   .npop .pd span { color: var(--ink-2); }
   .npop .pd a { color: var(--blue); font-weight: 700; text-decoration: none; }
   .mapnote { z-index: 500; top: 12px; bottom: auto !important; left: 12px; max-width: calc(100% - 80px); font-size: 12.5px !important; }
-  .leaflet-tile-container img.leaflet-tile { width: 256.5px !important; height: 256.5px !important; }
   .empty { background: var(--bg); border-radius: var(--r); box-shadow: var(--shadow); padding: 24px; display: grid; gap: 8px; justify-items: start; }
   .empty p { margin: 0; color: var(--ink-2); }
   .mapnote { position: absolute; left: 12px; bottom: 10px; margin: 0; background: rgba(255,255,255,.92); border-radius: 8px; padding: 6px 10px; font-size: 13px; color: var(--ink-2); }
@@ -133,7 +132,7 @@
   <section class="list" aria-label="Resultater">
     <div class="h"><h1 id="cnt">Udstyr nær Odense</h1><select id="sort" aria-label="Sortér"><option value="km">Nærmest først</option><option value="p">Lavest pris</option></select></div>
     <p class="sortnote">Priser inkl. moms · <a href="sortering.html">Sådan sorterer vi</a></p>
-    <div class="far" id="far" hidden></div>
+    <div class="sted-info" id="far" hidden></div>
     <p class="intro" id="intro" hidden></p>
     <div id="res"></div>
     <div class="empty" id="empty" hidden><h2>Intet fundet</h2><p>Prøv et andet ord, eller se alt udstyr.</p><button class="btn out" type="button" id="reset">Vis alt udstyr</button></div>
