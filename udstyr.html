@@ -298,7 +298,7 @@
   document.title = 'Nemlej · ' + it.t;
   $('t').textContent = it.t;
   $('status').textContent = it.s; $('status').className = 'ok' + (it.later ? ' later' : '');
-  $('sted').textContent = it.l + ' · ' + it.km + ' km fra dig';
+  $('sted').textContent = it.l + ' · ' + it.km + ' km fra Odense C';
   $('who').textContent = 'Udlejes af ' + it.w;
   if (it.kk) $('who').insertAdjacentHTML('afterend', NEMLEJ_KK(it));
   const KAT = NEMLEJ_KAT.find(c => c.k === it.k), SUB = KAT && KAT.subs.find(x => x.id === it.u);
