@@ -78,8 +78,17 @@
   .pc .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 4px 0 8px; }
   .pc .bot { display: flex; align-items: end; justify-content: space-between; gap: 10px; margin-top: auto; }
   .pc .p { font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
+  .pc .spec1 { margin-top: -2px; }
   .pc .p small { font-size: 13px; font-weight: 500; color: var(--ink-2); letter-spacing: 0; }
   .pc .vis { color: var(--blue); font-weight: 700; font-size: 14.5px; }
+  /* Et eller to resultater: kortene ligger ned, så listen ikke ser tom ud */
+  .grid.ned { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .grid.ned.en { grid-template-columns: minmax(0, 780px); }
+  .grid.ned .pc { flex-direction: row; gap: 10px; }
+  .grid.ned .pc img { width: 46%; flex: none; aspect-ratio: auto; height: auto; min-height: 200px; }
+  .grid.ned .pc .in { margin-top: 0; }
+  @media (max-width: 980px) { .grid.ned { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 600px) { .grid.ned .pc { flex-direction: column; gap: 0; } .grid.ned .pc img { width: 100%; aspect-ratio: 16/10; min-height: 0; } .grid.ned .pc .in { margin-top: 10px; } }
   .empty { background: var(--bg); border-radius: 14px; padding: 24px; text-align: center; color: var(--ink-2); }
 
   /* Godt at vide */
@@ -126,24 +135,31 @@
 </div></footer>
 
 <script src="data.js"></script>
+<script src="katalog.js"></script>
 <script src="site.js"></script>
 <script>
-{
+NEMLEJ_KLAR.then(() => {
   const $ = id => document.getElementById(id);
+  const esc = NEMLEJ_ESC, R = NEMLEJ_RIGTIG;
   const kr = n => n.toLocaleString('da-DK') + ' kr.';
   const km = i => parseFloat(i.km.replace(',', '.'));
   const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   const check = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
   const q = new URLSearchParams(location.search);
   const kat = NEMLEJ_KAT.find(c => c.id === q.get('k')) || NEMLEJ_KAT[0];
-  const single = kat.subs.length === 1;
-  const sub = single ? kat.subs[0] : kat.subs.find(s => s.id === q.get('t'));
   const items = NEMLEJ.filter(i => i.k === kat.k);
-  const inSub = s => items.filter(i => i.u === s.id);
+  // Rigtige data: kun typer med udstyr. Har en ting ingen kendt type, eller er der kun én type, vises listen direkte.
+  const subsVis = R ? kat.subs.filter(s => items.some(i => i.u === s.id)) : kat.subs;
+  const ALLE = { id: '', t: kat.k, d: kat.intro, img: kat.img };
+  // Få ting (op til 4) vises også direkte: et ekstra trin til at vælge type giver ingen mening ved én af hver
+  const single = R ? subsVis.length < 2 || items.length <= 4 || items.some(i => !i.u) : kat.subs.length === 1;
+  const sub = single ? (R ? ALLE : kat.subs[0]) : subsVis.find(s => s.id === q.get('t'));
+  const inSub = s => (s === ALLE ? items : items.filter(i => i.u === s.id));
   const per = () => { const e = document.getElementById('df')?.elements; return e && e.fra && !e.fra.disabled ? [e.fra.value, e.til && !e.til.disabled ? e.til.value : null] : null; };
   const dq = () => { const p = per(); return p ? `&fra=${p[0]}` + (p[1] ? `&til=${p[1]}` : '') : ''; };
   const ledig = i => { const p = per(); return p ? NEMLEJ_LEDIG(i, p[0], p[1]) : !i.later; };
   const kHref = `kategori.html?k=${kat.id}`;
+  const billede = x => `img/${x || 'top-udstyr'}.webp`;
 
   // Brødkrummer
   $('crumbs').innerHTML = `<a href="/">Forside</a><span>›</span>` + (sub && !single
@@ -153,15 +169,17 @@
   // Top
   const title = sub ? sub.t : kat.k;
   document.title = 'Nemlej · ' + title;
-  $('h1').textContent = (sub && !single ? '' : 'Lej ') + (sub && !single ? sub.t : kat.k.toLowerCase());
-  if (sub && !single) $('h1').textContent = sub.t;
-  $('intro').textContent = sub && !single ? sub.d + '. Vælg det udstyr, du vil leje, og send en booking direkte til udlejeren.' : kat.intro;
-  $('himg').src = `img/${(sub && !single ? sub.img : kat.img)}.webp`;
+  $('h1').textContent = sub && !single ? sub.t : 'Lej ' + (kat.id === 'andet' ? 'andet udstyr' : kat.k.toLowerCase());
+  $('intro').textContent = sub && !single ? sub.d + '. Vælg det udstyr, du vil leje, og send en booking direkte til udlejeren.'
+    : R ? `${kat.id === 'andet' ? 'Udstyr' : kat.k} fra udlejerne på Nemlej. Se priserne, vælg udstyret, og book direkte hos udlejeren.` : kat.intro;
+  $('himg').src = billede(sub && !single ? sub.img : kat.img);
   $('himg').alt = title;
   const shown = sub ? inSub(sub) : items;
-  const fra = Math.min(...shown.map(i => i.p));
+  const priser = shown.map(i => i.p).filter(p => typeof p === 'number');
   const udl = new Set(shown.map(i => i.w)).size;
-  $('facts').innerHTML = `<span>${shown.length} stk.</span><span>Fra ${kr(fra)} pr. døgn</span><span>${udl} ${udl === 1 ? 'udlejer' : 'udlejere'}</span>`;
+  $('facts').innerHTML = R
+    ? `<span>${shown.length === 1 ? 'Ét stykke udstyr' : shown.length + ' stykker udstyr'}</span>${priser.length ? `<span>Fra ${kr(Math.min(...priser))} pr. døgn</span>` : ''}<span>${udl} ${udl === 1 ? 'udlejer' : 'udlejere'}</span>`
+    : `<span>${shown.length} stk.</span><span>Fra ${kr(Math.min(...priser))} pr. døgn</span><span>${udl} ${udl === 1 ? 'udlejer' : 'udlejere'}</span>`;
   $('cta').innerHTML = sub
     ? `<a class="btn" href="#liste">Se ${title.toLowerCase()}</a><a class="btn out" href="kort.html?kat=${encodeURIComponent(kat.k)}">Se på kortet</a>`
     : `<a class="btn" href="#typer">Vælg type</a><a class="btn out" href="kort.html?kat=${encodeURIComponent(kat.k)}">Se på kortet</a>`;
@@ -175,39 +193,65 @@
   </section>`;
   const map = `<section class="b"><div class="mapcta"><div><h2>Vil du hellere se det på kortet?</h2><p>Se alle udlejernes pladser, og find det, der er tættest på dig.</p></div><a class="btn" href="kort.html?kat=${encodeURIComponent(kat.k)}">Åbn kortet</a></div></section>`;
 
+  if (R && !items.length) {
+    // Rigtige data, men intet i kategorien endnu: sig det, og vis det, der findes
+    const andre = NEMLEJ_KAT.filter(c => !c.skjult && NEMLEJ.some(i => i.k === c.k));
+    $('intro').textContent = `Der er ingen ${kat.k.toLowerCase()} på Nemlej lige nu. Udlejerne vælger selv, hvad de viser, så det kan ændre sig.`;
+    $('facts').innerHTML = '';
+    $('cta').innerHTML = `<a class="btn" href="kort.html">Se alt udstyr</a>`;
+    $('main').innerHTML = (andre.length ? `<section class="b" aria-labelledby="h-andre"><div class="hd"><div><h2 id="h-andre">Det kan du leje nu</h2><p class="lead">Udstyr fra udlejerne på Nemlej</p></div></div><div class="glinks">${andre.map(c => `<a class="btn out" href="kategori.html?k=${c.id}">${c.k} (${NEMLEJ.filter(i => i.k === c.k).length})</a>`).join('')}</div></section>` : '') + godt;
+    return;
+  }
+
   if (!sub) {
     // Trin 1: vælg type
+    const typer = R ? subsVis : kat.subs;
     $('main').innerHTML = `<section class="b alt" id="typer" aria-labelledby="h-typer">
       <div class="hd"><div><h2 id="h-typer">Hvilken type ${kat.ent} skal du bruge?</h2><p class="lead">Vælg en type for at se, hvad der er ledigt</p></div></div>
-      <div class="subs" style="--n:${kat.subs.length}">${kat.subs.map(s => {
-        const r = inSub(s), led = r.filter(ledig).length;
-        return `<a class="sub" href="${kHref}&t=${s.id}"><img src="img/${s.img}.webp" alt="${s.t}" loading="lazy"><span class="in"><b>${s.t}</b><small>${s.d}</small><span class="meta"><span>Fra <strong>${kr(Math.min(...r.map(i => i.p)))}</strong> pr. døgn</span><span class="ok">${led} af ${r.length} ledige nu</span></span><span class="btn go">Se ${s.t.toLowerCase()}</span></span></a>`;
+      <div class="subs" style="--n:${typer.length}">${typer.map(s => {
+        const r = inSub(s), led = r.filter(ledig).length, pr = r.map(i => i.p).filter(p => typeof p === 'number');
+        const meta = R
+          ? `${pr.length ? `<span>Fra <strong>${kr(Math.min(...pr))}</strong> pr. døgn</span>` : ''}<span>${r.length === 1 ? 'Ét stykke udstyr' : r.length + ' stykker udstyr'}</span>`
+          : `<span>Fra <strong>${kr(Math.min(...pr))}</strong> pr. døgn</span><span class="ok">${led} af ${r.length} ledige nu</span>`;
+        return `<a class="sub" href="${kHref}&t=${s.id}"><img src="${billede(s.img)}" alt="${s.t}" loading="lazy"><span class="in"><b>${s.t}</b><small>${s.d}</small><span class="meta">${meta}</span><span class="btn go">Se ${s.t.toLowerCase()}</span></span></a>`;
       }).join('')}</div>
     </section>` + godt + map;
   } else {
     // Trin 2: vælg udstyr
-    const types = single ? '' : `<nav class="types" aria-label="Typer">${kat.subs.map(s => `<a href="${kHref}&t=${s.id}${(location.search.match(/&(fra|til)=[^&]*/g) || []).join('')}"${s === sub ? ' aria-current="page"' : ''}>${s.t}</a>`).join('')}</nav>`;
+    const typer = single ? '' : `<nav class="types" aria-label="Typer">${(R ? subsVis : kat.subs).map(s => `<a href="${kHref}&t=${s.id}${(location.search.match(/&(fra|til)=[^&]*/g) || []).join('')}"${s === sub ? ' aria-current="page"' : ''}>${s.t}</a>`).join('')}</nav>`;
+    const sortering = R
+      ? (inSub(sub).length > 1 ? '<select id="sort" aria-label="Sortér"><option value="p">Lavest pris</option><option value="a">Udstyr fra A til Å</option></select>' : '<select id="sort" hidden><option value="p"></option></select>')
+      : '<select id="sort" aria-label="Sortér"><option value="km">Nærmest først</option><option value="p">Lavest pris</option></select>';
     $('main').innerHTML = `<section class="b" id="liste" aria-labelledby="h-liste">
-      ${types}
-      <div class="bar"><div><b id="h-liste"></b><small class="sortnote">Priser inkl. moms · <a href="sortering.html">Sådan sorterer vi</a></small></div><div class="ctl"><form class="dform" id="df" onsubmit="return false"><label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><input placeholder="Vælg datoer" aria-label="Afhent og aflevér" data-datoer></label></form><label class="tog"><input type="checkbox" id="kun"><span id="kunt">Kun ledige nu</span></label>${inSub(sub).some(i => i.lev) ? '<label class="tog"><input type="checkbox" id="levf">Kan leveres</label>' : ''}<select id="sort" aria-label="Sortér"><option value="km">Nærmest først</option><option value="p">Lavest pris</option></select></div></div>
+      ${typer}
+      <div class="bar"><div><b id="h-liste"></b><small class="sortnote">Priser inkl. moms · <a href="sortering.html">Sådan sorterer vi</a></small></div><div class="ctl"><form class="dform" id="df" onsubmit="return false"><label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><input placeholder="Vælg datoer" aria-label="Afhent og aflevér" data-datoer></label></form><label class="tog"${R ? ' hidden' : ''}><input type="checkbox" id="kun"><span id="kunt">Kun ledige nu</span></label>${inSub(sub).some(i => i.lev) && (!R || inSub(sub).some(i => !i.lev)) ? '<label class="tog"><input type="checkbox" id="levf">Kan leveres</label>' : ''}${sortering}</div></div>
       <div class="grid" id="grid"></div>
     </section>` + godt + map;
+    const pris = i => (i.p != null ? `<span class="p">${R ? '<small>fra</small> ' : ''}${kr(i.p)} <small>pr. døgn</small></span>` : '<span class="p" style="font-size:15.5px;font-weight:700;color:var(--ink-2)">Se prisen i bookingen</span>');
+    const kortet = i => {
+      if (!R) return `<a class="pc" href="udstyr.html?id=${i.id}${dq()}"><img src="${i.src}" alt="${esc(i.t)}" loading="lazy"><div class="in"><h3>${esc(i.t)}</h3><span class="loc">${esc(i.w)} · ${esc(i.l)} · ${i.km} km</span><div class="row"><span class="ok${ledig(i) ? '' : ' later'}">${per() ? (ledig(i) ? 'Ledig i dine datoer' : 'Optaget i dine datoer') : i.s}</span>${NEMLEJ_KK(i)}${i.x ? `<span class="deal">${esc(i.x)}</span>` : ''}</div><div class="bot">${pris(i)}<span class="vis">Vælg ${arrow}</span></div></div></a>`;
+      const p = per() || [], row = NEMLEJ_LEDMAERKE(i, p[0], p[1]) + (i.x ? `<span class="deal">${esc(i.x)}</span>` : '');
+      return `<a class="pc" href="udstyr.html?id=${encodeURIComponent(i.id)}${dq()}"><img src="${esc(i.src)}" alt="${i.foto ? esc(i.t) : ''}" loading="lazy"><div class="in"><h3>${esc(i.t)}</h3><span class="loc">${esc(i.w)}${i.l ? ' · ' + esc(i.l) : ''}</span>${i.spec1 ? `<span class="spec1">${esc(i.spec1)}</span>` : ''}${row ? `<div class="row">${row}</div>` : '<div class="row"></div>'}<div class="bot">${pris(i)}<span class="vis">Vælg ${arrow}</span></div></div></a>`;
+    };
     const draw = () => {
       let r = inSub(sub).slice();
       if ($('kun').checked) r = r.filter(ledig);
       $('kunt').textContent = per() ? 'Kun ledige i dine datoer' : 'Kun ledige nu';
       if ($('levf') && $('levf').checked) r = r.filter(i => i.lev);
-      r.sort((a, b) => (per() ? ledig(b) - ledig(a) : 0) || ($('sort').value === 'p' ? a.p - b.p : km(a) - km(b)));
-      $('h-liste').textContent = `${r.length} ${r.length === 1 ? 'resultat' : 'resultater'} nær Odense`;
-      $('grid').innerHTML = r.length ? r.map(i => `<a class="pc" href="udstyr.html?id=${i.id}${dq()}"><img src="img/${i.img}.webp" alt="${i.t}" loading="lazy"><div class="in"><h3>${i.t}</h3><span class="loc">${i.w} · ${i.l} · ${i.km} km</span><div class="row"><span class="ok${ledig(i) ? '' : ' later'}">${per() ? (ledig(i) ? 'Ledig i dine datoer' : 'Optaget i dine datoer') : i.s}</span>${NEMLEJ_KK(i)}${i.x ? `<span class="deal">${i.x}</span>` : ''}</div><div class="bot"><span class="p">${kr(i.p)} <small>pr. døgn</small></span><span class="vis">Vælg ${arrow}</span></div></div></a>`).join('')
-        : `<div class="empty" style="grid-column:1/-1">${per() ? 'Intet er ledigt i dine datoer.' : 'Intet er ledigt lige nu.'} <a class="link" href="#" id="vis">Vis alle</a></div>`;
-      const v = $('vis'); if (v) v.onclick = e => { e.preventDefault(); $('kun').checked = false; draw(); };
+      const sv = $('sort').value;
+      r.sort((a, b) => (!R && per() ? ledig(b) - ledig(a) : 0) || (sv === 'a' ? a.t.localeCompare(b.t, 'da') : sv === 'p' ? (a.p ?? 1e9) - (b.p ?? 1e9) : km(a) - km(b)));
+      $('h-liste').textContent = R ? `${r.length} ${r.length === 1 ? 'resultat' : 'resultater'}` : `${r.length} ${r.length === 1 ? 'resultat' : 'resultater'} nær Odense`;
+      $('grid').className = 'grid' + (R && r.length && r.length <= 2 ? ' ned' + (r.length === 1 ? ' en' : '') : '');
+      $('grid').innerHTML = r.length ? r.map(kortet).join('')
+        : `<div class="empty" style="grid-column:1/-1">${R ? 'Intet matcher dine valg.' : per() ? 'Intet er ledigt i dine datoer.' : 'Intet er ledigt lige nu.'} <a class="link" href="#" id="vis">Vis alle</a></div>`;
+      const v = $('vis'); if (v) v.onclick = e => { e.preventDefault(); $('kun').checked = false; if ($('levf')) $('levf').checked = false; draw(); };
+      if (R) NEMLEJ_LEDSCAN($('grid'));
     };
     NEMLEJ_DATOVAELGER($('df').querySelector('[data-datoer]'));
     $('df').addEventListener('change', () => { const u = new URLSearchParams(location.search); u.delete('fra'); u.delete('til'); const p = per(); if (p) { u.set('fra', p[0]); if (p[1]) u.set('til', p[1]); } history.replaceState(null, '', '?' + u); document.querySelectorAll('.types a').forEach(a => { a.href = a.getAttribute('href').replace(/&(fra|til)=[^&]*/g, '') + dq(); }); draw(); });
     $('kun').onchange = draw; $('sort').onchange = draw; if ($('levf')) $('levf').onchange = draw; draw();
   }
-}
+});
 </script>
 </body>
 </html>

@@ -57,6 +57,10 @@
   .pin { border: 0; font-family: inherit; cursor: pointer; }
   .pin small { font-weight: 600; opacity: .75; }
   .pin.hl { background: var(--ink); color: #fff; z-index: 2; } .pin.hl::after { border-top-color: var(--ink); }
+  .pin.omtr { outline: 2px dashed #8a93a3; outline-offset: 2px; }
+  .empty .alt { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 6px; }
+  .empty .alt .btn { height: 38px; padding: 0 14px; font-size: 14.5px; }
+  .res .spec1 { margin-bottom: 2px; }
   .sortnote { margin: -6px 4px 12px; font-size: 13px; color: var(--ink-3); } .sortnote a { color: var(--blue); font-weight: 600; }
   .intro { margin: -4px 4px 14px; color: var(--ink-2); font-size: 15px; }
   .sted-info { margin: -2px 0 14px; padding: 12px 14px; border-radius: 14px; background: var(--sky); color: var(--ink); font-size: 15px; line-height: 1.5; }
@@ -160,6 +164,7 @@
 </div>
 
 <script src="data.js"></script>
+<script src="katalog.js"></script>
 <script src="site.js"></script>
 <script src="lib/leaflet/leaflet.js"></script>
 <script src="kort.js"></script>

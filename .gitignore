@@ -1,0 +1,4 @@
+# Testkørsel af hentescriptet (node tools/hent_katalog.mjs --demo)
+katalog.demo.json
+img/katalog-demo/
+*.tmp

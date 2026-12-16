@@ -63,6 +63,15 @@ h3 { font-size: 1.05rem; font-weight: 700; }
 .later { color: var(--orange); }
 .later::before { background: var(--orange); }
 .pill { display: inline-block; background: var(--green); color: #fff; font-weight: 700; font-size: 13px; border-radius: 6px; padding: 1px 7px; }
+.ok.vent, .ok.ukendt { color: var(--ink-3); }
+.ok.vent::before, .ok.ukendt::before { background: #b9bfca; }
+.ok.vent::before { animation: led-puls 1.2s ease-in-out infinite; }
+@keyframes led-puls { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .ok.vent::before { animation: none; } }
+.spec1 { font-size: 13.5px; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+[hidden] { display: none !important; }
+/* Tekst, der kun gælder eksempeldata eller kun rigtige data (html.rigtig sættes af katalog.js) */
+html.rigtig .kun-demo, html:not(.rigtig) .kun-rigtig { display: none !important; }
 .deal { display: inline-flex; align-items: center; gap: 6px; background: var(--green-soft); color: var(--green); font-weight: 700; font-size: 12.5px; border-radius: 6px; padding: 3px 8px; }
 
 .foot { margin-top: 80px; background: #ecebf1; padding: 40px 0 56px; color: var(--ink-2); font-size: 14px; }

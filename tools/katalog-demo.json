@@ -1,0 +1,118 @@
+{
+  "udlejere": [
+    {
+      "name": "Udlejer A ApS",
+      "area": "8000 Aarhus C",
+      "bookingKey": "demoUdlejerA0001",
+      "bookingUrl": "/booking/demoUdlejerA0001?source=nemlej",
+      "machineTypes": [
+        {
+          "ref": "demoTypeA1mandsk",
+          "name": "Mandskabsvogn, 6 pers.",
+          "category": { "key": "modules", "name": "Mandskabsvogne" },
+          "description": "Plads til 6 og værktøjsrum med lås. Fiktivt eksempel til test.",
+          "picture": "/api/booking/demoUdlejerA0001/picture/demoTypeA1mandsk/forside-maskinpark-poster",
+          "priceFrom": { "perDay": 900.0, "perDayInclVat": 1125.0, "vatRate": 0.25 },
+          "bookingUrl": "/booking/demoUdlejerA0001?source=nemlej&type=demoTypeA1mandsk",
+          "weekendPrice": { "perWeekend": 1500.0, "perWeekendInclVat": 1875.0, "vatRate": 0.25 },
+          "delivery": { "agreed": false, "perTrip": 400.0, "perTripInclVat": 500.0, "vatRate": 0.25, "radiusKm": 25 },
+          "weekPrice": { "perWeek": 4000.0, "perWeekInclVat": 5000.0, "vatRate": 0.25 },
+          "deposit": { "amount": 5000.0 },
+          "specs": "6 sæder · Trækkrog 2.500 kg · B-kørekort"
+        },
+        {
+          "ref": "demoTypeA2trail7",
+          "name": "Lukket trailer, 750 kg",
+          "category": { "key": "trailers", "name": "Trailere" },
+          "description": null,
+          "picture": "/api/booking/demoUdlejerA0001/picture/demoTypeA2trail7/trailer",
+          "priceFrom": { "perDay": 196.0, "perDayInclVat": 245.0, "vatRate": 0.25 },
+          "bookingUrl": "/booking/demoUdlejerA0001?source=nemlej&type=demoTypeA2trail7",
+          "weekendPrice": { "perWeekend": 436.0, "perWeekendInclVat": 545.0, "vatRate": 0.25 },
+          "delivery": null,
+          "weekPrice": null,
+          "deposit": null,
+          "specs": "Totalvægt 750 kg · B-kørekort"
+        }
+      ],
+      "cvr": "12345678",
+      "pickup": { "address": "Eksempelvej 1", "postcode": "8000", "city": "Aarhus C", "latitude": 56.1529, "longitude": 10.2039 }
+    },
+    {
+      "name": "Udlejer B ApS",
+      "area": "5250 Odense SV",
+      "bookingKey": "demoUdlejerB0002",
+      "bookingUrl": "/booking/demoUdlejerB0002?source=nemlej",
+      "machineTypes": [
+        {
+          "ref": "demoTypeB1graver",
+          "name": "Minigraver, 1,8 t",
+          "category": { "key": "excavators", "name": "Minigravere" },
+          "description": "Med tre skovle og hurtigskift. Fiktivt eksempel til test.",
+          "picture": "/api/booking/demoUdlejerB0002/picture/demoTypeB1graver/minigraver-poster",
+          "priceFrom": { "perDay": 920.0, "perDayInclVat": 1150.0, "vatRate": 0.25 },
+          "bookingUrl": "/booking/demoUdlejerB0002?source=nemlej&type=demoTypeB1graver",
+          "weekendPrice": null,
+          "delivery": { "agreed": true, "perTrip": null, "perTripInclVat": null, "vatRate": null, "radiusKm": null },
+          "weekPrice": { "perWeek": 3996.0, "perWeekInclVat": 4995.0, "vatRate": 0.25 },
+          "deposit": { "amount": 3000.0 },
+          "specs": null
+        },
+        {
+          "ref": "demoTypeB2vibrat",
+          "name": "Pladevibrator, 90 kg",
+          "category": { "key": null, "name": "Komprimering" },
+          "description": null,
+          "picture": null,
+          "priceFrom": null,
+          "bookingUrl": "/booking/demoUdlejerB0002?source=nemlej&type=demoTypeB2vibrat",
+          "weekendPrice": null,
+          "delivery": null,
+          "weekPrice": null,
+          "deposit": null,
+          "specs": null
+        },
+        {
+          "ref": "demoTypeB3aabent",
+          "name": "Åben trailer med net",
+          "category": { "key": "trailers", "name": "Trailere" },
+          "description": "Til haveaffald og jord.",
+          "picture": "/api/booking/demoUdlejerB0002/picture/demoTypeB3aabent/udlejning",
+          "priceFrom": { "perDay": 140.0, "perDayInclVat": 175.0, "vatRate": 0.25 },
+          "bookingUrl": "/booking/demoUdlejerB0002?source=nemlej&type=demoTypeB3aabent",
+          "weekendPrice": { "perWeekend": 316.0, "perWeekendInclVat": 395.0, "vatRate": 0.25 },
+          "delivery": null,
+          "weekPrice": null,
+          "deposit": { "amount": 500.0 },
+          "specs": "Totalvægt 750 kg · Lad 200 × 120 cm"
+        }
+      ],
+      "cvr": null,
+      "pickup": { "address": "Prøvegade 2", "postcode": "5250", "city": "Odense SV", "latitude": null, "longitude": null }
+    },
+    {
+      "name": "Udlejer C ApS",
+      "area": "7100 Vejle",
+      "bookingKey": "demoUdlejerC0003",
+      "bookingUrl": "/booking/demoUdlejerC0003?source=nemlej",
+      "machineTypes": [
+        {
+          "ref": "demoTypeC1maskin",
+          "name": "Maskintrailer, 3.500 kg",
+          "category": { "key": "trailers", "name": "Trailere" },
+          "description": null,
+          "picture": null,
+          "priceFrom": { "perDay": 476.0, "perDayInclVat": 595.0, "vatRate": 0.25 },
+          "bookingUrl": "/booking/demoUdlejerC0003?source=nemlej&type=demoTypeC1maskin",
+          "weekendPrice": null,
+          "delivery": null,
+          "weekPrice": null,
+          "deposit": { "amount": 2500.0 },
+          "specs": "Totalvægt 3.500 kg · Kræver BE"
+        }
+      ],
+      "cvr": "11223344",
+      "pickup": null
+    }
+  ]
+}

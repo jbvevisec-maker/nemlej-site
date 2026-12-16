@@ -80,6 +80,16 @@
   .card .d { font-size: 13.5px; color: var(--ink-2); }
   .card .go { flex: none; width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 8px; display: grid; place-items: center; color: var(--blue); }
   #next { right: -10px; } #prev { left: -10px; }
+  /* Få kort: gitter i stedet for karrusel. Ét eller to kort ligger ned, så rækken ikke ser halvtom ud */
+  .cards.gitter { grid-auto-flow: row; grid-template-columns: repeat(var(--n, 4), minmax(0,1fr)); overflow: visible; scroll-snap-type: none; padding: 4px 0 0; }
+  .cards.gitter.ned { grid-template-columns: repeat(var(--n), minmax(0, 620px)); }
+  .cards.gitter.ned .card { flex-direction: row; }
+  .cards.gitter.ned .card img { width: 44%; flex: none; aspect-ratio: auto; height: auto; min-height: 210px; }
+  .cards .card .spec1 { margin-top: 2px; }
+  .card .p .fra { font-size: 13px; font-weight: 600; color: var(--ink-2); letter-spacing: 0; }
+  .card .p.ingen { font-size: 15.5px; font-weight: 700; color: var(--ink-2); letter-spacing: 0; }
+  @media (max-width: 1000px) { .cards.gitter { grid-template-columns: repeat(2, minmax(0,1fr)); } .cards.gitter.ned { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 600px) { .cards.gitter, .cards.gitter.ned { grid-template-columns: minmax(0, 1fr); } .cards.gitter.ned .card { flex-direction: column; } .cards.gitter.ned .card img { width: 100%; aspect-ratio: 16/10; min-height: 0; } }
 
   
 
@@ -95,7 +105,8 @@
   @media (max-width: 800px) { .mapcard { grid-template-columns: 1fr; } .mini { min-height: 240px; order: -1; } .mapcard .txt { padding: 22px; } }
   
 
-  .uses { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 18px; }
+  .uses { display: grid; grid-template-columns: repeat(var(--uc, 4), minmax(0,1fr)); gap: 18px; }
+  .uses.faa .use { aspect-ratio: 16/9; }
   .use { position: relative; border-radius: var(--r); overflow: hidden; text-decoration: none; color: #fff; aspect-ratio: 4/3; background: #333; }
   .use img { width: 100%; height: 100%; object-fit: cover; }
   .use::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 40%, rgba(0,0,0,.7)); }
@@ -115,7 +126,7 @@
   .trust svg { flex: none; width: 34px; height: 34px; padding: 7px; border-radius: 9px; background: var(--bg); color: var(--blue); }
   .trust b { display: block; color: #fff; font-size: 15px; }
   @media (max-width: 860px) { .trust { grid-template-columns: 1fr; gap: 8px; } .trust li { padding: 10px 12px; } }
-  .kats { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+  .kats { display: grid; grid-template-columns: repeat(var(--kc, 3), minmax(0,1fr)); gap: 12px; }
   .kat { display: flex; align-items: center; gap: 14px; background: var(--bg); border-radius: 12px; box-shadow: 0 1px 3px rgba(10,27,43,.06); border: 1px solid #e4e2ea; padding: 14px 16px; text-decoration: none; transition: border-color .15s, box-shadow .15s; }
   .kat:hover { border-color: var(--blue); box-shadow: var(--shadow); }
   .kat .ki, .help .ki { flex: none; width: 48px; height: 48px; border-radius: 12px; background: var(--sky); color: var(--blue); display: grid; place-items: center; }
@@ -171,13 +182,13 @@
         <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span><small>Afhent og aflevér</small><input name="dato" placeholder="Vælg datoer" data-datoer></span></label>
         <button class="btn" type="submit">Søg</button>
       </form>
-      <div class="owners" aria-label="Udlejere på Nemlej (eksempler)">
+      <div class="owners" id="owners" aria-label="Udlejere på Nemlej (eksempler)">
         <b>Udlejer A</b><b>Udlejer B</b><b>Udlejer C</b><small>og flere udlejere på vej</small>
       </div>
     </div>
     <ul class="trust">
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 4l9 6.5V20H3z"/><path d="M9.5 20v-5.5h5V20"/></svg><span><b>Book direkte hos udlejeren</b>Deres priser og betingelser</span></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10" r="2.4"/></svg><span><b>Ledighed fra GPS</b>Står det ledigt, står det på pladsen</span></li>
+      <li id="trust-led"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10" r="2.4"/></svg><span><b>Ledighed fra GPS</b>Står det ledigt, står det på pladsen</span></li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>Gratis at booke</b>Du betaler hos udlejeren</span></li>
     </ul>
   </div>
@@ -192,12 +203,13 @@
       <a class="kat" href="kategori.html?k=mandskabsvogne"><span class="ki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16.5V8a2 2 0 0 1 2-2h11l5 4.5v6z"/><path d="M5 9h3v2.5H5zM10 9h3v2.5h-3z"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="16" cy="17.5" r="1.8"/></svg></span><span><b>Mandskabsvogne</b><small>Til holdet og værktøjet</small></span><svg class="ch" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 6 6 6-6 6"/></svg></a>
       <a class="kat" href="kategori.html?k=maskiner&amp;t=minigravere"><span class="ki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="16" width="12" height="4" rx="2"/><path d="M5 16v-5h5l1.5 5"/><path d="M10 11l5-6 5 5"/><path d="M20 10l1.5 3.5H18z"/></svg></span><span><b>Minigravere</b><small>Grøfter, dræn og fundament</small></span><svg class="ch" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 6 6 6-6 6"/></svg></a>
       <a class="kat" href="kategori.html?k=maskiner&amp;t=laessere"><span class="ki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="17" r="2.5"/><circle cx="15" cy="17" r="2.5"/><path d="M3.5 15V9h6l2 6"/><path d="M11.5 10.5 17 8l2.5 4.5h3"/><path d="M22.5 12.5v3"/></svg></span><span><b>Læssere</b><small>Gummigeder og minilæssere</small></span><svg class="ch" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 6 6 6-6 6"/></svg></a>
+      <a class="kat" id="kat-maskiner" href="kategori.html?k=maskiner" hidden><span class="ki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="16" width="12" height="4" rx="2"/><path d="M5 16v-5h5l1.5 5"/><path d="M10 11l5-6 5 5"/><path d="M20 10l1.5 3.5H18z"/></svg></span><span><b>Maskiner</b><small>Minigravere og læssere</small></span><svg class="ch" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 6 6 6-6 6"/></svg></a>
       <a class="kat" href="kort.html"><span class="ki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10" r="2.4"/></svg></span><span><b>Alt på kortet</b><small>Se, hvad der er ledigt nær dig</small></span><svg class="ch" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 6 6 6-6 6"/></svg></a>
     </div>
   </section>
 
   <section class="b" aria-labelledby="h-led">
-    <div class="hd"><div><h2 id="h-led">Ledigt i weekenden nær dig</h2><p class="lead">Weekendleje fra fredag kl. 12 til mandag kl. 9. Alle priser er inkl. moms</p></div><a class="link" href="kort.html">Se alt på kortet <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <div class="hd"><div><h2 id="h-led">Ledigt i weekenden nær dig</h2><p class="lead" id="led-lead">Weekendleje fra fredag kl. 12 til mandag kl. 9. Alle priser er inkl. moms</p></div><a class="link" href="kort.html">Se alt på kortet <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     <div class="tabs" role="tablist" id="tabs"></div>
     <div class="rail">
       <div class="cards" id="cards"></div>
@@ -210,7 +222,7 @@
     <div class="mapcard">
       <div class="txt">
         <h2>Find det på kortet</h2>
-        <p>Se, hvor du kan hente udstyret, og hvad der er ledigt i din periode. Udstyret har GPS, så det, der står som ledigt, også holder på pladsen.</p>
+        <p id="maptxt">Se, hvor du kan hente udstyret, og hvad der er ledigt i din periode. Udstyret har GPS, så det, der står som ledigt, også holder på pladsen.</p>
         <div><a class="btn" href="kort.html">Åbn kortet</a></div>
       </div>
       <div class="mini" aria-hidden="true">
@@ -236,13 +248,13 @@
     </div>
   </section>
 
-  <section class="b" aria-labelledby="h-use">
+  <section class="b" id="use-sek" aria-labelledby="h-use">
     <div class="hd"><div><h2 id="h-use">Lej til opgaven</h2><p class="lead">Ikke sikker på, hvad du skal bruge? Start med opgaven</p></div></div>
     <div class="uses">
-      <a class="use" href="kategori.html?k=trailere"><img src="img/trailer.webp" alt="Lukket trailer"><div><b>Flytning</b><small>Trailere og varevogne</small></div></a>
-      <a class="use" href="kategori.html?k=maskiner"><img src="img/minigraver-poster.webp" alt="Minigraver"><div><b>Have og grund</b><small>Minigravere og fræsere</small></div></a>
-      <a class="use" href="kategori.html?k=maskiner"><img src="img/gummiged-poster.webp" alt="Gummiged"><div><b>Byggeplads</b><small>Læssere og mandskabsvogne</small></div></a>
-      <a class="use" href="kategori.html?k=mandskabsvogne"><img src="img/varevogn.webp" alt="Varevogn"><div><b>Holdet på arbejde</b><small>Mandskabsvogne og varevogne</small></div></a>
+      <a class="use" href="kategori.html?k=trailere" data-kats="trailere,varevogne"><img src="img/trailer.webp" alt="Lukket trailer"><div><b>Flytning</b><small>Trailere og varevogne</small></div></a>
+      <a class="use" href="kategori.html?k=maskiner" data-kats="maskiner"><img src="img/minigraver-poster.webp" alt="Minigraver"><div><b>Have og grund</b><small>Minigravere og fræsere</small></div></a>
+      <a class="use" href="kategori.html?k=maskiner" data-kats="maskiner,mandskabsvogne"><img src="img/gummiged-poster.webp" alt="Gummiged"><div><b>Byggeplads</b><small>Læssere og mandskabsvogne</small></div></a>
+      <a class="use" href="kategori.html?k=mandskabsvogne" data-kats="mandskabsvogne,varevogne"><img src="img/varevogn.webp" alt="Varevogn"><div><b>Holdet på arbejde</b><small>Mandskabsvogne og varevogne</small></div></a>
     </div>
   </section>
 
@@ -273,36 +285,96 @@
 </div></footer>
 
 <script src="data.js"></script>
+<script src="katalog.js"></script>
 <script src="site.js"></script>
 <script>
-{
-  // Søgning: send kun felter med indhold, så adressen bliver kort og pæn
-  document.querySelector('form.s').addEventListener('submit', e => { e.target.querySelectorAll('input[name]').forEach(i => { if (!i.value.trim()) i.disabled = true; }); setTimeout(() => e.target.querySelectorAll('input[name]').forEach(i => { if (i.name !== 'fra' && i.name !== 'til') i.disabled = false; }), 0); });
-  // Den kommende weekend (fredag kl. 12 til mandag kl. 9): kun udstyr, der faktisk er ledigt i kalenderen
-  const D = NEMLEJ_DATO, fre = new Date(NEMLEJ_WEEKEND), loer = new Date(fre), man = new Date(fre);
-  loer.setDate(fre.getDate() + 1); man.setDate(fre.getDate() + 3);
-  const WDL = ['søndag', 'mandag', 'tirsdag', 'onsdag', 'torsdag', 'fredag', 'lørdag'];
-  const items = NEMLEJ.filter(i => i.front).map(i => {
-    for (let n = 0; n < 3; n++) {
-      const f = new Date(fre); f.setDate(fre.getDate() + n);
-      if (NEMLEJ_LEDIG(i, D.iso(f), D.iso(man))) return n ? { ...i, s: 'Ledig fra ' + WDL[f.getDay()], later: true, fra: f } : { ...i, s: 'Ledig', later: false, fra: f, wkp: true };
-    }
-    return null;
-  }).filter(Boolean).map(i => ({ ...i, d: `${i.fra.getMonth() === man.getMonth() ? D.lang(i.fra).replace(/ [a-zæøå]+\.?$/, '') : D.lang(i.fra)} – ${D.lang(man).toLowerCase()}`, q: `&fra=${D.iso(i.fra)}&til=${D.iso(man)}` }));
+// Søgning: send kun felter med indhold, så adressen bliver kort og pæn
+document.querySelector('form.s').addEventListener('submit', e => { e.target.querySelectorAll('input[name]').forEach(i => { if (!i.value.trim()) i.disabled = true; }); setTimeout(() => e.target.querySelectorAll('input[name]').forEach(i => { if (i.name !== 'fra' && i.name !== 'til') i.disabled = false; }), 0); });
+NEMLEJ_KLAR.then(() => {
+  const esc = NEMLEJ_ESC, kr = n => n.toLocaleString('da-DK') + ' kr.', $ = id => document.getElementById(id);
+  const D = NEMLEJ_DATO;
   { const m = new Date(NEMLEJ_TODAY); m.setDate(m.getDate() + 7 - (m.getDay() + 6) % 7); const o = new Date(m); o.setDate(m.getDate() + 2);
-    document.getElementById('mockp').textContent = `Man. ${m.getDate()}.${m.getMonth() === o.getMonth() ? '' : ' ' + NEMLEJ_DATO.kort(m).split(' ')[1]} til ons. ${NEMLEJ_DATO.kort(o)}`; }
-  items.sort((a, b) => (b.wkp ? 1 : 0) - (a.wkp ? 1 : 0) || parseFloat(a.km.replace(',', '.')) - parseFloat(b.km.replace(',', '.')));
-  const tabsEl = document.getElementById('tabs'), cardsEl = document.getElementById('cards');
-  const tabs = ['Alle', 'Trailere', 'Varevogne', 'Mandskabsvogne', 'Maskiner'];
-  tabsEl.innerHTML = tabs.map((t, i) => `<button role="tab" aria-selected="${i === 0}" data-k="${t}">${t}</button>`).join('');
-  cardsEl.innerHTML = items.map(i => `<a class="card" href="udstyr.html?id=${i.id}${i.q}" data-k="${i.k}">
-    <img src="img/${i.img}.webp" alt="${i.t}" loading="lazy">
-    <div class="in"><h3>${i.t}</h3><span class="loc">${i.l}</span>
+    $('mockp').textContent = `Man. ${m.getDate()}.${m.getMonth() === o.getMonth() ? '' : ' ' + D.kort(m).split(' ')[1]} til ons. ${D.kort(o)}`; }
+  const tabsEl = $('tabs'), cardsEl = $('cards');
+  const pil = '<span class="go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m9 6 6 6-6 6"/></svg></span>';
+  let items, tabs, kort;
+
+  if (!NEMLEJ_RIGTIG) {
+    // Eksempeldata: den kommende weekend (fredag kl. 12 til mandag kl. 9), kun udstyr, der er ledigt i kalenderen
+    const fre = new Date(NEMLEJ_WEEKEND), man = new Date(fre);
+    man.setDate(fre.getDate() + 3);
+    const WDL = ['søndag', 'mandag', 'tirsdag', 'onsdag', 'torsdag', 'fredag', 'lørdag'];
+    items = NEMLEJ.filter(i => i.front).map(i => {
+      for (let n = 0; n < 3; n++) {
+        const f = new Date(fre); f.setDate(fre.getDate() + n);
+        if (NEMLEJ_LEDIG(i, D.iso(f), D.iso(man))) return n ? { ...i, s: 'Ledig fra ' + WDL[f.getDay()], later: true, fra: f } : { ...i, s: 'Ledig', later: false, fra: f, wkp: true };
+      }
+      return null;
+    }).filter(Boolean).map(i => ({ ...i, d: `${i.fra.getMonth() === man.getMonth() ? D.lang(i.fra).replace(/ [a-zæøå]+\.?$/, '') : D.lang(i.fra)} – ${D.lang(man).toLowerCase()}`, q: `&fra=${D.iso(i.fra)}&til=${D.iso(man)}` }));
+    items.sort((a, b) => (b.wkp ? 1 : 0) - (a.wkp ? 1 : 0) || parseFloat(a.km.replace(',', '.')) - parseFloat(b.km.replace(',', '.')));
+    tabs = ['Alle', 'Trailere', 'Varevogne', 'Mandskabsvogne', 'Maskiner'];
+    kort = i => `<a class="card" href="udstyr.html?id=${i.id}${i.q}" data-k="${i.k}">
+    <img src="${i.src}" alt="${esc(i.t)}" loading="lazy">
+    <div class="in"><h3>${esc(i.t)}</h3><span class="loc">${esc(i.l)}</span>
       <div class="row"><span class="ok${i.later ? ' later' : ''}">${i.s}</span>${NEMLEJ_KK(i)}</div>
-      <span class="deal">${i.x}</span>
-      <span class="who">${i.w}</span>
-      <div class="bot"><div><div class="p">${(i.wkp ? i.wk : i.p).toLocaleString('da-DK')} kr. <small>${i.wkp ? 'weekend' : 'pr. døgn'}</small></div><div class="d">${i.d}</div></div><span class="go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m9 6 6 6-6 6"/></svg></span></div>
-    </div></a>`).join('');
+      <span class="deal">${esc(i.x)}</span>
+      <span class="who">${esc(i.w)}</span>
+      <div class="bot"><div><div class="p">${(i.wkp ? i.wk : i.p).toLocaleString('da-DK')} kr. <small>${i.wkp ? 'weekend' : 'pr. døgn'}</small></div><div class="d">${i.d}</div></div>${pil}</div>
+    </div></a>`;
+  } else {
+    // Rigtige data: alt udstyr fra udlejerne. Ingen påstand om ledighed, før man har valgt datoer
+    const ORD = ['Trailere', 'Varevogne', 'Mandskabsvogne', 'Maskiner', 'Andet'];
+    items = NEMLEJ.slice().sort((a, b) => ORD.indexOf(a.k) - ORD.indexOf(b.k) || (a.p ?? 1e9) - (b.p ?? 1e9));
+    const kats = ORD.filter(k => k !== 'Andet' && items.some(i => i.k === k));
+    tabs = kats.length > 1 && items.length > 4 ? ['Alle', ...kats] : [];
+    $('h-led').textContent = items.length === 1 ? 'Udstyr på Nemlej' : `${items.length} stykker udstyr på Nemlej`;
+    $('led-lead').textContent = 'Priser inkl. moms. Vælg udstyret for at se ledige datoer og booke hos udlejeren';
+    kort = i => `<a class="card" href="udstyr.html?id=${encodeURIComponent(i.id)}" data-k="${esc(i.k)}">
+    <img src="${esc(i.src)}" alt="${i.foto ? esc(i.t) : ''}" loading="lazy">
+    <div class="in"><h3>${esc(i.t)}</h3><span class="loc">${esc(i.l || i.kn)}</span>${i.spec1 ? `<span class="spec1">${esc(i.spec1)}</span>` : ''}
+      ${i.x ? `<div class="row"><span class="deal">${esc(i.x)}</span></div>` : ''}
+      <span class="who">${esc(i.w)}</span>
+      <div class="bot"><div>${i.p != null ? `<div class="p"><span class="fra">fra</span> ${kr(i.p)} <small>pr. døgn</small></div>` : '<div class="p ingen">Se prisen i bookingen</div>'}${i.wk != null ? `<div class="d">Weekend ${kr(i.wk)}</div>` : i.uge != null ? `<div class="d">Uge ${kr(i.uge)}</div>` : ''}</div>${pil}</div>
+    </div></a>`;
+
+    // Udlejerne under søgefeltet: kun dem, der faktisk er på Nemlej
+    const udl = NEMLEJ_UDLEJERE.map(u => u.navn);
+    $('owners').setAttribute('aria-label', 'Udlejere på Nemlej');
+    $('owners').innerHTML = udl.slice(0, 4).map(n => `<b>${esc(n)}</b>`).join('') + `<small>${udl.length > 4 ? `og ${udl.length - 4} flere udlejere` : udl.length === 1 ? 'Udlejer på Nemlej' : udl.length + ' udlejere på Nemlej'}</small>`;
+    // Ledighed kommer fra udlejerens kalender, ikke fra GPS
+    $('trust-led').querySelector('span').innerHTML = '<b>Ledige datoer</b>Du ser dem, før du booker';
+    $('maptxt').textContent = 'Se, hvor du henter udstyret, og find det, der ligger tættest på dig.';
+    document.querySelectorAll('.mini .pin').forEach(p => p.hidden = true);
+    const hvor = document.querySelector('form.s [name=hvor]');
+    if (hvor.value === 'Odense') { hvor.value = ''; hvor.placeholder = 'By eller postnummer'; }
+    // Kategorier: kun dem med udstyr
+    const n = (k, t) => NEMLEJ.filter(i => i.kid === k && (!t || i.u === t)).length;
+    const maskUden = NEMLEJ.some(i => i.kid === 'maskiner' && !i.u);
+    document.querySelectorAll('.kats .kat').forEach(a => {
+      const u = new URL(a.href); if (!u.pathname.endsWith('kategori.html')) return;
+      const k = u.searchParams.get('k'), t = u.searchParams.get('t');
+      a.hidden = a.id === 'kat-maskiner' ? !maskUden : k === 'maskiner' && maskUden ? true : !n(k, t);
+    });
+    const kv = document.querySelectorAll('.kats .kat:not([hidden])').length;
+    document.querySelector('.kats').style.setProperty('--kc', kv === 4 ? 2 : Math.min(3, kv));
+    const uses = [...document.querySelectorAll('.uses .use')];
+    // Hver opgave viser kun de kategorier, der faktisk har udstyr, og linker til den første af dem
+    uses.forEach(a => {
+      const har = a.dataset.kats.split(',').filter(k => n(k));
+      a.hidden = !har.length; if (!har.length) return;
+      a.href = 'kategori.html?k=' + har[0];
+      a.querySelector('small').textContent = har.map((k, x) => x ? NEMLEJ_KAT.find(c => c.id === k).k.toLowerCase() : NEMLEJ_KAT.find(c => c.id === k).k).join(' og ');
+    });
+    const uv = uses.filter(a => !a.hidden).length;
+    if (uv < 2) $('use-sek').hidden = true;
+    else { document.querySelector('.uses').style.setProperty('--uc', uv); document.querySelector('.uses').classList.toggle('faa', uv < 4); }
+  }
+
+  tabsEl.innerHTML = tabs.map((t, i) => `<button role="tab" aria-selected="${i === 0}" data-k="${t}">${t}</button>`).join('');
+  tabsEl.hidden = !tabs.length;
+  cardsEl.innerHTML = items.map(kort).join('');
+  // Få kort: gitter i stedet for karrusel
+  if (NEMLEJ_RIGTIG && items.length <= 4) { cardsEl.classList.add('gitter'); cardsEl.classList.toggle('ned', items.length <= 2); cardsEl.style.setProperty('--n', items.length); }
   tabsEl.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     tabsEl.querySelectorAll('button').forEach(x => x.setAttribute('aria-selected', x === b));
@@ -312,13 +384,13 @@
     if (tom) { tom.hidden = !!vis; tom.innerHTML = `Alle ${b.dataset.k.toLowerCase()} i nærheden er booket i weekenden. <a class="link" href="kort.html?kat=${encodeURIComponent(b.dataset.k)}">Se andre datoer på kortet</a>`; }
     cardsEl.scrollTo({ left: 0 });
   });
-  const prev = document.getElementById('prev'), next = document.getElementById('next');
+  const prev = $('prev'), next = $('next');
   next.addEventListener('click', () => cardsEl.scrollBy({ left: cardsEl.clientWidth * .8, behavior: 'smooth' }));
   prev.addEventListener('click', () => cardsEl.scrollBy({ left: -cardsEl.clientWidth * .8, behavior: 'smooth' }));
   const upd = () => { prev.hidden = cardsEl.scrollLeft < 10; next.hidden = cardsEl.scrollLeft + cardsEl.clientWidth > cardsEl.scrollWidth - 10; };
   cardsEl.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
   tabsEl.addEventListener('click', () => setTimeout(upd, 50));
-}
+});
 </script>
 </body>
 </html>

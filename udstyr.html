@@ -156,6 +156,34 @@
     body { padding-bottom: 76px; }
   }
   .glinks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  /* Rigtig tilstand: udlejerens bookingside i en iframe */
+  .r1 { display: grid; gap: 14px; }
+  .r1 .dform { position: relative; }
+  .r1 .dform label { display: flex; align-items: center; gap: 12px; border: 1px solid var(--line); border-radius: 10px; padding: 9px 14px; }
+  .r1 .dform label:focus-within { border-color: var(--blue); }
+  .r1 .dform svg { width: 20px; height: 20px; flex: none; color: var(--ink-2); }
+  .r1 .dform span { display: grid; flex: 1; }
+  .r1 .dform small { font-size: 12.5px; color: var(--ink-3); }
+  .r1 .dform input { border: 0; padding: 0; background: none; font: 700 15px/1.3 inherit; font-family: inherit; color: var(--ink); width: 100%; }
+  .r1 .dform input::placeholder { color: var(--ink); }
+  .r1 .dform input:focus { outline: none; }
+  .r1 .rled { margin: -4px 0 0; }
+  .r1 .sum:empty { display: none; }
+  .r1 .sum span:last-child { white-space: nowrap; text-align: right; }
+  .r1 .aft { margin: 0; font-size: 14px; color: var(--ink-2); }
+  .r1 .free { margin: -4px 0 0; text-align: center; font-size: 13.5px; color: var(--ink-2); }
+  .panel.bk h2 { margin-bottom: 6px; }
+  .bkintro { margin: 0 0 14px; }
+  #bk-frame { display: block; width: 100%; height: 720px; border: 1px solid var(--line); border-radius: 12px; background: var(--page); }
+  .reserve { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-top: 14px; font-size: 14.5px; color: var(--ink-2); }
+  .reserve .btn { height: 42px; font-size: 15px; }
+  .tak { display: flex; gap: 12px; align-items: start; margin-bottom: 14px; padding: 14px 16px; border-radius: 12px; background: var(--green-soft); }
+  .tak .ic { flex: none; width: 36px; height: 36px; border-radius: 50%; background: #fff; display: grid; place-items: center; }
+  .tak p { margin: 2px 0 0; color: var(--ink-2); font-size: 14.5px; }
+  .omspec { margin: 0 0 8px; font-weight: 700; }
+  .omtxt { margin: 0; color: var(--ink-2); white-space: pre-line; }
+  @media (max-width: 980px) { html.rigtig .col .panel { order: 4; } html.rigtig .col .panel.bk { order: 3; } }
+  @media (max-width: 600px) { .col .panel.bk { margin-inline: -16px !important; border-radius: 0; padding: 20px 0 22px; } .panel.bk > :not(iframe) { margin-inline: 16px; } #bk-frame { border-inline: 0; border-radius: 0; } }
   .glinks .btn { font-size: 14.5px; padding: 9px 14px; min-height: 0; text-align: left; }
 </style>
 </head>
@@ -183,34 +211,48 @@
 
   <div class="layout">
     <div class="col">
-      <section class="panel first">
+      <section class="panel first" id="p-gps">
         <div class="gps"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10" r="2.4"/></svg><span>Udstyret har GPS. Når der står ledig, står det også på udlejerens plads.</span></div>
       </section>
 
-      <section class="panel first" aria-labelledby="h-cal">
+      <section class="panel first" id="p-cal" aria-labelledby="h-cal">
         <div class="calhd"><h2 id="h-cal">Vælg datoer</h2><small id="calm"></small></div>
         <p class="dnote" id="dnote" hidden></p>
         <div class="cal" id="cal"></div>
         <div class="legend"><span><i style="background:var(--blue)"></i>Dine datoer</span><span><i style="background:#f3f5f8;border:1px solid var(--line)"></i>Udlejet</span></div>
       </section>
 
-      <section class="panel" aria-labelledby="h-spec">
+      <section class="panel bk" id="booking" aria-labelledby="h-bk" hidden>
+        <h2 id="h-bk">Book hos udlejeren</h2>
+        <p class="fine bkintro">Bookingen sker på udlejerens egen bookingside i Nemtrack. Du ser udlejerens priser og betingelser, før du sender den.</p>
+        <div class="tak" id="bk-tak" role="status" hidden><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1b8a3c" stroke-width="2.6" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span><div><b>Tak, din booking er sendt</b><p id="bk-takp"></p></div></div>
+        <iframe id="bk-frame" title="Bookingside" loading="lazy"></iframe>
+        <div class="reserve"><span>Vises bookingen ikke her?</span><a class="btn out" id="bk-link" href="#" target="_blank" rel="noopener">Åbn bookingen i nyt vindue</a></div>
+      </section>
+
+      <section class="panel" id="om" aria-labelledby="h-om" hidden>
+        <h2 id="h-om">Om udstyret</h2>
+        <p class="omspec" id="om-spec" hidden></p>
+        <p class="omtxt" id="om-besk" hidden></p>
+      </section>
+
+      <section class="panel" id="p-spec" aria-labelledby="h-spec">
         <h2 id="h-spec">Det får du</h2>
         <div class="spec" id="spec"></div>
       </section>
 
-      <section class="panel two" aria-label="Velegnet til og godt at vide">
+      <section class="panel two" id="p-two" aria-label="Velegnet til og godt at vide">
         <div><h2>Velegnet til</h2><ul class="dot" id="til"></ul></div>
         <div><h2>Godt at vide</h2><ul class="dot warn" id="krav"></ul></div>
       </section>
 
-      <section class="panel" aria-labelledby="h-pr">
+      <section class="panel" id="p-pr" aria-labelledby="h-pr">
         <h2 id="h-pr">Priser</h2>
         <table class="pr" id="pr"></table>
         <p class="fine">Priserne er inkl. moms og sat af udlejeren.</p>
       </section>
 
-      <section class="panel" aria-labelledby="h-inc">
+      <section class="panel" id="p-inc" aria-labelledby="h-inc">
         <h2 id="h-inc">Med i lejen</h2>
         <ul class="inc" id="inc"></ul>
       </section>
@@ -220,15 +262,25 @@
         <div class="owner"><span class="av" id="av">A</span><div><b id="own">Udlejer A</b><p id="ownp"></p></div></div>
         <dl class="facts">
           <div><dt>Udlejer</dt><dd>Erhvervsdrivende virksomhed</dd></div>
-          <div><dt>CVR-nr.</dt><dd id="cvr">Vises her (eksempeludlejer)</dd></div>
+          <div id="cvrw"><dt>CVR-nr.</dt><dd id="cvr">Vises her (eksempeludlejer)</dd></div>
           <div><dt>Du laver aftalen med</dt><dd id="aft">Udlejer A</dd></div>
           <div><dt>Betingelser</dt><dd>Udlejerens egne. Du ser dem, før du sender bookingen</dd></div>
+          <div id="levw" hidden><dt>Levering</dt><dd id="levd"></dd></div>
         </dl>
         <p class="fine">Nemlej viser udlejerens udstyr og sender din booking direkte til udlejeren. <a class="link" href="sortering.html">Sådan virker Nemlej</a></p>
       </section>
     </div>
 
     <aside class="book" id="book" aria-label="Booking">
+      <div class="r1" id="r1" hidden>
+        <div class="price"><b id="rp"></b><span id="rpu">pr. døgn</span></div>
+        <form class="dform" id="rdf" onsubmit="return false"><label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span><small>Afhent og aflevér</small><input placeholder="Vælg datoer" aria-label="Afhent og aflevér" data-datoer></span></label></form>
+        <p class="rled"><span id="rled" class="ok ukendt">Vælg datoer for at se, om det er ledigt</span></p>
+        <div class="sum" id="rsum"></div>
+        <a class="btn" href="#booking" id="rgo">Book</a>
+        <p class="aft" id="raft"></p>
+        <p class="free">Det koster ikke noget at booke via Nemlej. Du betaler hos udlejeren.</p>
+      </div>
       <ol class="steps" id="steps" aria-label="Trin i bookingen"><li aria-current="step">Datoer</li><li>Dine oplysninger</li><li>Sendt</li></ol>
       <div id="s1">
         <div class="price"><b id="bp">245 kr.</b><span>pr. døgn</span></div>
@@ -288,146 +340,257 @@
 </div></footer>
 
 <script src="data.js"></script>
+<script src="katalog.js"></script>
 <script src="site.js"></script>
 <script>
-{
+NEMLEJ_KLAR.then(() => {
   const $ = id => document.getElementById(id);
   const kr = n => n.toLocaleString('da-DK') + ' kr.';
+  const esc = NEMLEJ_ESC;
   const qp = new URLSearchParams(location.search), id = qp.get('id');
-  const it = NEMLEJ.find(i => i.id === id) || NEMLEJ[0];
-  const DAYS = 28, D = window.NEMLEJ_DATO, T0 = Math.round((NEMLEJ_TODAY - NEMLEJ_START) / 864e5);
-  const date = d => { const x = new Date(NEMLEJ_START); x.setDate(x.getDate() + d); return x; };
-  const lbl = d => D.lang(date(d));
-  const busy = new Set(it.busy);
+  function demo() {
+    const it = NEMLEJ.find(i => i.id === id) || NEMLEJ[0];
+    const DAYS = 28, D = window.NEMLEJ_DATO, T0 = Math.round((NEMLEJ_TODAY - NEMLEJ_START) / 864e5);
+    const date = d => { const x = new Date(NEMLEJ_START); x.setDate(x.getDate() + d); return x; };
+    const lbl = d => D.lang(date(d));
+    const busy = new Set(it.busy);
 
-  document.title = 'Nemlej · ' + it.t;
-  $('t').textContent = it.t;
-  $('status').textContent = it.s; $('status').className = 'ok' + (it.later ? ' later' : '');
-  $('sted').textContent = it.l + ' · ' + it.km + ' km fra Odense';
-  $('who').textContent = 'Udlejes af ' + it.w;
-  if (it.kk) $('who').insertAdjacentHTML('afterend', NEMLEJ_KK(it));
-  const KAT = NEMLEJ_KAT.find(c => c.k === it.k), SUB = KAT && KAT.subs.find(x => x.id === it.u);
-  $('c-kat').textContent = it.k; $('c-sted').textContent = it.t;
-  if (KAT) {
-    $('c-kat').href = 'kategori.html?k=' + KAT.id;
-    const subHref = KAT.subs.length > 1 ? `kategori.html?k=${KAT.id}&t=${SUB.id}` : 'kategori.html?k=' + KAT.id;
-    if (KAT.subs.length > 1) { $('c-sub').textContent = SUB.t; $('c-sub').href = subHref; } else $('c-subw').remove();
-    $('backlink').href = subHref; $('backt').textContent = 'Tilbage til ' + SUB.t.toLowerCase();
-  }
-  // Kom man fra kortet, går "tilbage" til kortet med samme søgning
-  try { const r = new URL(document.referrer); if (r.origin === location.origin && r.pathname.endsWith('kort.html')) { $('backlink').href = r.pathname.slice(1) + r.search; $('backt').textContent = 'Tilbage til kortet'; } else if (r.origin === location.origin && r.pathname.endsWith('kategori.html') && r.search) $('backlink').href = r.pathname.slice(1) + r.search; } catch (e) {}
-  const g = it.gal.slice(0, 3);
-  $('gal').className = 'gal' + (g.length === 1 ? ' one' : g.length === 2 ? ' two' : '');
-  $('gal').innerHTML = g.map((f, n) => `<img src="img/${f}.webp" alt="${n ? 'Billede ' + (n + 1) + ' af ' : ''}${it.t}"${n ? ' loading="lazy"' : ''}>`).join('');
-  $('spec').innerHTML = it.spec.map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('');
-  $('pr').innerHTML = `<tr><td>Pr. døgn</td><td>${kr(it.p)}</td></tr><tr><td>Weekend, fre.&nbsp;kl.&nbsp;12 til man.&nbsp;kl.&nbsp;9</td><td>${kr(it.wk)}</td></tr><tr><td>Uge</td><td>${kr(it.uge)}</td></tr><tr><td>Depositum (tilbagebetales, ingen moms)</td><td>${kr(it.dep)}</td></tr>`;
-  $('inc').innerHTML = it.inc.map(x => `<li>${x}</li>`).join('');
-  $('til').innerHTML = (it.til || []).map(x => `<li>${x}</li>`).join('');
-  $('krav').innerHTML = (it.krav || []).map(x => `<li>${x}</li>`).join('');
-  const GUIDE_LINKS = { Trailere: [['lej-trailer.html', 'Lej en trailer: sådan vælger du'], ['koerekort-til-trailer.html', 'Hvilket kørekort skal du have?'], ['last-paa-trailer.html', 'Sådan spænder du læsset fast']], Varevogne: [['lej-flyttebil.html', 'Lej en flyttebil: det skal du vide'], ['afhentning-og-aflevering.html', 'Tjekliste til afhentning og aflevering']], Mandskabsvogne: [['lej-mandskabsvogn.html', 'Lej en mandskabsvogn: det skal du vide'], ['afhentning-og-aflevering.html', 'Tjekliste til afhentning og aflevering']], Maskiner: [['lej-minigraver.html', 'Lej en minigraver'], ['lej-gummiged.html', 'Lej en gummiged eller minilæsser'], ['afhentning-og-aflevering.html', 'Tjekliste til afhentning og aflevering']] };
-  const guideLinks = k => (GUIDE_LINKS[k] || []).length ? `<div class="glinks">${GUIDE_LINKS[k].map(([u, t]) => `<a class="btn out sm" href="${u}">${t}</a>`).join('')}</div>` : '';
-  $('krav').insertAdjacentHTML('afterend', guideLinks(it.k));
-  const km = i => parseFloat(i.km.replace(',', '.'));
-  const sim = NEMLEJ.filter(i => i.id !== it.id).sort((a, b) => (b.k === it.k) - (a.k === it.k) || km(a) - km(b)).slice(0, 4);
-  $('sim').innerHTML = sim.map(i => `<a class="sc" href="udstyr.html?id=${i.id}${location.search.match(/&(fra|til)=[^&]*/g)?.join('') || ''}"><img src="img/${i.img}.webp" alt="${i.t}" loading="lazy"><div><b>${i.t}</b><small>${i.l} · ${i.w}</small>${(l => `<span class="ok${l ? '' : ' later'}">${qp.get('fra') ? (l ? 'Ledig i dine datoer' : 'Optaget i dine datoer') : i.s}</span>`)(NEMLEJ_LEDIG(i, qp.get('fra'), qp.get('til')))}${NEMLEJ_KK(i)}<span class="p">${kr(i.p)} <span>pr. døgn</span></span></div></a>`).join('');
-  $('simall').href = KAT ? 'kategori.html?k=' + KAT.id : 'kort.html';
-  $('simall').textContent = 'Se alle ' + it.k.toLowerCase() + ' →';
-  $('av').textContent = it.w.slice(-1);
-  $('own').textContent = it.w; $('aft').textContent = it.w;
-  $('ownp').textContent = 'Afhentning i ' + it.l + '. Åbent hverdage 7 til 17 og lørdag 8 til 12.';
-  if (it.lev) $('ownp').textContent += it.lev.tur ? ` Kan også levere: ${kr(it.lev.tur)} pr. tur inden for ${it.lev.km} km.` : ' Kan også levere. Prisen aftales med udlejeren.';
-  $('bp').textContent = kr(it.p);
-  const lic = (it.spec.find(s => s[0] === 'Kørekort') || [])[1];
-  $('lic').textContent = lic && lic !== 'Ingen krav' ? 'Jeg har kørekort ' + lic : 'Jeg har læst udlejerens vilkår';
-
-  const times = [];
-  for (let h = 7; h <= 17; h++) times.push(String(h).padStart(2, '0') + ':00');
-  $('t1').innerHTML = times.map(t => `<option${t === '12:00' ? ' selected' : ''}>kl. ${t}</option>`).join('');
-  $('t2').innerHTML = times.map(t => `<option${t === '09:00' ? ' selected' : ''}>kl. ${t}</option>`).join('');
-
-  // Forslag: den kommende weekend (fredag til mandag), ellers den første ledige periode på to døgn
-  const free = (a, b) => { if (a < T0) return false; for (let d = a; d < b; d++) if (busy.has(d)) return false; return true; };
-  let s = Math.round((NEMLEJ_WEEKEND - NEMLEJ_START) / 864e5), e = s + 3;
-  if (!free(s, e)) { s = T0 + 1; while (s < DAYS - 2 && !free(s, s + 2)) s++; e = s + 2; }
-  let pick = null;
-  // Datoer fra søgningen (?fra=&til=), hvis de ligger i kalenderen og er ledige
-  let dnote = '';
-  if (D && qp.get('fra')) {
-    const f0 = D.parse(qp.get('fra')), t0 = D.parse(qp.get('til')), base = new Date(NEMLEJ_START);
-    const off = x => Math.round((x - base) / 864e5);
-    if (f0) {
-      const a = off(f0), b = t0 ? off(t0) : a + 1;
-      if (a >= 0 && b > a && b < DAYS && free(a, b)) { s = a; e = b; }
-      else dnote = `${it.t} er ikke ledig ${t0 ? 'fra ' + D.kort(f0) + ' til ' + D.kort(t0) : 'den ' + D.kort(f0)}. Vi har valgt den første ledige periode i stedet.`;
+    document.title = 'Nemlej · ' + it.t;
+    $('t').textContent = it.t;
+    $('status').textContent = it.s; $('status').className = 'ok' + (it.later ? ' later' : '');
+    $('sted').textContent = it.l + ' · ' + it.km + ' km fra Odense';
+    $('who').textContent = 'Udlejes af ' + it.w;
+    if (it.kk) $('who').insertAdjacentHTML('afterend', NEMLEJ_KK(it));
+    const KAT = NEMLEJ_KAT.find(c => c.k === it.k), SUB = KAT && KAT.subs.find(x => x.id === it.u);
+    $('c-kat').textContent = it.k; $('c-sted').textContent = it.t;
+    if (KAT) {
+      $('c-kat').href = 'kategori.html?k=' + KAT.id;
+      const subHref = KAT.subs.length > 1 ? `kategori.html?k=${KAT.id}&t=${SUB.id}` : 'kategori.html?k=' + KAT.id;
+      if (KAT.subs.length > 1) { $('c-sub').textContent = SUB.t; $('c-sub').href = subHref; } else $('c-subw').remove();
+      $('backlink').href = subHref; $('backt').textContent = 'Tilbage til ' + SUB.t.toLowerCase();
     }
-  }
+    // Kom man fra kortet, går "tilbage" til kortet med samme søgning
+    try { const r = new URL(document.referrer); if (r.origin === location.origin && r.pathname.endsWith('kort.html')) { $('backlink').href = r.pathname.slice(1) + r.search; $('backt').textContent = 'Tilbage til kortet'; } else if (r.origin === location.origin && r.pathname.endsWith('kategori.html') && r.search) $('backlink').href = r.pathname.slice(1) + r.search; } catch (e) {}
+    const g = it.gal.slice(0, 3);
+    $('gal').className = 'gal' + (g.length === 1 ? ' one' : g.length === 2 ? ' two' : '');
+    $('gal').innerHTML = g.map((f, n) => `<img src="img/${f}.webp" alt="${n ? 'Billede ' + (n + 1) + ' af ' : ''}${it.t}"${n ? ' loading="lazy"' : ''}>`).join('');
+    $('spec').innerHTML = it.spec.map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('');
+    $('pr').innerHTML = `<tr><td>Pr. døgn</td><td>${kr(it.p)}</td></tr><tr><td>Weekend, fre.&nbsp;kl.&nbsp;12 til man.&nbsp;kl.&nbsp;9</td><td>${kr(it.wk)}</td></tr><tr><td>Uge</td><td>${kr(it.uge)}</td></tr><tr><td>Depositum (tilbagebetales, ingen moms)</td><td>${kr(it.dep)}</td></tr>`;
+    $('inc').innerHTML = it.inc.map(x => `<li>${x}</li>`).join('');
+    $('til').innerHTML = (it.til || []).map(x => `<li>${x}</li>`).join('');
+    $('krav').innerHTML = (it.krav || []).map(x => `<li>${x}</li>`).join('');
+    const GUIDE_LINKS = { Trailere: [['lej-trailer.html', 'Lej en trailer: sådan vælger du'], ['koerekort-til-trailer.html', 'Hvilket kørekort skal du have?'], ['last-paa-trailer.html', 'Sådan spænder du læsset fast']], Varevogne: [['lej-flyttebil.html', 'Lej en flyttebil: det skal du vide'], ['afhentning-og-aflevering.html', 'Tjekliste til afhentning og aflevering']], Mandskabsvogne: [['lej-mandskabsvogn.html', 'Lej en mandskabsvogn: det skal du vide'], ['afhentning-og-aflevering.html', 'Tjekliste til afhentning og aflevering']], Maskiner: [['lej-minigraver.html', 'Lej en minigraver'], ['lej-gummiged.html', 'Lej en gummiged eller minilæsser'], ['afhentning-og-aflevering.html', 'Tjekliste til afhentning og aflevering']] };
+    const guideLinks = k => (GUIDE_LINKS[k] || []).length ? `<div class="glinks">${GUIDE_LINKS[k].map(([u, t]) => `<a class="btn out sm" href="${u}">${t}</a>`).join('')}</div>` : '';
+    $('krav').insertAdjacentHTML('afterend', guideLinks(it.k));
+    const km = i => parseFloat(i.km.replace(',', '.'));
+    const sim = NEMLEJ.filter(i => i.id !== it.id).sort((a, b) => (b.k === it.k) - (a.k === it.k) || km(a) - km(b)).slice(0, 4);
+    $('sim').innerHTML = sim.map(i => `<a class="sc" href="udstyr.html?id=${i.id}${location.search.match(/&(fra|til)=[^&]*/g)?.join('') || ''}"><img src="${i.src}" alt="${esc(i.t)}" loading="lazy"><div><b>${esc(i.t)}</b><small>${esc(i.l)} · ${esc(i.w)}</small>${(l => `<span class="ok${l ? '' : ' later'}">${qp.get('fra') ? (l ? 'Ledig i dine datoer' : 'Optaget i dine datoer') : i.s}</span>`)(NEMLEJ_LEDIG(i, qp.get('fra'), qp.get('til')))}${NEMLEJ_KK(i)}<span class="p">${kr(i.p)} <span>pr. døgn</span></span></div></a>`).join('');
+    $('simall').href = KAT ? 'kategori.html?k=' + KAT.id : 'kort.html';
+    $('simall').textContent = 'Se alle ' + it.k.toLowerCase() + ' →';
+    $('av').textContent = it.w.slice(-1);
+    $('own').textContent = it.w; $('aft').textContent = it.w;
+    $('ownp').textContent = 'Afhentning i ' + it.l + '. Åbent hverdage 7 til 17 og lørdag 8 til 12.';
+    if (it.lev) $('ownp').textContent += it.lev.tur ? ` Kan også levere: ${kr(it.lev.tur)} pr. tur inden for ${it.lev.km} km.` : ' Kan også levere. Prisen aftales med udlejeren.';
+    $('bp').textContent = kr(it.p);
+    const lic = (it.spec.find(s => s[0] === 'Kørekort') || [])[1];
+    $('lic').textContent = lic && lic !== 'Ingen krav' ? 'Jeg har kørekort ' + lic : 'Jeg har læst udlejerens vilkår';
 
-  function price() {
-    const n = e - s, sd = date(s).getDay();
-    if (sd === 5 && n === 3) return [['Weekend', it.wk]];
-    if (n >= 7) { const w = Math.floor(n / 7), r = n % 7; const rows = [[w + (w > 1 ? ' uger' : ' uge'), w * it.uge]]; if (r) rows.push([r + (r > 1 ? ' døgn' : ' døgn'), Math.min(r * it.p, it.uge)]); return rows; }
-    return [[n + ' døgn × ' + kr(it.p), n * it.p]];
-  }
-  const levOn = () => !!it.lev && document.querySelector('input[name=lev]:checked').value === 'lev';
-  if (it.lev) {
-    $('levbox').hidden = false;
-    $('levselv').textContent = 'Hos ' + it.w + ' i ' + it.l;
-    $('levtxt').textContent = it.lev.tur ? `${kr(it.lev.tur)} pr. tur inden for ${it.lev.km} km. Længere væk giver udlejeren en pris.` : 'Udlejeren giver dig en pris, når de har set adressen.';
-    $('levpris').textContent = it.lev.tur ? kr(2 * it.lev.tur) : 'Aftales';
-    $('levbox').addEventListener('change', () => draw());
-  }
-  function draw() {
-    let h = ['ma', 'ti', 'on', 'to', 'fr', 'lø', 'sø'].map(d => `<span class="h">${d}</span>`).join('');
-    for (let d = 0; d < DAYS; d++) {
-      const x = date(d), past = d < T0, b = !past && busy.has(d);
-      let c = '';
-      if (pick === null) { if (d === s) c = 's'; if (d === e) c += ' e'; if (d > s && d < e) c = 'in'; }
-      else if (d === pick) c = 's e';
-      h += `<button type="button" data-d="${d}" class="${c}"${b || past ? ' disabled' : ''}${past ? ' data-past' : ''} aria-label="${lbl(d)}${b ? ', udlejet' : past ? ', passeret' : ''}">${x.getDate()}<small>${D.kort(x).split(' ')[1].replace('.', '')}</small></button>`;
+    const times = [];
+    for (let h = 7; h <= 17; h++) times.push(String(h).padStart(2, '0') + ':00');
+    $('t1').innerHTML = times.map(t => `<option${t === '12:00' ? ' selected' : ''}>kl. ${t}</option>`).join('');
+    $('t2').innerHTML = times.map(t => `<option${t === '09:00' ? ' selected' : ''}>kl. ${t}</option>`).join('');
+
+    // Forslag: den kommende weekend (fredag til mandag), ellers den første ledige periode på to døgn
+    const free = (a, b) => { if (a < T0) return false; for (let d = a; d < b; d++) if (busy.has(d)) return false; return true; };
+    let s = Math.round((NEMLEJ_WEEKEND - NEMLEJ_START) / 864e5), e = s + 3;
+    if (!free(s, e)) { s = T0 + 1; while (s < DAYS - 2 && !free(s, s + 2)) s++; e = s + 2; }
+    let pick = null;
+    // Datoer fra søgningen (?fra=&til=), hvis de ligger i kalenderen og er ledige
+    let dnote = '';
+    if (D && qp.get('fra')) {
+      const f0 = D.parse(qp.get('fra')), t0 = D.parse(qp.get('til')), base = new Date(NEMLEJ_START);
+      const off = x => Math.round((x - base) / 864e5);
+      if (f0) {
+        const a = off(f0), b = t0 ? off(t0) : a + 1;
+        if (a >= 0 && b > a && b < DAYS && free(a, b)) { s = a; e = b; }
+        else dnote = `${it.t} er ikke ledig ${t0 ? 'fra ' + D.kort(f0) + ' til ' + D.kort(t0) : 'den ' + D.kort(f0)}. Vi har valgt den første ledige periode i stedet.`;
+      }
     }
-    $('cal').innerHTML = h;
-    $('d1').textContent = lbl(s); $('d2').textContent = pick === null ? lbl(e) : 'Vælg dato';
-    const rows = price(), lev = levOn();
-    if (lev && it.lev.tur) rows.push(['Levering', it.lev.tur], ['Afhentning', it.lev.tur]);
-    const tot = rows.reduce((a, r) => a + r[1], 0);
-    $('l1').textContent = lev ? 'Levering' : 'Afhent'; $('l2').textContent = lev ? 'Afhentning' : 'Aflevér';
-    $('sum').innerHTML = rows.map(r => `<div><span>${r[0]}</span><span>${kr(r[1])}</span></div>`).join('') + (lev && it.lev.aftales ? '<div><span>Levering og afhentning</span><span>Aftales</span></div>' : '') +
-      `<div class="tot"><span>I alt</span><span>${kr(tot)}</span></div><div class="dim"><span>Depositum (tilbagebetales, ingen moms)</span><span>${kr(it.dep)}</span></div>`;
-    $('go').disabled = pick !== null; $('go').style.opacity = pick !== null ? .5 : 1;
-    $('mb').textContent = kr(tot); $('ms').textContent = lbl(s).toLowerCase() + ' til ' + lbl(e).toLowerCase();
-    return tot;
-  }
-  { const MN = ['januar', 'februar', 'marts', 'april', 'maj', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'december'];
-    const a = date(T0 > 0 ? T0 : 0), b = date(DAYS - 1), cap = t => t[0].toUpperCase() + t.slice(1);
-    $('calm').textContent = a.getMonth() === b.getMonth() ? cap(MN[a.getMonth()]) + ' ' + a.getFullYear() : cap(MN[a.getMonth()]) + (a.getFullYear() !== b.getFullYear() ? ' ' + a.getFullYear() : '') + ' – ' + MN[b.getMonth()] + ' ' + b.getFullYear(); }
-  if (dnote) { $('dnote').textContent = dnote; $('dnote').hidden = false; }
-  if (qp.get('fra')) { const l = NEMLEJ_LEDIG(it, qp.get('fra'), qp.get('til')); $('status').textContent = l ? 'Ledig i dine datoer' : 'Optaget i dine datoer'; $('status').className = 'ok' + (l ? '' : ' later'); }
-  $('cal').addEventListener('click', ev => {
-    const b = ev.target.closest('button'); if (!b || b.disabled) return;
-    const d = +b.dataset.d;
-    if (pick === null) { pick = d; s = d; e = d + 1; }
-    else if (d > pick && free(pick, d)) { s = pick; e = d; pick = null; }
-    else { pick = d; s = d; e = d + 1; }
+
+    function price() {
+      const n = e - s, sd = date(s).getDay();
+      if (sd === 5 && n === 3) return [['Weekend', it.wk]];
+      if (n >= 7) { const w = Math.floor(n / 7), r = n % 7; const rows = [[w + (w > 1 ? ' uger' : ' uge'), w * it.uge]]; if (r) rows.push([r + (r > 1 ? ' døgn' : ' døgn'), Math.min(r * it.p, it.uge)]); return rows; }
+      return [[n + ' døgn × ' + kr(it.p), n * it.p]];
+    }
+    const levOn = () => !!it.lev && document.querySelector('input[name=lev]:checked').value === 'lev';
+    if (it.lev) {
+      $('levbox').hidden = false;
+      $('levselv').textContent = 'Hos ' + it.w + ' i ' + it.l;
+      $('levtxt').textContent = it.lev.tur ? `${kr(it.lev.tur)} pr. tur inden for ${it.lev.km} km. Længere væk giver udlejeren en pris.` : 'Udlejeren giver dig en pris, når de har set adressen.';
+      $('levpris').textContent = it.lev.tur ? kr(2 * it.lev.tur) : 'Aftales';
+      $('levbox').addEventListener('change', () => draw());
+    }
+    function draw() {
+      let h = ['ma', 'ti', 'on', 'to', 'fr', 'lø', 'sø'].map(d => `<span class="h">${d}</span>`).join('');
+      for (let d = 0; d < DAYS; d++) {
+        const x = date(d), past = d < T0, b = !past && busy.has(d);
+        let c = '';
+        if (pick === null) { if (d === s) c = 's'; if (d === e) c += ' e'; if (d > s && d < e) c = 'in'; }
+        else if (d === pick) c = 's e';
+        h += `<button type="button" data-d="${d}" class="${c}"${b || past ? ' disabled' : ''}${past ? ' data-past' : ''} aria-label="${lbl(d)}${b ? ', udlejet' : past ? ', passeret' : ''}">${x.getDate()}<small>${D.kort(x).split(' ')[1].replace('.', '')}</small></button>`;
+      }
+      $('cal').innerHTML = h;
+      $('d1').textContent = lbl(s); $('d2').textContent = pick === null ? lbl(e) : 'Vælg dato';
+      const rows = price(), lev = levOn();
+      if (lev && it.lev.tur) rows.push(['Levering', it.lev.tur], ['Afhentning', it.lev.tur]);
+      const tot = rows.reduce((a, r) => a + r[1], 0);
+      $('l1').textContent = lev ? 'Levering' : 'Afhent'; $('l2').textContent = lev ? 'Afhentning' : 'Aflevér';
+      $('sum').innerHTML = rows.map(r => `<div><span>${r[0]}</span><span>${kr(r[1])}</span></div>`).join('') + (lev && it.lev.aftales ? '<div><span>Levering og afhentning</span><span>Aftales</span></div>' : '') +
+        `<div class="tot"><span>I alt</span><span>${kr(tot)}</span></div><div class="dim"><span>Depositum (tilbagebetales, ingen moms)</span><span>${kr(it.dep)}</span></div>`;
+      $('go').disabled = pick !== null; $('go').style.opacity = pick !== null ? .5 : 1;
+      $('mb').textContent = kr(tot); $('ms').textContent = lbl(s).toLowerCase() + ' til ' + lbl(e).toLowerCase();
+      return tot;
+    }
+    { const MN = ['januar', 'februar', 'marts', 'april', 'maj', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'december'];
+      const a = date(T0 > 0 ? T0 : 0), b = date(DAYS - 1), cap = t => t[0].toUpperCase() + t.slice(1);
+      $('calm').textContent = a.getMonth() === b.getMonth() ? cap(MN[a.getMonth()]) + ' ' + a.getFullYear() : cap(MN[a.getMonth()]) + (a.getFullYear() !== b.getFullYear() ? ' ' + a.getFullYear() : '') + ' – ' + MN[b.getMonth()] + ' ' + b.getFullYear(); }
+    if (dnote) { $('dnote').textContent = dnote; $('dnote').hidden = false; }
+    if (qp.get('fra')) { const l = NEMLEJ_LEDIG(it, qp.get('fra'), qp.get('til')); $('status').textContent = l ? 'Ledig i dine datoer' : 'Optaget i dine datoer'; $('status').className = 'ok' + (l ? '' : ' later'); }
+    $('cal').addEventListener('click', ev => {
+      const b = ev.target.closest('button'); if (!b || b.disabled) return;
+      const d = +b.dataset.d;
+      if (pick === null) { pick = d; s = d; e = d + 1; }
+      else if (d > pick && free(pick, d)) { s = pick; e = d; pick = null; }
+      else { pick = d; s = d; e = d + 1; }
+      draw();
+    });
+    $('go').addEventListener('click', () => {
+      const tot = draw();
+      $('recap').innerHTML = `<b>${it.t}</b><br>${lbl(s)} ${$('t1').value} til ${lbl(e).toLowerCase()} ${$('t2').value}<br>${levOn() ? 'Levering og afhentning' : 'Du henter selv'}<br>I alt ${kr(tot)}${levOn() && it.lev.aftales ? ' plus levering' : ''} hos ${it.w}`;
+      $('adrw').hidden = !levOn(); $('s2').adr.required = levOn();
+      $('s1').hidden = true; $('s2').hidden = false; $('s2').querySelector('input').focus(); step(1);
+    });
+    const step = n => [...$('steps').children].forEach((li, i) => { li.classList.toggle('done', i < n); if (i === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); });
+    $('back').addEventListener('click', () => { $('s2').hidden = true; $('s1').hidden = false; step(0); });
+    $('s2').addEventListener('submit', ev => {
+      ev.preventDefault();
+      $('donep').textContent = `${it.w} får din booking og bekræfter den${levOn() && it.lev.aftales ? ' med en pris på levering' : ''}. Du får lejeaftalen på ${ev.target.mail.value}.`;
+      $('donerec').innerHTML = $('recap').innerHTML;
+      $('s2').hidden = true; $('s3').hidden = false; step(2); $('steps').lastElementChild.classList.add('done');
+      $('cal').classList.add('laast'); $('book').scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
+    $('again').addEventListener('click', () => { $('cal').classList.remove('laast'); $('s2').reset(); $('s3').hidden = true; $('s1').hidden = false; $('steps').lastElementChild.classList.remove('done'); step(0); });
     draw();
-  });
-  $('go').addEventListener('click', () => {
-    const tot = draw();
-    $('recap').innerHTML = `<b>${it.t}</b><br>${lbl(s)} ${$('t1').value} til ${lbl(e).toLowerCase()} ${$('t2').value}<br>${levOn() ? 'Levering og afhentning' : 'Du henter selv'}<br>I alt ${kr(tot)}${levOn() && it.lev.aftales ? ' plus levering' : ''} hos ${it.w}`;
-    $('adrw').hidden = !levOn(); $('s2').adr.required = levOn();
-    $('s1').hidden = true; $('s2').hidden = false; $('s2').querySelector('input').focus(); step(1);
-  });
-  const step = n => [...$('steps').children].forEach((li, i) => { li.classList.toggle('done', i < n); if (i === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); });
-  $('back').addEventListener('click', () => { $('s2').hidden = true; $('s1').hidden = false; step(0); });
-  $('s2').addEventListener('submit', ev => {
-    ev.preventDefault();
-    $('donep').textContent = `${it.w} får din booking og bekræfter den${levOn() && it.lev.aftales ? ' med en pris på levering' : ''}. Du får lejeaftalen på ${ev.target.mail.value}.`;
-    $('donerec').innerHTML = $('recap').innerHTML;
-    $('s2').hidden = true; $('s3').hidden = false; step(2); $('steps').lastElementChild.classList.add('done');
-    $('cal').classList.add('laast'); $('book').scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-  });
-  $('again').addEventListener('click', () => { $('cal').classList.remove('laast'); $('s2').reset(); $('s3').hidden = true; $('s1').hidden = false; $('steps').lastElementChild.classList.remove('done'); step(0); });
-  draw();
-}
+  }
+
+  // Rigtige data: priser og udlejer fra kataloget, booking på udlejerens bookingside i en iframe
+  function rigtig() {
+    const it = NEMLEJ.find(i => i.id === id);
+    const D = NEMLEJ_DATO, APP = NEMLEJ_APP;
+    if (!it) {
+      document.title = 'Nemlej · udstyret findes ikke';
+      document.querySelector('main').innerHTML = `<nav class="crumbs" aria-label="Brødkrummer"><a href="/">Forside</a><span>›</span><span>Udstyr</span></nav><section class="panel" style="margin-top:18px;max-width:640px"><h1 style="font-size:1.6rem">Udstyret er ikke på Nemlej lige nu</h1><p style="color:var(--ink-2)">Udlejeren kan have fjernet det, eller linket er gammelt. Se det udstyr, der er på Nemlej nu.</p><a class="btn" href="kort.html">Se alt udstyr</a></section>`;
+      document.querySelector('.mbar').hidden = true;
+      return;
+    }
+    ['p-gps', 'p-cal', 'p-spec', 'p-two', 'p-pr', 'p-inc', 'steps', 's1', 's2', 's3'].forEach(x => { $(x).hidden = true; });
+    ['booking', 'r1'].forEach(x => { $(x).hidden = false; });
+
+    document.title = 'Nemlej · ' + it.t;
+    $('t').textContent = it.t;
+    $('status').hidden = true;
+    $('sted').textContent = it.l ? 'Afhentning i ' + it.l : '';
+    $('who').textContent = 'Udlejes af ' + it.w;
+    const KAT = NEMLEJ_KAT.find(c => c.k === it.k);
+    $('c-kat').textContent = it.kid === 'andet' ? (it.kn || 'Andet') : it.k; $('c-sted').textContent = it.t; $('c-subw').remove();
+    if (KAT && !KAT.skjult) { $('c-kat').href = 'kategori.html?k=' + KAT.id; $('backlink').href = 'kategori.html?k=' + KAT.id; $('backt').textContent = 'Tilbage til ' + KAT.k.toLowerCase(); }
+    else { $('c-kat').href = 'kort.html'; $('backlink').href = 'kort.html'; $('backt').textContent = 'Tilbage til kortet'; }
+    try { const r = new URL(document.referrer); if (r.origin === location.origin && r.pathname.endsWith('kort.html')) { $('backlink').href = r.pathname.slice(1) + r.search; $('backt').textContent = 'Tilbage til kortet'; } } catch (e) {}
+
+    // Billede: kun udlejerens eget. Uden billede vises intet galleri
+    if (it.foto) { $('gal').className = 'gal one'; $('gal').innerHTML = `<img src="${esc(it.src)}" alt="${esc(it.t)}">`; } else $('gal').hidden = true;
+
+    // Om udstyret: kun det, udlejeren selv har skrevet
+    if (it.spec1) { $('om-spec').textContent = it.spec1; $('om-spec').hidden = false; }
+    if (it.besk) { $('om-besk').textContent = it.besk; $('om-besk').hidden = false; }
+    $('om').hidden = !(it.spec1 || it.besk);
+
+    // Priser
+    $('rp').textContent = it.p != null ? 'fra ' + kr(it.p) : 'Se prisen i bookingen';
+    $('rpu').hidden = it.p == null;
+    const lev = it.lev ? (it.lev.tur ? `${kr(it.lev.tur)} pr. tur inden for ${it.lev.km} km` : 'Pris efter aftale') : '';
+    $('rsum').innerHTML = (it.wk != null ? `<div><span>Weekend</span><span>fra ${kr(it.wk)}</span></div>` : '')
+      + (it.uge != null ? `<div><span>Uge</span><span>fra ${kr(it.uge)}</span></div>` : '')
+      + (it.lev ? `<div><span>Levering</span><span>${it.lev.tur ? kr(it.lev.tur) + ' pr. tur' : 'Aftales'}</span></div>` : '')
+      + (it.dep != null ? `<div class="dim"><span>Depositum (tilbagebetales, ingen moms)</span><span>${kr(it.dep)}</span></div>` : '');
+    if ($('rsum').innerHTML) $('rsum').insertAdjacentHTML('beforeend', '<div class="dim"><span>Priser inkl. moms og sat af udlejeren</span><span></span></div>');
+    $('rgo').textContent = 'Book hos ' + it.w;
+    $('raft').innerHTML = `Du laver aftalen med <b>${esc(it.w)}</b>${it.cvr ? `, CVR ${esc(it.cvr)}` : ''}.`;
+
+    // Udlejer og afhentning
+    $('av').textContent = (it.w.match(/[A-Za-zÆØÅæøå0-9]/) || ['?'])[0].toUpperCase();
+    $('own').textContent = it.w; $('aft').textContent = it.w;
+    $('ownp').textContent = it.sted ? 'Afhentning: ' + it.sted + '.' : 'Udlejeren oplyser afhentningsstedet i bookingen.';
+    if (it.cvr) $('cvr').textContent = it.cvr; else $('cvrw').hidden = true;
+    if (it.lev) { $('levd').textContent = it.lev.tur ? `${kr(it.lev.tur)} pr. tur inden for ${it.lev.km} km. Længere væk giver udlejeren en pris` : 'Kan leveres. Prisen aftales med udlejeren'; $('levw').hidden = false; }
+    $('mb').textContent = it.p != null ? 'fra ' + kr(it.p) : it.w; $('ms').textContent = it.p != null ? 'pr. døgn' : 'Book hos udlejeren';
+    document.querySelector('.mbar .btn').href = '#booking';
+
+    // Bookingsiden: kun gyldige datoer sendes med
+    const dato = v => { const d = D.parse(v); return d && D.iso(d) === v ? v : null; };
+    const per = () => { const e = $('rdf').elements; const f = e.fra && !e.fra.disabled ? dato(e.fra.value) : null, t = e.til && !e.til.disabled ? dato(e.til.value) : null; return f && t && t >= f ? [f, t] : null; };
+    const adr = p => `${APP}/booking/${encodeURIComponent(it.noegle)}?source=nemlej&type=${encodeURIComponent(it.ref)}${p ? `&fra=${p[0]}&til=${p[1]}` : ''}&visning=kompakt`;
+    const frame = $('bk-frame');
+    frame.title = `Bookingside for ${it.t} hos ${it.w}`;
+    $('h-bk').textContent = 'Book hos ' + it.w;
+    $('bk-takp').textContent = `${it.w} får bookingen og bekræfter den. Svaret kommer fra udlejeren.`;
+    const visBooking = () => { const u = adr(per()); if (frame.getAttribute('src') !== u) frame.setAttribute('src', u); $('bk-link').href = u; };
+    // Beskeder fra bookingsiden: kun fra app.nemtrack.dk, kun højde og "sendt"
+    addEventListener('message', ev => {
+      if (ev.origin !== APP || ev.source !== frame.contentWindow) return;
+      const d = ev.data;
+      if (!d || typeof d !== 'object' || d.type !== 'nemlej-booking') return;
+      if (typeof d.height === 'number' && Number.isFinite(d.height)) frame.style.height = Math.min(3000, Math.max(300, Math.round(d.height))) + 'px';
+      if (d.status === 'sendt') { $('bk-tak').hidden = false; $('bk-tak').scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+    });
+
+    // Ledighed i de valgte datoer (kun ja/nej fra Nemtrack). Uden datoer ingen påstand
+    let spurgt = '';
+    const ledighed = () => {
+      const p = per(), key = p ? p.join('|') : '';
+      if (key === spurgt) return; spurgt = key;
+      if (!p) { $('status').hidden = true; $('rled').className = 'ok ukendt'; $('rled').textContent = 'Vælg datoer for at se, om det er ledigt'; return; }
+      $('status').hidden = false; $('status').className = $('rled').className = 'ok vent'; $('status').textContent = $('rled').textContent = 'Ser efter ledighed';
+      NEMLEJ_SPOERG(it, p[0], p[1]).then(v => { if (spurgt !== key) return; NEMLEJ_LEDTEGN($('status'), v); NEMLEJ_LEDTEGN($('rled'), v); });
+    };
+    let t;
+    $('rdf').addEventListener('change', () => {
+      const u = new URLSearchParams(location.search); u.delete('fra'); u.delete('til');
+      const p = per(); if (p) { u.set('fra', p[0]); u.set('til', p[1]); }
+      history.replaceState(null, '', '?' + u);
+      clearTimeout(t); t = setTimeout(() => { visBooking(); ledighed(); simTegn(); }, 250);
+    });
+
+    // Mere udstyr: samme kategori først. Ingen "i nærheden", for vi kender ikke din placering
+    const andre = NEMLEJ.filter(i => i.id !== it.id).sort((a, b) => (b.k === it.k) - (a.k === it.k) || (a.p ?? 1e9) - (b.p ?? 1e9)).slice(0, 4);
+    const simTegn = () => {
+      const p = per() || [];
+      $('sim').innerHTML = andre.map(i => `<a class="sc" href="udstyr.html?id=${encodeURIComponent(i.id)}${p[0] ? `&fra=${p[0]}&til=${p[1]}` : ''}"><img src="${esc(i.src)}" alt="${i.foto ? esc(i.t) : ''}" loading="lazy"><div><b>${esc(i.t)}</b><small>${esc([i.l, i.w].filter(Boolean).join(' · '))}</small>${NEMLEJ_LEDMAERKE(i, p[0], p[1])}<span class="p">${i.p != null ? `<span>fra</span> ${kr(i.p)} <span>pr. døgn</span>` : '<span>Se prisen i bookingen</span>'}</span></div></a>`).join('');
+      NEMLEJ_LEDSCAN($('sim'));
+    };
+    if (andre.length) {
+      $('h-sim').textContent = 'Mere udstyr på Nemlej';
+      $('simall').href = KAT && !KAT.skjult && andre.some(i => i.k === it.k) ? 'kategori.html?k=' + KAT.id : 'kort.html';
+      $('simall').textContent = KAT && !KAT.skjult && andre.some(i => i.k === it.k) ? 'Se alle ' + it.k.toLowerCase() + ' →' : 'Se alt på kortet →';
+      simTegn();
+    } else document.querySelector('.sim').hidden = true;
+
+    visBooking(); ledighed();
+  }
+
+  if (NEMLEJ_RIGTIG) rigtig(); else demo();
+});
 </script>
 </body>
 </html>

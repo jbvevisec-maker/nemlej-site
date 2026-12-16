@@ -1,0 +1,55 @@
+# SKABELON. Kører ikke herfra: GitHub læser kun filer i .github/workflows/.
+#
+# Sådan aktiveres den (først når Jonas siger ja, og release 1219 med kataloget er i drift):
+#   1. Læg servernøglen som repo-secret: GitHub -> nemlej-site -> Settings -> Secrets and variables
+#      -> Actions -> New repository secret. Navn: NEMLEJ_KEY. Værdi: nøglen fra password manageren.
+#   2. Flyt filen: git mv tools/workflow-hent-katalog.yml .github/workflows/hent-katalog.yml
+#      (demo-filerne katalog.demo.json og img/katalog-demo/ bliver i .gitignore).
+#   3. Kør den første gang med hånden: Actions -> "Hent Nemlej-katalog" -> Run workflow.
+#      Tjek bagefter, at GitHub Pages har bygget siden igen efter workflowets commit.
+#   4. Virker det, så fjern # foran de to schedule-linjer nedenfor, så den kører af sig selv.
+#
+# Den henter kataloget fra app.nemtrack.dk, skriver katalog.json og billeder i img/katalog/ og
+# committer kun, hvis noget er ændret. Nøglen står aldrig i loggen eller i en fil.
+
+name: Hent Nemlej-katalog
+
+on:
+  workflow_dispatch:
+  # schedule:
+  #   - cron: '*/30 5-22 * * *'   # hver halve time fra kl. 6/7 til 23/24 dansk tid (UTC)
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hent-katalog
+  cancel-in-progress: false
+
+jobs:
+  hent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Hent kataloget
+        env:
+          NEMLEJ_KEY: ${{ secrets.NEMLEJ_KEY }}
+        run: node tools/hent_katalog.mjs
+
+      - name: Commit, hvis noget er ændret
+        run: |
+          git add -A katalog.json
+          git add -A img/katalog 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "Ingen ændringer."
+            exit 0
+          fi
+          git -c user.name="Nemlej-katalog" -c user.email="nemlej-katalog@users.noreply.github.com" \
+            commit -m "Katalog: opdateret fra Nemtrack"
+          git push
