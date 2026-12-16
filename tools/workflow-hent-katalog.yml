@@ -9,7 +9,8 @@
 #      Tjek bagefter, at GitHub Pages har bygget siden igen efter workflowets commit.
 #   4. Virker det, så fjern # foran de to schedule-linjer nedenfor, så den kører af sig selv.
 #
-# Den henter kataloget fra app.nemtrack.dk, skriver katalog.json og billeder i img/katalog/ og
+# Den henter kataloget fra app.nemtrack.dk, skriver katalog.json og billeder i img/katalog/,
+# bygger de statiske sider (lej/, udlejer/, guides/, sitemaps, llms.txt, sider.json) og
 # committer kun, hvis noget er ændret. Nøglen står aldrig i loggen eller i en fil.
 
 name: Hent Nemlej-katalog
@@ -37,19 +38,24 @@ jobs:
         with:
           node-version: 22
 
-      - name: Hent kataloget
+      - name: Hent kataloget og byg siderne
         env:
           NEMLEJ_KEY: ${{ secrets.NEMLEJ_KEY }}
-        run: node tools/hent_katalog.mjs
+        run: node tools/hent_katalog.mjs && node tools/byg_sider.mjs && node tools/tjek_sider.mjs .
 
       - name: Commit, hvis noget er ændret
         run: |
-          git add -A katalog.json
-          git add -A img/katalog 2>/dev/null || true
+          # Alt, byg_sider.mjs skriver, også de gamle guide-adresser (tynde sider), se tools/redirects.txt.
+          # En sti tages kun med, hvis den findes eller var committet (så slettede sider også kommer med)
+          for p in katalog.json sider.json llms.txt lej udlejer guides img/katalog tools/sidedatoer.json tools/redirects.txt \
+                   sitemap.xml sitemap-sider.xml sitemap-lej.xml sitemap-udlejere.xml sitemap-guides.xml \
+                   $(awk '!/^#/ && NF==2 { print substr($1, 2) }' tools/redirects.txt); do
+            if [ -e "$p" ] || [ -n "$(git ls-files -- "$p")" ]; then git add -A -- "$p"; fi
+          done
           if git diff --cached --quiet; then
             echo "Ingen ændringer."
             exit 0
           fi
           git -c user.name="Nemlej-katalog" -c user.email="nemlej-katalog@users.noreply.github.com" \
-            commit -m "Katalog: opdateret fra Nemtrack"
+            commit -m "Katalog og sider: opdateret fra Nemtrack"
           git push

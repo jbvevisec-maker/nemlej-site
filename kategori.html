@@ -169,9 +169,9 @@ NEMLEJ_KLAR.then(() => {
   // Top
   const title = sub ? sub.t : kat.k;
   document.title = 'Nemlej · ' + title;
-  $('h1').textContent = sub && !single ? sub.t : 'Lej ' + (kat.id === 'andet' ? 'andet udstyr' : kat.k.toLowerCase());
+  $('h1').textContent = sub && !single ? sub.t : R ? kat.k : 'Lej ' + kat.k.toLowerCase();
   $('intro').textContent = sub && !single ? sub.d + '. Vælg det udstyr, du vil leje, og send en booking direkte til udlejeren.'
-    : R ? `${kat.id === 'andet' ? 'Udstyr' : kat.k} fra udlejerne på Nemlej. Se priserne, vælg udstyret, og book direkte hos udlejeren.` : kat.intro;
+    : R ? `${kat.k} fra udlejerne på Nemlej. Se priserne, vælg udstyret, og book direkte hos udlejeren.` : kat.intro;
   $('himg').src = billede(sub && !single ? sub.img : kat.img);
   $('himg').alt = title;
   const shown = sub ? inSub(sub) : items;
@@ -184,8 +184,8 @@ NEMLEJ_KLAR.then(() => {
     ? `<a class="btn" href="#liste">Se ${title.toLowerCase()}</a><a class="btn out" href="kort.html?kat=${encodeURIComponent(kat.k)}">Se på kortet</a>`
     : `<a class="btn" href="#typer">Vælg type</a><a class="btn out" href="kort.html?kat=${encodeURIComponent(kat.k)}">Se på kortet</a>`;
 
-  const GUIDE_LINKS = { Trailere: [['lej-trailer.html', 'Lej en trailer: sådan vælger du'], ['koerekort-til-trailer.html', 'Hvilket kørekort skal du have?'], ['last-paa-trailer.html', 'Sådan spænder du læsset fast']], Varevogne: [['lej-flyttebil.html', 'Lej en flyttebil: det skal du vide'], ['afhentning-og-aflevering.html', 'Tjekliste til afhentning og aflevering']], Mandskabsvogne: [['lej-mandskabsvogn.html', 'Lej en mandskabsvogn: det skal du vide'], ['afhentning-og-aflevering.html', 'Tjekliste til afhentning og aflevering']], Maskiner: [['lej-minigraver.html', 'Lej en minigraver'], ['lej-gummiged.html', 'Lej en gummiged eller minilæsser'], ['afhentning-og-aflevering.html', 'Tjekliste til afhentning og aflevering']] };
-  const guideLinks = k => (GUIDE_LINKS[k] || []).length ? `<div class="glinks">${GUIDE_LINKS[k].map(([u, t]) => `<a class="btn out sm" href="${u}">${t}</a>`).join('')}</div>` : '';
+  const GUIDE_LINKS = { Trailere: [['/guides/hvilken-trailer-skal-du-vaelge/', 'Hvilken trailer skal du vælge?'], ['/guides/koerekort-til-trailer/', 'Hvilket kørekort skal du have?'], ['/guides/last-paa-trailer/', 'Sådan spænder du læsset fast']], Varevogne: [['/guides/hvilken-flyttebil-skal-du-vaelge/', 'Hvilken flyttebil skal du vælge?'], ['/guides/afhentning-og-aflevering/', 'Tjekliste til afhentning og aflevering']], Mandskabsvogne: [['/guides/hvad-er-en-mandskabsvogn/', 'Hvad er en mandskabsvogn?'], ['/guides/afhentning-og-aflevering/', 'Tjekliste til afhentning og aflevering']], Maskiner: [['/guides/foer-du-lejer-en-minigraver/', 'Før du lejer en minigraver'], ['/guides/hvad-kan-en-gummiged/', 'Hvad kan en gummiged?'], ['/guides/afhentning-og-aflevering/', 'Tjekliste til afhentning og aflevering']] };
+  const guideLinks = k => (kat.glinks || GUIDE_LINKS[k] || []).length ? `<div class="glinks">${(kat.glinks || GUIDE_LINKS[k]).map(([u, t]) => `<a class="btn out sm" href="${u}">${t}</a>`).join('')}</div>` : '';
   const godt = `<section class="b alt" aria-labelledby="h-gv">
     <div class="hd"><div><h2 id="h-gv">Godt at vide om ${kat.fl}</h2><p class="lead">Det er godt at have styr på, før du henter</p></div></div>
     <ul class="gv">${kat.godt.map(g => `<li>${check}<span>${g}</span></li>`).join('')}</ul>
@@ -199,7 +199,7 @@ NEMLEJ_KLAR.then(() => {
     $('intro').textContent = `Der er ingen ${kat.k.toLowerCase()} på Nemlej lige nu. Udlejerne vælger selv, hvad de viser, så det kan ændre sig.`;
     $('facts').innerHTML = '';
     $('cta').innerHTML = `<a class="btn" href="kort.html">Se alt udstyr</a>`;
-    $('main').innerHTML = (andre.length ? `<section class="b" aria-labelledby="h-andre"><div class="hd"><div><h2 id="h-andre">Det kan du leje nu</h2><p class="lead">Udstyr fra udlejerne på Nemlej</p></div></div><div class="glinks">${andre.map(c => `<a class="btn out" href="kategori.html?k=${c.id}">${c.k} (${NEMLEJ.filter(i => i.k === c.k).length})</a>`).join('')}</div></section>` : '') + godt;
+    $('main').innerHTML = (andre.length ? `<section class="b" aria-labelledby="h-andre"><div class="hd"><div><h2 id="h-andre">Det kan du leje nu</h2><p class="lead">Udstyr fra udlejerne på Nemlej</p></div></div><div class="glinks">${andre.map(c => `<a class="btn out" href="${esc(c.href || 'kategori.html?k=' + c.id)}">${c.k} (${NEMLEJ.filter(i => i.k === c.k).length})</a>`).join('')}</div></section>` : '') + godt;
     return;
   }
 
@@ -231,7 +231,7 @@ NEMLEJ_KLAR.then(() => {
     const kortet = i => {
       if (!R) return `<a class="pc" href="udstyr.html?id=${i.id}${dq()}"><img src="${i.src}" alt="${esc(i.t)}" loading="lazy"><div class="in"><h3>${esc(i.t)}</h3><span class="loc">${esc(i.w)} · ${esc(i.l)} · ${i.km} km</span><div class="row"><span class="ok${ledig(i) ? '' : ' later'}">${per() ? (ledig(i) ? 'Ledig i dine datoer' : 'Optaget i dine datoer') : i.s}</span>${NEMLEJ_KK(i)}${i.x ? `<span class="deal">${esc(i.x)}</span>` : ''}</div><div class="bot">${pris(i)}<span class="vis">Vælg ${arrow}</span></div></div></a>`;
       const p = per() || [], row = NEMLEJ_LEDMAERKE(i, p[0], p[1]) + (i.x ? `<span class="deal">${esc(i.x)}</span>` : '');
-      return `<a class="pc" href="udstyr.html?id=${encodeURIComponent(i.id)}${dq()}"><img src="${esc(i.src)}" alt="${i.foto ? esc(i.t) : ''}" loading="lazy"><div class="in"><h3>${esc(i.t)}</h3><span class="loc">${esc(i.w)}${i.l ? ' · ' + esc(i.l) : ''}</span>${i.spec1 ? `<span class="spec1">${esc(i.spec1)}</span>` : ''}${row ? `<div class="row">${row}</div>` : '<div class="row"></div>'}<div class="bot">${pris(i)}<span class="vis">Vælg ${arrow}</span></div></div></a>`;
+      return `<a class="pc" href="${esc(i.href)}${dq() ? (i.href.includes('?') ? dq() : '?' + dq().slice(1)) : ''}"><img src="${esc(i.src)}" alt="${i.foto ? esc(i.t) : ''}" loading="lazy"><div class="in"><h3>${esc(i.t)}</h3><span class="loc">${esc(i.w)}${i.l ? ' · ' + esc(i.l) : ''}</span>${i.spec1 ? `<span class="spec1">${esc(i.spec1)}</span>` : ''}${row ? `<div class="row">${row}</div>` : '<div class="row"></div>'}<div class="bot">${pris(i)}<span class="vis">Vælg ${arrow}</span></div></div></a>`;
     };
     const draw = () => {
       let r = inSub(sub).slice();

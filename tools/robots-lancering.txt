@@ -1,0 +1,15 @@
+# SKABELON til lanceringen (AI-SYNLIGHED-NEMLEJ.md, variant A). Den rigtige robots.txt i roden
+# siger "Disallow: /", indtil Jonas siger go. Ved lancering:
+#   1. kopiér denne fil til /robots.txt og slet disse fire kommentarlinjer
+#   2. sæt "LANCERET": true i tools/indstillinger.json og kør node tools/byg_sider.mjs (fjerner noindex)
+# nemlej.dk: søgemaskiner og AI-assistenter er velkomne
+User-agent: *
+Allow: /
+Disallow: /tools/
+
+# Søge-bots (vist og citeret): Googlebot, bingbot, OAI-SearchBot,
+# Claude-SearchBot, PerplexityBot, Applebot, DuckDuckBot
+# Trænings-bots (modellernes viden om Nemlej): GPTBot, ClaudeBot,
+# Google-Extended, Applebot-Extended, CCBot. Også tilladt.
+
+Sitemap: https://nemlej.dk/sitemap.xml

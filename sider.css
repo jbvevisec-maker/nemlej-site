@@ -1,0 +1,167 @@
+/* Statiske sider fra tools/byg_sider.mjs: /lej/<kategori>/, /lej/<kategori>/<by>/, /udlejer/<udlejer>/ og typesiderne.
+   Kategori-delen er den samme som i kategori.html, så siderne ligner hinanden. */
+.khero { padding: 20px 0 36px; }
+.khero .crumbs, .khero .crumbs a { color: #cfd8e3; } .khero .crumbs a { color: #fff; }
+.crumbs { font-size: 14px; color: var(--ink-3); display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+.crumbs a { color: var(--blue); text-decoration: none; font-weight: 600; }
+.kh { color: var(--ink); display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); gap: 36px; align-items: center; background: #f3f4f8; border-radius: 20px; box-shadow: none; padding: 20px; }
+.kh .cta .btn.out { background: transparent; }
+.kh .facts span { background: rgba(79,70,229,.1); }
+.kh .tx { padding: 12px 8px 12px 16px; }
+.kh h1 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); letter-spacing: -.02em; line-height: 1.1; text-wrap: balance; }
+.kh p { margin: 12px 0 18px; color: var(--ink-2); font-size: 17px; max-width: 52ch; }
+.kh .cta { display: flex; flex-wrap: wrap; gap: 10px; }
+.kh img { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 14px; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.facts span { background: var(--sky); color: var(--blue); font-weight: 700; font-size: 13.5px; border-radius: 999px; padding: 5px 12px; }
+@media (max-width: 820px) { .kh { grid-template-columns: 1fr; gap: 6px; padding: 12px; } .kh .tx { padding: 8px 6px 10px; order: 2; } .kh p { font-size: 16px; } .kh .cta .btn { flex: 1; } }
+
+section.b { margin-top: 24px; padding: 32px 36px 36px; border-radius: 20px; background: var(--bg); border: 1px solid #e4e2ea; }
+section.b.alt { background: var(--band); border-color: transparent; }
+.hd { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+.hd .lead { margin: 4px 0 0; color: var(--ink-2); font-size: 15.5px; }
+@media (max-width: 700px) { section.b { padding: 22px 16px 24px; border-radius: 16px; margin-top: 16px; } }
+
+/* Underkategorier */
+.subs { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0,1fr)); gap: 18px; }
+.sub { display: flex; flex-direction: column; background: var(--bg); border-radius: 18px; padding: 12px; text-decoration: none; transition: box-shadow .15s, transform .15s; }
+.sub:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+.sub img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 12px; filter: brightness(1.06); }
+.sub .in { display: flex; flex-direction: column; gap: 6px; padding: 14px 8px 6px; flex: 1; }
+.sub b { font-size: 20px; letter-spacing: -.01em; }
+.sub small { color: var(--ink-2); font-size: 14.5px; }
+.sub .meta { margin-top: auto; padding-top: 8px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; font-size: 14px; color: var(--ink-2); align-items: center; }
+.sub .meta strong { color: var(--ink); font-size: 17px; }
+.sub .go { margin-top: 12px; align-self: stretch; justify-content: center; }
+@media (max-width: 860px) { .subs { grid-template-columns: 1fr; } }
+
+/* Skift mellem typer */
+.types { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-bottom: 18px; }
+.types a { flex: none; text-decoration: none; font-weight: 700; font-size: 15px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; }
+.types a[aria-current="page"] { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+/* Liste */
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.bar b { font-size: 17px; display: block; }
+.sortnote { font-size: 13px; color: var(--ink-3); } .sortnote a { color: var(--blue); font-weight: 600; }
+.bar .ctl { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.dform { position: relative; }
+@media (max-width: 700px) { .bar .ctl { width: 100%; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 10px 10px; } .dform { grid-row: 1; grid-column: 1; } .dform label { width: 100%; box-sizing: border-box; } .dform input { width: 100%; } .bar select { grid-row: 1; grid-column: 2; } .bar .tog { grid-column: 1 / -1; } }
+.dform label { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+.dform svg { width: 18px; height: 18px; color: var(--ink-2); flex: none; }
+.dform input { border: 0; padding: 0; background: none; font: 600 14.5px inherit; font-family: inherit; color: var(--ink); width: 118px; }
+.dform input::placeholder { color: var(--ink); }
+.dform input:focus { outline: none; }
+.dform:focus-within label { border-color: var(--blue); }
+.tog { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14.5px; cursor: pointer; }
+.tog input { width: 18px; height: 18px; accent-color: var(--blue); }
+.bar select { height: 40px; border: 1px solid var(--line); border-radius: 8px; padding: 0 10px; font: 600 14.5px inherit; font-family: inherit; color: var(--ink); background: var(--bg); }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px; }
+@media (max-width: 980px) { .grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+.pc { display: flex; flex-direction: column; background: var(--band); border-radius: 18px; padding: 10px; text-decoration: none; transition: box-shadow .15s, transform .15s; }
+.pc:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+.sub:active, .pc:active { transform: translateY(-1px) scale(.985); }
+@media (prefers-reduced-motion: reduce) { .sub:hover, .pc:hover, .sub:active, .pc:active { transform: none; } }
+.pc img { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 12px; filter: brightness(1.06); }
+.pc .in { background: var(--bg); border-radius: 12px; margin-top: 10px; padding: 14px 14px 16px; display: grid; gap: 4px; flex: 1; }
+.pc h3 { font-size: 17px; }
+.pc .loc { font-size: 14px; color: var(--ink-2); }
+.pc .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 4px 0 8px; }
+.pc .bot { display: flex; align-items: end; justify-content: space-between; gap: 10px; margin-top: auto; }
+.pc .p { font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
+.pc .spec1 { margin-top: -2px; }
+.pc .p small { font-size: 13px; font-weight: 500; color: var(--ink-2); letter-spacing: 0; }
+.pc .vis { color: var(--blue); font-weight: 700; font-size: 14.5px; }
+/* Et eller to resultater: kortene ligger ned, så listen ikke ser tom ud */
+.grid.ned { grid-template-columns: repeat(2, minmax(0,1fr)); }
+.grid.ned.en { grid-template-columns: minmax(0, 780px); }
+.grid.ned .pc { flex-direction: row; gap: 10px; }
+.grid.ned .pc img { width: 46%; flex: none; aspect-ratio: auto; height: auto; min-height: 200px; }
+.grid.ned .pc .in { margin-top: 0; }
+@media (max-width: 980px) { .grid.ned { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) { .grid.ned .pc { flex-direction: column; gap: 0; } .grid.ned .pc img { width: 100%; aspect-ratio: 16/10; min-height: 0; } .grid.ned .pc .in { margin-top: 10px; } }
+.empty { background: var(--bg); border-radius: 14px; padding: 24px; text-align: center; color: var(--ink-2); }
+
+/* Godt at vide */
+.gv { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; list-style: none; margin: 0; padding: 0; }
+.gv li { background: var(--bg); border-radius: 14px; padding: 16px 18px; font-size: 15px; color: var(--ink-2); display: flex; gap: 12px; align-items: start; }
+.gv svg { flex: none; width: 22px; height: 22px; color: var(--blue); margin-top: 1px; }
+.glinks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.glinks .btn { font-size: 14.5px; padding: 9px 14px; min-height: 0; text-align: left; }
+@media (max-width: 860px) { .gv { grid-template-columns: 1fr; } }
+.mapcta { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.mapcta p { margin: 4px 0 0; color: var(--ink-2); }
+main { padding-bottom: 48px; }
+
+/* Faktaboks med priser (kun rigtige data) */
+.pfakta { margin-top: 24px; background: var(--bg); border: 1px solid #e4e2ea; border-left: 4px solid var(--blue); border-radius: 14px; padding: 16px 20px; }
+.pfakta p { margin: 0; font-size: 16.5px; color: var(--ink); line-height: 1.55; }
+.pfakta small { display: block; margin-top: 6px; font-size: 13.5px; color: var(--ink-3); }
+.svar p { margin: 0 0 10px; font-size: 16.5px; line-height: 1.65; color: var(--ink-2); max-width: 72ch; }
+.svar p:last-child { margin-bottom: 0; }
+.svar b { color: var(--ink); }
+.pc .who { font-size: 13.5px; color: var(--ink-3); }
+.pc .d { font-size: 13.5px; color: var(--ink-2); margin-top: 2px; }
+.pc .p .fra { font-size: 13px; font-weight: 500; color: var(--ink-2); }
+.pc .p.ingen { font-size: 15.5px; font-weight: 700; color: var(--ink-2); }
+.opd { margin: 18px 0 0; font-size: 13.5px; color: var(--ink-3); }
+
+/* Spørgsmål og svar */
+.sfaq details { border: 1px solid #e4e2ea; border-radius: 12px; background: var(--bg); }
+.sfaq details + details { margin-top: 8px; }
+.sfaq summary { cursor: pointer; list-style: none; padding: 14px 16px; font-weight: 700; display: flex; justify-content: space-between; gap: 12px; }
+.sfaq summary::-webkit-details-marker { display: none; }
+.sfaq summary::after { content: "+"; color: var(--blue); font-size: 22px; line-height: 1; }
+.sfaq details[open] summary::after { content: "−"; }
+.sfaq details p { margin: 0; padding: 0 16px 16px; font-size: 16px; color: var(--ink-2); }
+
+/* Udlejere i en liste */
+.ulist { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+.ucard { display: grid; gap: 4px; background: var(--bg); border-radius: 14px; padding: 16px 18px; text-decoration: none; color: var(--ink); border: 1px solid #e4e2ea; }
+.ucard:hover { box-shadow: var(--shadow); }
+.ucard b { font-size: 17px; }
+.ucard small { color: var(--ink-2); font-size: 14px; }
+.ucard .vis { color: var(--blue); font-weight: 700; font-size: 14.5px; margin-top: 4px; }
+@media (max-width: 700px) { .ulist { grid-template-columns: 1fr; } }
+
+/* Udlejerprofil og typeside */
+.uhead .sub1 { margin: 10px 0 0; color: var(--ink-2); font-size: 15.5px; }
+.tlayout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 24px; align-items: start; margin-top: 24px; }
+@media (max-width: 980px) { .tlayout { grid-template-columns: 1fr; } }
+.panel { background: var(--bg); border-radius: 16px; border: 1px solid #e4e2ea; padding: 22px 24px; }
+.panel + .panel { margin-top: 16px; }
+.panel h2 { font-size: 1.2rem; margin-bottom: 12px; }
+@media (max-width: 700px) { .panel { padding: 18px 16px; } }
+.tbillede { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 14px; display: block; background: #f2f1f6; }
+.tbillede.tom { object-fit: contain; padding: 18%; box-sizing: border-box; }
+.priser { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.priser th, .priser td { text-align: left; padding: 10px 0; border-bottom: 1px solid #efeef3; font-size: 15.5px; vertical-align: top; }
+.priser td { text-align: right; font-weight: 700; color: var(--ink); white-space: nowrap; padding-left: 12px; }
+.priser th { font-weight: 500; color: var(--ink-2); }
+.priser tr:last-child th, .priser tr:last-child td { border-bottom: 0; }
+.priser .stor td { font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
+.fine { font-size: 13.5px; color: var(--ink-3); margin: 10px 0 0; }
+.besk { white-space: pre-line; color: var(--ink-2); font-size: 16.5px; line-height: 1.65; margin: 0; }
+.besk-kilde { font-size: 13.5px; color: var(--ink-3); margin: 8px 0 0; }
+.specs { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; font-size: 15.5px; }
+.specs dt { color: var(--ink-2); } .specs dd { margin: 0; font-weight: 600; color: var(--ink); }
+.aftale { background: var(--sky); border-radius: 12px; padding: 14px 16px; font-size: 15px; color: var(--ink); margin: 14px 0 0; }
+.bkbtn { width: 100%; margin-top: 16px; }
+#bk { scroll-margin-top: 12px; }
+#bk-frame { display: block; width: 100%; height: 720px; border: 1px solid var(--line); border-radius: 12px; background: var(--page); margin-top: 14px; }
+#bk-frame[hidden] { display: none; }
+.tak { display: flex; gap: 12px; align-items: start; margin-top: 14px; padding: 14px 16px; border-radius: 12px; background: var(--green-soft); }
+.tak p { margin: 2px 0 0; color: var(--ink-2); font-size: 14.5px; }
+@media (max-width: 600px) { #bk-frame { margin-inline: -16px; width: calc(100% + 32px); border-inline: 0; border-radius: 0; } }
+.kats-links { display: flex; flex-wrap: wrap; gap: 8px; }
+/* Billeder har width/height som attributter (mod layoutskift); højden følger CSS'ens aspect-ratio */
+.kh img, .pc img, .tbillede { height: auto; }
+/* Typeside på mobil: prisen og bookingknappen står lige under billedet */
+@media (max-width: 980px) {
+  .tlayout { display: flex; flex-direction: column; gap: 16px; }
+  .tlayout > div { display: contents; }
+  .tlayout .tbillede { order: 1; }
+  .tlayout > aside { order: 2; }
+  .tlayout > div > .panel { order: 3; margin-top: 0 !important; }
+}

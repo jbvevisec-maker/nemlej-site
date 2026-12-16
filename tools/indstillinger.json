@@ -1,0 +1,8 @@
+{
+ "_om": "Indstillinger for tools/byg_sider.mjs. LANCERET=false giver noindex på alle genererede sider og banneret 'under opbygning'. Sæt den først til true, når robots.txt skiftes til tools/robots-lancering.txt, og eksempeldata er væk (se tools/KATALOG.md).",
+ "LANCERET": false,
+ "domaene": "https://nemlej.dk",
+ "byRadiusKm": 15,
+ "minIndbyggere": 10000,
+ "beskrivelse": "Nemlej er en dansk udlejningsportal, hvor lokale udlejere viser trailere, biler, skurvogne og maskiner med pris og ledighed. Du booker direkte hos udlejeren, og aftalen indgås med udlejeren. Nemlej drives af Vevisec ApS, CVR 42668524."
+}

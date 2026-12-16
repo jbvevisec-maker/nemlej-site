@@ -45,6 +45,11 @@ const heltal = (v, min, max) => (Number.isInteger(v) && v >= min && v <= max ? v
 const NOEGLE = /^[A-Za-z0-9_-]{6,64}$/;
 const REF = /^[A-Za-z0-9_-]{1,64}$/; // dokumentationen siger 16 tegn; vi er lidt rummeligere og lader bookingsiden afgøre resten
 const KATKEY = /^[a-z0-9_-]{1,40}$/;
+// Valgfrit felt, som kataloget ikke har endnu (website). Kun https, ingen login-del, ingen mærkelige tegn. Mangler det, vises intet
+const hjemmeside = v => {
+  if (typeof v !== 'string' || v.length > 200 || /[\s"'<>\\]/.test(v)) return null;
+  try { const u = new URL(v); return u.protocol === 'https:' && !u.username && !u.password && /\./.test(u.hostname) ? u.href : null; } catch { return null; }
+};
 
 function afhentning(v) {
   const p = obj(v); if (!p) return null;
@@ -82,6 +87,8 @@ function type(t, noegle) {
     ugepris: uk ? beloeb(uk.perWeekInclVat) : null,
     depositum: dp ? beloeb(dp.amount) : null,
     levering: levering(x.delivery),
+    // Valgfrit, findes ikke i kataloget endnu (totalWeightKg). Mangler det, vises intet
+    totalvaegtKg: heltal(x.totalWeightKg, 1, 100000),
     // Bygges selv ud fra den kontrollerede nøgle og reference, så en adresse fra svaret aldrig bruges ukontrolleret
     bookingUrl: `${APP}/booking/${noegle}?source=nemlej&type=${ref}`,
   };
@@ -102,6 +109,7 @@ function udlejer(u) {
     noegle,
     bookingUrl: `${APP}/booking/${noegle}?source=nemlej`,
     afhentning: afhentning(x.pickup),
+    hjemmeside: hjemmeside(x.website), // valgfrit, findes ikke i kataloget endnu
     typer,
   };
 }

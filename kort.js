@@ -13,8 +13,11 @@ NEMLEJ_KLAR.then(async () => {
   const START = { label: 'Odense', at: [55.3959, 10.3883] };
   const NEAR = 50; // km: længere væk end det tæller ikke som "nær"
 
-  const KATS = R ? ['Alle', ...['Trailere', 'Varevogne', 'Mandskabsvogne', 'Maskiner'].filter(k => NEMLEJ.some(i => i.k === k))] : ['Alle', 'Trailere', 'Varevogne', 'Mandskabsvogne', 'Maskiner'];
-  const SYN = { trailer: 'Trailere', trailere: 'Trailere', varevogn: 'Varevogne', varevogne: 'Varevogne', flyttebil: 'Varevogne', bil: 'Varevogne', mandskabsvogn: 'Mandskabsvogne', bus: 'Mandskabsvogne', maskine: 'Maskiner', maskiner: 'Maskiner', graver: 'Maskiner', minigraver: 'Maskiner', gummiged: 'Maskiner', læsser: 'Maskiner' };
+  const KATS = R ? ['Alle', ...NEMLEJ_KAT.map(c => c.k).filter(k => NEMLEJ.some(i => i.k === k))] : ['Alle', 'Trailere', 'Varevogne', 'Mandskabsvogne', 'Maskiner'];
+  const SYN0 = { trailer: 'Trailere', trailere: 'Trailere', varevogn: 'Varevogne', varevogne: 'Varevogne', flyttebil: 'Varevogne', bil: 'Varevogne', mandskabsvogn: 'Mandskabsvogne', bus: 'Mandskabsvogne', maskine: 'Maskiner', maskiner: 'Maskiner', graver: 'Maskiner', minigraver: 'Maskiner', gummiged: 'Maskiner', læsser: 'Maskiner' };
+  // Rigtige data: søgeordene peger på Nemtracks kategorier i stedet for eksempelsitets fire
+  const GAML = { Trailere: 'trailer', Varevogne: 'varebil', Mandskabsvogne: 'skurvogn', Maskiner: 'minigraver' };
+  const SYN = R ? Object.fromEntries(Object.entries(SYN0).map(([w, k]) => [w, (NEMLEJ_KAT.find(c => c.id === GAML[k]) || {}).k]).filter(x => x[1] && KATS.includes(x[1]))) : SYN0;
   const INTRO = { Trailere: 'Lukkede trailere til flytning, åbne trailere til haveaffald og maskintrailere til de tunge ting. De fleste kan trækkes på almindeligt kørekort B.',
     Varevogne: 'Varevogne til flytning og varetransport. Prisen er pr. døgn, og du kan se, hvor mange kilometer der er med.',
     Mandskabsvogne: 'Mandskabsvogne med plads til holdet og værktøjet. Mange har trækkrog, så traileren kan komme med.',
@@ -148,14 +151,14 @@ NEMLEJ_KLAR.then(async () => {
       // Intet fundet: sig det ærligt, og vis det, der faktisk er
       $('cnt').textContent = 'Intet fundet'; far.hidden = true;
       const hvad = q ? `"${esc(q)}"` : kat.toLowerCase();
-      const findes = ['Trailere', 'Varevogne', 'Mandskabsvogne', 'Maskiner'].map(k => [k, NEMLEJ.filter(i => i.k === k).length]).filter(x => x[1]);
+      const findes = KATS.filter(k => k !== 'Alle').map(k => [k, NEMLEJ.filter(i => i.k === k).length]).filter(x => x[1]);
       $('empty').innerHTML = `<h2>Ingen ${hvad} på Nemlej lige nu</h2><p>Udlejerne vælger selv, hvad de viser. Det her kan du leje nu:</p>${findes.length ? `<div class="alt">${findes.map(([k, n]) => `<button class="btn out" type="button" data-k="${k}">${k} (${n})</button>`).join('')}</div>` : ''}<button class="btn" type="button" id="reset">Vis alt udstyr (${NEMLEJ.length})</button>`;
       $('empty').querySelectorAll('[data-k]').forEach(b => b.onclick = () => { q = ''; f.q.value = ''; kat = b.dataset.k; draw(true); });
       $('reset').onclick = () => { q = ''; f.q.value = ''; kat = 'Alle'; only = false; draw(true); };
     }
     $('intro').textContent = INTRO[kat] || ''; $('intro').hidden = !INTRO[kat] || (R && !r.length);
     const p = per() || [];
-    $('res').innerHTML = R ? r.map(i => `<a class="res${sel === i.wid ? ' on' : ''}" href="udstyr.html?id=${encodeURIComponent(i.id)}${dq()}" data-w="${esc(i.wid)}">
+    $('res').innerHTML = R ? r.map(i => `<a class="res${sel === i.wid ? ' on' : ''}" href="${esc(i.href)}${dq() ? (i.href.includes('?') ? dq() : '?' + dq().slice(1)) : ''}" data-w="${esc(i.wid)}">
       <img src="${esc(i.src)}" alt="${i.foto ? esc(i.t) : ''}" loading="lazy">
       <div class="in"><h3>${esc(i.t)}</h3><span class="loc">${esc(i.l || i.kn)}${!alle && POS[i.wid] ? ` · ${OMTR[i.wid] ? 'ca. ' : ''}${fmt(dist(i))} km væk` : ''}</span>${i.spec1 ? `<span class="spec1">${esc(i.spec1)}</span>` : ''}${NEMLEJ_LEDMAERKE(i, p[0], p[1])}${i.x ? `<span class="deal" style="width:fit-content">${esc(i.x)}</span>` : ''}
       <div class="bot"><div><div class="p">${i.p != null ? `<small>fra</small> ${kr(i.p)} <small>pr. døgn</small>` : '<small>Se prisen i bookingen</small>'}</div><small style="color:var(--ink-2)">${esc(i.w)}</small></div><span class="btn">Se og book</span></div></div></a>`).join('')

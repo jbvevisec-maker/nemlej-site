@@ -1,0 +1,15 @@
+# Gamle adresser -> nye. Skrevet af tools/byg_sider.mjs. Én linje pr. adresse: gammel ny
+# På GitHub Pages står der en tynd side med canonical og meta refresh på den gamle adresse.
+# På nginx bliver hver linje til:  location = <gammel> { return 301 <ny>; }
+/afhentning-og-aflevering.html /guides/afhentning-og-aflevering/
+/flyt-selv.html /guides/flyt-selv/
+/lej-minigraver.html /guides/foer-du-lejer-en-minigraver/
+/haveaffald-paa-trailer.html /guides/haveaffald-paa-trailer/
+/lej-mandskabsvogn.html /guides/hvad-er-en-mandskabsvogn/
+/lej-gummiged.html /guides/hvad-kan-en-gummiged/
+/hvad-maa-du-selv-grave.html /guides/hvad-maa-du-selv-grave/
+/lej-flyttebil.html /guides/hvilken-flyttebil-skal-du-vaelge/
+/lej-trailer.html /guides/hvilken-trailer-skal-du-vaelge/
+/koer-med-trailer.html /guides/koer-med-trailer/
+/koerekort-til-trailer.html /guides/koerekort-til-trailer/
+/last-paa-trailer.html /guides/last-paa-trailer/

@@ -379,7 +379,7 @@ NEMLEJ_KLAR.then(() => {
     $('inc').innerHTML = it.inc.map(x => `<li>${x}</li>`).join('');
     $('til').innerHTML = (it.til || []).map(x => `<li>${x}</li>`).join('');
     $('krav').innerHTML = (it.krav || []).map(x => `<li>${x}</li>`).join('');
-    const GUIDE_LINKS = { Trailere: [['lej-trailer.html', 'Lej en trailer: sådan vælger du'], ['koerekort-til-trailer.html', 'Hvilket kørekort skal du have?'], ['last-paa-trailer.html', 'Sådan spænder du læsset fast']], Varevogne: [['lej-flyttebil.html', 'Lej en flyttebil: det skal du vide'], ['afhentning-og-aflevering.html', 'Tjekliste til afhentning og aflevering']], Mandskabsvogne: [['lej-mandskabsvogn.html', 'Lej en mandskabsvogn: det skal du vide'], ['afhentning-og-aflevering.html', 'Tjekliste til afhentning og aflevering']], Maskiner: [['lej-minigraver.html', 'Lej en minigraver'], ['lej-gummiged.html', 'Lej en gummiged eller minilæsser'], ['afhentning-og-aflevering.html', 'Tjekliste til afhentning og aflevering']] };
+    const GUIDE_LINKS = { Trailere: [['/guides/hvilken-trailer-skal-du-vaelge/', 'Hvilken trailer skal du vælge?'], ['/guides/koerekort-til-trailer/', 'Hvilket kørekort skal du have til en trailer?'], ['/guides/last-paa-trailer/', 'Sådan spænder du læsset fast på traileren']], Varevogne: [['/guides/hvilken-flyttebil-skal-du-vaelge/', 'Hvilken flyttebil skal du vælge, og må du køre den?'], ['/guides/afhentning-og-aflevering/', 'Tjekliste til når du henter og afleverer lejet udstyr']], Mandskabsvogne: [['/guides/hvad-er-en-mandskabsvogn/', 'Hvad er en mandskabsvogn, og hvad skal du tjekke?'], ['/guides/afhentning-og-aflevering/', 'Tjekliste til når du henter og afleverer lejet udstyr']], Maskiner: [['/guides/foer-du-lejer-en-minigraver/', 'Hvad skal du vide, før du lejer en minigraver?'], ['/guides/hvad-kan-en-gummiged/', 'Hvad kan en gummiged, og hvad skal du have med?'], ['/guides/afhentning-og-aflevering/', 'Tjekliste til når du henter og afleverer lejet udstyr']] };
     const guideLinks = k => (GUIDE_LINKS[k] || []).length ? `<div class="glinks">${GUIDE_LINKS[k].map(([u, t]) => `<a class="btn out sm" href="${u}">${t}</a>`).join('')}</div>` : '';
     $('krav').insertAdjacentHTML('afterend', guideLinks(it.k));
     const km = i => parseFloat(i.km.replace(',', '.'));
@@ -503,8 +503,8 @@ NEMLEJ_KLAR.then(() => {
     $('sted').textContent = it.l ? 'Afhentning i ' + it.l : '';
     $('who').textContent = 'Udlejes af ' + it.w;
     const KAT = NEMLEJ_KAT.find(c => c.k === it.k);
-    $('c-kat').textContent = it.kid === 'andet' ? (it.kn || 'Andet') : it.k; $('c-sted').textContent = it.t; $('c-subw').remove();
-    if (KAT && !KAT.skjult) { $('c-kat').href = 'kategori.html?k=' + KAT.id; $('backlink').href = 'kategori.html?k=' + KAT.id; $('backt').textContent = 'Tilbage til ' + KAT.k.toLowerCase(); }
+    $('c-kat').textContent = it.k; $('c-sted').textContent = it.t; $('c-subw').remove();
+    if (KAT && !KAT.skjult) { $('c-kat').href = KAT.href; $('backlink').href = KAT.href; $('backt').textContent = 'Tilbage til ' + KAT.k.toLowerCase(); }
     else { $('c-kat').href = 'kort.html'; $('backlink').href = 'kort.html'; $('backt').textContent = 'Tilbage til kortet'; }
     try { const r = new URL(document.referrer); if (r.origin === location.origin && r.pathname.endsWith('kort.html')) { $('backlink').href = r.pathname.slice(1) + r.search; $('backt').textContent = 'Tilbage til kortet'; } } catch (e) {}
 
@@ -576,12 +576,12 @@ NEMLEJ_KLAR.then(() => {
     const andre = NEMLEJ.filter(i => i.id !== it.id).sort((a, b) => (b.k === it.k) - (a.k === it.k) || (a.p ?? 1e9) - (b.p ?? 1e9)).slice(0, 4);
     const simTegn = () => {
       const p = per() || [];
-      $('sim').innerHTML = andre.map(i => `<a class="sc" href="udstyr.html?id=${encodeURIComponent(i.id)}${p[0] ? `&fra=${p[0]}&til=${p[1]}` : ''}"><img src="${esc(i.src)}" alt="${i.foto ? esc(i.t) : ''}" loading="lazy"><div><b>${esc(i.t)}</b><small>${esc([i.l, i.w].filter(Boolean).join(' · '))}</small>${NEMLEJ_LEDMAERKE(i, p[0], p[1])}<span class="p">${i.p != null ? `<span>fra</span> ${kr(i.p)} <span>pr. døgn</span>` : '<span>Se prisen i bookingen</span>'}</span></div></a>`).join('');
+      $('sim').innerHTML = andre.map(i => `<a class="sc" href="${esc(i.href)}${p[0] ? `${i.href.includes('?') ? '&' : '?'}fra=${p[0]}&til=${p[1]}` : ''}"><img src="${esc(i.src)}" alt="${i.foto ? esc(i.t) : ''}" loading="lazy"><div><b>${esc(i.t)}</b><small>${esc([i.l, i.w].filter(Boolean).join(' · '))}</small>${NEMLEJ_LEDMAERKE(i, p[0], p[1])}<span class="p">${i.p != null ? `<span>fra</span> ${kr(i.p)} <span>pr. døgn</span>` : '<span>Se prisen i bookingen</span>'}</span></div></a>`).join('');
       NEMLEJ_LEDSCAN($('sim'));
     };
     if (andre.length) {
       $('h-sim').textContent = 'Mere udstyr på Nemlej';
-      $('simall').href = KAT && !KAT.skjult && andre.some(i => i.k === it.k) ? 'kategori.html?k=' + KAT.id : 'kort.html';
+      $('simall').href = KAT && !KAT.skjult && andre.some(i => i.k === it.k) ? KAT.href : 'kort.html';
       $('simall').textContent = KAT && !KAT.skjult && andre.some(i => i.k === it.k) ? 'Se alle ' + it.k.toLowerCase() + ' →' : 'Se alt på kortet →';
       simTegn();
     } else document.querySelector('.sim').hidden = true;

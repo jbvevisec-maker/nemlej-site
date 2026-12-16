@@ -2,3 +2,5 @@
 katalog.demo.json
 img/katalog-demo/
 *.tmp
+# Forhåndsvisning af de statiske sider med demo-data (node tools/byg_sider.mjs --demo)
+_preview/

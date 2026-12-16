@@ -1,0 +1,57 @@
+{
+ "format": 1,
+ "kategorier": {},
+ "udlejere": {},
+ "typer": {},
+ "byer": {},
+ "guides": {
+  "afhentning-og-aflevering": {
+   "url": "/guides/afhentning-og-aflevering/",
+   "titel": "Tjekliste til når du henter og afleverer lejet udstyr"
+  },
+  "flyt-selv": {
+   "url": "/guides/flyt-selv/",
+   "titel": "Flyt selv: tjekliste til flyttedagen"
+  },
+  "foer-du-lejer-en-minigraver": {
+   "url": "/guides/foer-du-lejer-en-minigraver/",
+   "titel": "Hvad skal du vide, før du lejer en minigraver?"
+  },
+  "haveaffald-paa-trailer": {
+   "url": "/guides/haveaffald-paa-trailer/",
+   "titel": "Lej en trailer til haveaffald og genbrugspladsen"
+  },
+  "hvad-er-en-mandskabsvogn": {
+   "url": "/guides/hvad-er-en-mandskabsvogn/",
+   "titel": "Hvad er en mandskabsvogn, og hvad skal du tjekke?"
+  },
+  "hvad-kan-en-gummiged": {
+   "url": "/guides/hvad-kan-en-gummiged/",
+   "titel": "Hvad kan en gummiged, og hvad skal du have med?"
+  },
+  "hvad-maa-du-selv-grave": {
+   "url": "/guides/hvad-maa-du-selv-grave/",
+   "titel": "Hvad må du selv grave med en lejet minigraver?"
+  },
+  "hvilken-flyttebil-skal-du-vaelge": {
+   "url": "/guides/hvilken-flyttebil-skal-du-vaelge/",
+   "titel": "Hvilken flyttebil skal du vælge, og må du køre den?"
+  },
+  "hvilken-trailer-skal-du-vaelge": {
+   "url": "/guides/hvilken-trailer-skal-du-vaelge/",
+   "titel": "Hvilken trailer skal du vælge?"
+  },
+  "koer-med-trailer": {
+   "url": "/guides/koer-med-trailer/",
+   "titel": "Kør med trailer: fart, bakning og gode råd"
+  },
+  "koerekort-til-trailer": {
+   "url": "/guides/koerekort-til-trailer/",
+   "titel": "Hvilket kørekort skal du have til en trailer?"
+  },
+  "last-paa-trailer": {
+   "url": "/guides/last-paa-trailer/",
+   "titel": "Sådan spænder du læsset fast på traileren"
+  }
+ }
+}

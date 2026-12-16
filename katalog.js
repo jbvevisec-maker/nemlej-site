@@ -15,32 +15,53 @@
   window.NEMLEJ_RIGTIG = false;
   window.NEMLEJ_APP = APP;
 
-  // Katalogets kategorinøgler (Nemtracks standardkatalog, RentalCategories.CATALOG) -> [sitets kategori, type].
-  // Kendt fra dokumentationen: trailers, modules, excavators. De øvrige er gæt og skal tjekkes mod kataloget.
-  // En ukendt nøgle eller null (kontoens egen kategori) bliver "Andet": vises i søgning og på kortet, ikke i menuerne.
-  const KAT_MAP = {
-    trailers: ['trailere', null],
-    modules: ['mandskabsvogne', 'mandskabsvogne'],
-    excavators: ['maskiner', 'minigravere'],
-    vans: ['varevogne', 'varevogne'],
-    loaders: ['maskiner', 'laessere'],
-  };
-  const KAT_NAVN = { trailere: 'Trailere', varevogne: 'Varevogne', mandskabsvogne: 'Mandskabsvogne', maskiner: 'Maskiner', andet: 'Andet' };
-  // Trailertypen kan kun gættes ud fra navnet. Kan den ikke, får traileren ingen type og vises under alle trailere.
-  const trailerType = n => /maskin|auto|bil ?trailer|biltransport/i.test(n) ? 'maskin'
-    : /åben|aaben|åbne|aabne|\bnet\b|tip/i.test(n) ? 'aaben'
-    : /lukket|kasse|flytte|kalech|kapel/i.test(n) ? 'lukket' : null;
+  // KATEGORIER START. Nemtracks standardkatalog (RentalCategories.CATALOG): nøgle -> sitets kategori.
+  // Samme liste bruges af tools/byg_sider.mjs (læses mellem START og SLUT), så JS-siderne og de statiske
+  // sider (/lej/<slug>/) altid har de samme kategorier. Kun ren data her: ingen kode mellem markørerne.
+  //   slug: URL (/lej/<slug>/) efter søgeordsanalysen  navn: katalogets navn  ord/kort: "Lej <ord>" i titler
+  //   enhed: [ental, flertal] til tal  img: sitets eget billede til toppen, når ingen udlejer har et
+  //   guides: guides i /guides/<slug>/, der passer til kategorien
+  const KATEGORIER = [
+    { key: 'excavators', slug: 'minigraver', navn: 'Gravemaskiner og minigravere', ord: 'minigraver og gravemaskine', kort: 'minigraver', h1: 'Lej minigraver og gravemaskine', enhed: ['maskine', 'maskiner'], img: 'minigraver-poster', ikon: 'maskine', guides: ['foer-du-lejer-en-minigraver', 'hvad-maa-du-selv-grave', 'hvad-kan-en-gummiged'] },
+    { key: 'compaction', slug: 'pladevibrator', navn: 'Komprimering', ord: 'udstyr til komprimering', kort: 'pladevibrator', h1: 'Lej pladevibrator og andet til komprimering', enhed: ['maskine', 'maskiner'], img: 'top-udstyr', ikon: 'maskine', guides: ['afhentning-og-aflevering'] },
+    { key: 'forklifts', slug: 'gaffeltruck', navn: 'Gaffeltrucks og teleskoplæssere', ord: 'gaffeltruck og teleskoplæsser', kort: 'gaffeltruck', h1: 'Lej gaffeltruck og teleskoplæsser', enhed: ['maskine', 'maskiner'], img: 'top-udstyr', ikon: 'maskine', guides: ['afhentning-og-aflevering'] },
+    { key: 'lifts', slug: 'lift', navn: 'Lifte', ord: 'lift', kort: 'lift', h1: 'Lej en lift', enhed: ['lift', 'lifte'], img: 'top-udstyr', ikon: 'maskine', guides: ['afhentning-og-aflevering'] },
+    { key: 'cranes', slug: 'kran', navn: 'Kraner', ord: 'kran', kort: 'kran', h1: 'Lej en kran', enhed: ['kran', 'kraner'], img: 'top-udstyr', ikon: 'maskine', guides: ['afhentning-og-aflevering'] },
+    { key: 'generators', slug: 'generator', navn: 'Generatorer og kompressorer', ord: 'generator og kompressor', kort: 'generator', h1: 'Lej generator og kompressor', enhed: ['maskine', 'maskiner'], img: 'top-udstyr', ikon: 'udstyr', guides: ['afhentning-og-aflevering'] },
+    { key: 'heating', slug: 'affugter', navn: 'Varme og affugtning', ord: 'affugter og byggevarme', kort: 'affugter', h1: 'Lej affugter og byggevarme', enhed: ['stykke udstyr', 'stykker udstyr'], img: 'top-udstyr', ikon: 'udstyr', guides: ['afhentning-og-aflevering'] },
+    { key: 'modules', slug: 'skurvogn', navn: 'Skurvogne og moduler', ord: 'skurvogn og mandskabsvogn', kort: 'skurvogn', h1: 'Lej skurvogn og mandskabsvogn', enhed: ['vogn', 'vogne'], img: 'forside-maskinpark-poster', ikon: 'mandskab', guides: ['hvad-er-en-mandskabsvogn', 'afhentning-og-aflevering'] },
+    { key: 'trailers', slug: 'trailer', navn: 'Trailere og letvogne', ord: 'trailer', kort: 'trailer', h1: 'Lej en trailer', enhed: ['trailer', 'trailere'], img: 'trailer', ikon: 'trailer', guides: ['hvilken-trailer-skal-du-vaelge', 'koerekort-til-trailer', 'last-paa-trailer'] },
+    { key: 'scaffolding', slug: 'stillads', navn: 'Stilladser og hegn', ord: 'stillads og byggehegn', kort: 'stillads', h1: 'Lej stillads og byggehegn', enhed: ['stykke udstyr', 'stykker udstyr'], img: 'top-udstyr', ikon: 'udstyr', guides: ['afhentning-og-aflevering'] },
+    { key: 'vehicles', slug: 'varebil', navn: 'Biler og varebiler', ord: 'varebil og bil', kort: 'varebil', h1: 'Lej varebil og bil', enhed: ['bil', 'biler'], img: 'varevogn', ikon: 'varevogn', guides: ['hvilken-flyttebil-skal-du-vaelge', 'flyt-selv', 'hvad-er-en-mandskabsvogn'] },
+    { key: 'tools', slug: 'vaerktoej', navn: 'Værktøj og rengøring', ord: 'værktøj', kort: 'værktøj', h1: 'Lej værktøj og rengøringsmaskiner', enhed: ['stykke udstyr', 'stykker udstyr'], img: 'top-udstyr', ikon: 'udstyr', guides: ['afhentning-og-aflevering'] },
+  ];
+  // KATEGORIER SLUT
 
-  function tilItem(u, t) {
-    const [kid, sub] = KAT_MAP[t.kategori] || ['andet', 'andet'];
+  // Slug som i byg_sider.mjs: små bogstaver, æ->ae, ø->oe, å->aa, kun a-z, 0-9 og bindestreg
+  const slugify = t => String(t || '').toLowerCase().replace(/æ/g, 'ae').replace(/ø/g, 'oe').replace(/å/g, 'aa').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
+  const STD = Object.fromEntries(KATEGORIER.map(k => [k.key, k]));
+  // Katalogets nøgle -> sitets kategori. null eller ukendt nøgle = udlejerens egen kategori (navn fra kataloget)
+  const katFor = t => {
+    if (t.kategori && STD[t.kategori]) return STD[t.kategori];
+    const navn = t.kategoriNavn || 'Andet udstyr';
+    let slug = slugify(navn) || 'andet-udstyr';
+    if (KATEGORIER.some(k => k.slug === slug)) slug += '-udstyr';
+    return { key: null, slug, navn, ord: navn.toLowerCase(), kort: navn.toLowerCase(), h1: navn + ' til leje', enhed: ['stykke udstyr', 'stykker udstyr'], img: 'top-udstyr', ikon: 'udstyr', guides: ['afhentning-og-aflevering'], egen: true };
+  };
+  window.NEMLEJ_KATEGORIER = KATEGORIER;
+
+  function tilItem(u, t, sider) {
+    const kat = katFor(t);
     const a = u.afhentning || null;
     const omr = /^(\d{4})\s+(.+)$/.exec(u.omraade || '');
     const lev = t.levering && t.levering.aftales ? { aftales: true } : t.levering && t.levering.tur ? { tur: t.levering.tur, km: t.levering.km } : null;
+    const id = `${u.noegle}.${t.ref}`;
     return {
       rigtig: true,
-      id: `${u.noegle}.${t.ref}`,
-      kid, k: KAT_NAVN[kid], u: kid === 'trailere' ? trailerType(t.navn) : sub,
-      kn: t.kategoriNavn || KAT_NAVN[kid],
+      id,
+      // Kategorien kommer kun fra katalogets nøgle. Ingen undertype: vi gætter aldrig ud fra navnet
+      kid: kat.slug, k: kat.navn, u: null,
+      kn: t.kategoriNavn || kat.navn,
       t: t.navn, w: u.navn, wid: u.noegle, cvr: u.cvr || null,
       l: (a && a.by) || (omr && omr[2]) || '',
       postnr: (a && a.postnr) || (omr && omr[1]) || null,
@@ -51,24 +72,35 @@
       spec1: t.specs || '', besk: t.beskrivelse || '',
       src: t.billede || 'img/ingen-billede.svg', foto: !!t.billede,
       noegle: u.noegle, ref: t.ref,
+      // Den statiske side for typen (canonical), når den er bygget. Ellers den gamle JS-side
+      href: (sider.typer && sider.typer[id]) || `udstyr.html?id=${encodeURIComponent(id)}`,
+      side: !!(sider.typer && sider.typer[id]),
       x: lev ? (lev.tur ? `Levering ${kr(lev.tur)} pr. tur` : 'Levering efter aftale') : '',
       // Felter, eksempeldata har, men kataloget ikke har: tomme, så ingen side viser opdigtede værdier
       busy: [], s: '', later: false, km: null, gal: null, spec: [], til: [], krav: [], inc: [],
     };
   }
 
-  function brugKatalog(d) {
+  function brugKatalog(d, sider) {
     const items = [];
-    d.udlejere.forEach(u => (u.typer || []).forEach(t => items.push(tilItem(u, t))));
+    d.udlejere.forEach(u => (u.typer || []).forEach(t => items.push(tilItem(u, t, sider))));
     window.NEMLEJ = items;
     window.NEMLEJ_RIGTIG = true;
-    window.NEMLEJ_UDLEJERE = d.udlejere.map(u => ({ id: u.noegle, navn: u.navn, cvr: u.cvr || null, omraade: u.omraade || null, afhentning: u.afhentning || null }));
-    if (window.NEMLEJ_KAT && items.some(i => i.kid === 'andet')) {
-      NEMLEJ_KAT.push({ id: 'andet', k: 'Andet', img: null, ent: 'udstyr', fl: 'udstyret', skjult: true,
-        intro: 'Udstyr, der ikke hører under trailere, biler eller maskiner. Se udlejerens beskrivelse, og book direkte hos udlejeren.',
-        godt: ['Læs udlejerens beskrivelse, før du booker.', 'Spørg udlejeren, hvis du er i tvivl om, hvad der er med i lejen.', 'Du ser udlejerens priser og betingelser i bookingen.'],
-        subs: [{ id: 'andet', t: 'Andet udstyr', d: 'Udstyr fra udlejerne, der ikke passer i de andre kategorier', img: null }] });
-    }
+    window.NEMLEJ_SIDER = sider;
+    window.NEMLEJ_UDLEJERE = d.udlejere.map(u => ({ id: u.noegle, navn: u.navn, cvr: u.cvr || null, omraade: u.omraade || null, afhentning: u.afhentning || null, href: (sider.udlejere && sider.udlejere[u.noegle]) || null }));
+    // Kategorierne i rigtig tilstand: kun dem med udstyr, i katalogets rækkefølge, egne kategorier til sidst.
+    // Én type pr. kategori (ingen undertyper), så kategori.html viser listen direkte.
+    const set = new Map();
+    d.udlejere.forEach(u => (u.typer || []).forEach(t => { const k = katFor(t); if (!set.has(k.slug)) set.set(k.slug, k); }));
+    const ord = k => (k.egen ? 1000 : KATEGORIER.indexOf(k));
+    window.NEMLEJ_KAT = [...set.values()].sort((a, b) => ord(a) - ord(b) || a.navn.localeCompare(b.navn, 'da')).map(k => ({
+      id: k.slug, k: k.navn, img: k.img, ent: k.kort, fl: k.navn.toLowerCase(), ikon: k.ikon,
+      href: (sider.kategorier && sider.kategorier[k.slug]) || `kategori.html?k=${k.slug}`,
+      intro: `${k.navn} fra udlejerne på Nemlej. Se priserne, vælg udstyret, og book direkte hos udlejeren.`,
+      godt: ['Læs udlejerens beskrivelse og specifikationer, før du booker.', 'Pris, depositum og levering står på siden for udstyret.', 'Du laver aftalen direkte med udlejeren, og udlejerens betingelser gælder.'],
+      glinks: k.guides.filter(g => sider.guides && sider.guides[g]).map(g => [sider.guides[g].url, sider.guides[g].titel]),
+      subs: [{ id: k.slug, t: k.navn, d: '', img: k.img }],
+    }));
   }
   function brugDemo() {
     if (!window.NEMLEJ) return;
@@ -78,8 +110,10 @@
   const hent = u => fetch(u, { cache: 'no-cache', credentials: 'omit' }).then(r => (r.ok ? r.json() : null)).catch(() => null);
   const harUdlejere = d => !!(d && Array.isArray(d.udlejere) && d.udlejere.some(u => u && Array.isArray(u.typer) && u.typer.length));
   const valg = tving === 'demo' ? Promise.resolve(null)
-    : hent('katalog.json').then(d => harUdlejere(d) ? d : tving === 'katalog' && lokal ? hent('katalog.demo.json').then(x => (harUdlejere(x) ? x : null)) : null);
-  window.NEMLEJ_KLAR = valg.then(d => { if (d) brugKatalog(d); else brugDemo(); }).catch(e => { console.error(e); brugDemo(); });
+    : hent('/katalog.json').then(d => harUdlejere(d) ? d : tving === 'katalog' && lokal ? hent('/katalog.demo.json').then(x => (harUdlejere(x) ? x : null)) : null);
+  // sider.json (fra tools/byg_sider.mjs) siger, hvilke statiske sider der findes. Mangler den, bruges JS-siderne
+  window.NEMLEJ_KLAR = valg.then(d => (d ? hent('/sider.json').then(s => brugKatalog(d, s && typeof s === 'object' ? s : {})) : brugDemo()))
+    .catch(e => { console.error(e); brugDemo(); });
 
   // Når siden er klar: banner, menuer uden tomme kategorier, og ?kilde følger med videre ved test
   const domKlar = new Promise(r => (document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', r, { once: true }) : r()));
@@ -88,14 +122,17 @@
       document.documentElement.classList.add('rigtig');
       const n = document.querySelector('.note');
       if (n) n.textContent = 'Nemlej er under opbygning · udstyr og priser kommer direkte fra udlejerne';
-      const tael = {};
-      NEMLEJ.forEach(i => { tael[i.kid] = (tael[i.kid] || 0) + 1; if (i.u) tael[i.kid + '/' + i.u] = (tael[i.kid + '/' + i.u] || 0) + 1; });
-      document.querySelectorAll('.hnav a, .drawer .mi, .foot a').forEach(a => {
-        const u = new URL(a.href, location.href);
-        if (!u.pathname.endsWith('kategori.html')) return;
-        const k = u.searchParams.get('k'), t = u.searchParams.get('t');
-        if (k && !tael[t ? k + '/' + t : k]) a.hidden = true;
-      });
+      // Menu, fod og forside: kun kategorier med udstyr, og de linker til /lej/<kategori>/, når siden findes
+      if (window.NEMLEJ_SAET_MENU) NEMLEJ_SAET_MENU(NEMLEJ_KAT.map(c => ({ href: c.href, navn: c.k, small: (n => `${n} ${n === 1 ? 'stykke' : 'stykker'} udstyr`)(NEMLEJ.filter(i => i.kid === c.id).length), ikon: c.ikon })));
+      // De gamle JS-sider peger på den statiske side som canonical
+      const sti = location.pathname.split('/').pop();
+      const canon = sti === 'kategori.html' ? (NEMLEJ_KAT.find(c => c.id === qs.get('k')) || {}).href
+        : sti === 'udstyr.html' ? (NEMLEJ.find(i => i.id === qs.get('id') && i.side) || {}).href : null;
+      if (canon && canon.startsWith('/')) {
+        let l = document.querySelector('link[rel=canonical]');
+        if (!l) { l = document.createElement('link'); l.rel = 'canonical'; document.head.append(l); }
+        l.href = 'https://nemlej.dk' + canon;
+      }
     }
     if (tving) {
       document.addEventListener('click', e => {

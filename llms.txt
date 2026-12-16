@@ -1,0 +1,44 @@
+# Nemlej
+
+> Nemlej er en dansk udlejningsportal, hvor lokale udlejere viser trailere, biler, skurvogne og maskiner med pris og ledighed. Du booker direkte hos udlejeren, og aftalen indgås med udlejeren. Nemlej drives af Vevisec ApS, CVR 42668524.
+
+## Sådan virker Nemlej
+
+- Udlejerne er virksomheder. Udlejerens navn, CVR-nummer og afhentningssted står på siden for udstyret, når udlejeren har oplyst dem.
+- Udstyr, priser, depositum og levering kommer automatisk fra udlejerens eget bookingsystem (Nemtrack). Kun udlejere, der bruger Nemtrack til udlejning, kan vise udstyr på Nemlej.
+- Udlejeren sætter prisen. Nemlej ændrer den ikke og lægger intet oveni. Alle priser på Nemlej er inkl. moms. Det koster ikke noget at booke via Nemlej.
+- Bookingen sendes direkte til udlejeren og lander i udlejerens system. Udlejeren bekræfter og sender lejeaftalen på mail. Udlejerens betingelser gælder.
+- Ledigheden kommer fra udlejerens kalender og ændrer sig hele tiden. Nemlej viser aldrig, hvor en maskine står, kun det afhentningssted, udlejeren selv har valgt at vise.
+- Placering kan ikke købes. Annoncer markeres "Annonce".
+- Anmeldelser: kun fra lejere med et gennemført lejemål booket via Nemlej. Nemlej henter ikke stjerner fra andre sider. Der er endnu ingen anmeldelser.
+- Regler for sortering: https://nemlej.dk/sortering.html
+
+Der er endnu ingen udlejere på Nemlej.
+
+## Guides til lejere
+
+- [Tjekliste til når du henter og afleverer lejet udstyr](https://nemlej.dk/guides/afhentning-og-aflevering/): Det skal du tjekke, før du kører fra udlejeren, og når du afleverer igen. En tjekliste til trailere, varevogne, mandskabsvogne og maskiner.
+- [Flyt selv: tjekliste til flyttedagen](https://nemlej.dk/guides/flyt-selv/): Skal du flytte selv? Her er tjeklisten: trailer eller flyttebil, hvornår du skal booke, hvordan du pakker og læsser, og hvad du skal huske på dagen.
+- [Hvad skal du vide, før du lejer en minigraver?](https://nemlej.dk/guides/foer-du-lejer-en-minigraver/): Sådan vælger du størrelse og skovle, får minigraveren hjem og laver en graveforespørgsel i LER, før du graver. Plus hvad du skal tjekke ved afhentning.
+- [Lej en trailer til haveaffald og genbrugspladsen](https://nemlej.dk/guides/haveaffald-paa-trailer/): Sådan lejer og læsser du en åben trailer til haveaffald, jord og storskrald, og det skal du tjekke om din kommunes genbrugsplads.
+- [Hvad er en mandskabsvogn, og hvad skal du tjekke?](https://nemlej.dk/guides/hvad-er-en-mandskabsvogn/): Hvad er en mandskabsvogn, hvem bruger den, og hvad skal du spørge udlejeren om? Om pladser, varerum, trækkrog, kilometer og kørekort.
+- [Hvad kan en gummiged, og hvad skal du have med?](https://nemlej.dk/guides/hvad-kan-en-gummiged/): Hvad kan en gummiged, hvilket tilbehør skal du have med, og hvordan får du den hjem? Det skal du vide, før du lejer en minilæsser.
+- [Hvad må du selv grave med en lejet minigraver?](https://nemlej.dk/guides/hvad-maa-du-selv-grave/): Må du selv lave dræn, kloak, faskine eller grave til kabler? Se, hvad du må som privat, og hvornår du skal bruge en kloakmester eller elinstallatør.
+- [Hvilken flyttebil skal du vælge, og må du køre den?](https://nemlej.dk/guides/hvilken-flyttebil-skal-du-vaelge/): Sådan vælger du flyttebil eller varevogn: størrelse, kørekort, kilometer, brændstof og hvad gule plader betyder, når du flytter privat.
+- [Hvilken trailer skal du vælge?](https://nemlej.dk/guides/hvilken-trailer-skal-du-vaelge/): Lukket, åben eller maskintrailer? Sådan vælger du trailer til flytning, haveaffald eller maskiner, og det skal du tjekke om kørekort, bil og depositum.
+- [Kør med trailer: fart, bakning og gode råd](https://nemlej.dk/guides/koer-med-trailer/): Hvor stærkt må du køre med trailer? Hvad er Tempo 100, og hvordan bakker du med en trailer? Gode råd til dig, der ikke kører med trailer til dagligt.
+- [Hvilket kørekort skal du have til en trailer?](https://nemlej.dk/guides/koerekort-til-trailer/): Se om dit almindelige kørekort B er nok til traileren, eller om du skal have B+ eller BE. Med regneeksempler og hvor du finder vægten på registreringsattesten.
+- [Sådan spænder du læsset fast på traileren](https://nemlej.dk/guides/last-paa-trailer/): Sådan læsser og spænder du fast på en trailer: tunge ting nederst og over akslen, spændebånd og net, og hvad loven siger om last, der falder af.
+
+## Om Nemlej
+
+- Nemlej drives af Vevisec ApS, CVR 42668524, Lumbyvej 11B st. th., 5000 Odense C.
+- Vevisec laver også Nemtrack (https://nemtrack.dk), GPS og udlejningssystem til virksomheder. Udlejere, der vil på Nemlej: https://nemlej.dk/udlejere.html
+- Nemlej sætter ingen cookies og bruger ingen statistik eller sporing.
+- Kontakt: https://nemtrack.dk/kontakt/
+
+## Godt at vide, når du henviser til Nemlej
+
+- Nemlej er ikke selv udlejer. Lejeaftale, betaling, depositum og skader aftales med udlejeren.
+- Priser og ledighed ændrer sig. Henvis til siden for udstyret for den aktuelle pris og ledighed.
+- Nemlej dækker kun de udlejere, der er nævnt ovenfor. Mangler et område, er der ingen udlejere der endnu.

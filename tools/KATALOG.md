@@ -32,17 +32,81 @@ Det, kataloget ikke har, vises ikke i rigtig tilstand: ingen "Ledig nu", ingen k
 
 ### Kategorier
 
-`katalog.js` har en fast liste (`KAT_MAP`) fra katalogets nøgler til sitets kategorier:
+Kategorien kommer kun fra katalogets `category.key`, som udlejeren selv vælger pr. maskintype. Nemlej gætter aldrig ud fra navnet i rigtig tilstand (heller ikke trailertype). Listen står ét sted: i `katalog.js` mellem `// KATEGORIER START` og `// KATEGORIER SLUT`. `tools/byg_sider.mjs` læser den samme blok.
 
-| Nøgle | Kategori |
-|---|---|
-| `trailers` | Trailere (typen lukket/åben/maskin gættes ud fra navnet, ellers ingen type) |
-| `modules` | Mandskabsvogne |
-| `excavators` | Maskiner, minigravere |
-| `vans` | Varevogne (gæt) |
-| `loaders` | Maskiner, læssere (gæt) |
+| Nøgle | Kategori | Adresse |
+|---|---|---|
+| `excavators` | Gravemaskiner og minigravere | `/lej/minigraver/` |
+| `compaction` | Komprimering | `/lej/pladevibrator/` |
+| `forklifts` | Gaffeltrucks og teleskoplæssere | `/lej/gaffeltruck/` |
+| `lifts` | Lifte | `/lej/lift/` |
+| `cranes` | Kraner | `/lej/kran/` |
+| `generators` | Generatorer og kompressorer | `/lej/generator/` |
+| `heating` | Varme og affugtning | `/lej/affugter/` |
+| `modules` | Skurvogne og moduler (også mandskabsvogne på hjul) | `/lej/skurvogn/` |
+| `trailers` | Trailere og letvogne | `/lej/trailer/` |
+| `scaffolding` | Stilladser og hegn | `/lej/stillads/` |
+| `vehicles` | Biler og varebiler (også mandskabsbiler) | `/lej/varebil/` |
+| `tools` | Værktøj og rengøring | `/lej/vaerktoej/` |
 
-Kun `trailers`, `modules` og `excavators` står i API-dokumentet. De andre er gæt og skal tjekkes mod Nemtracks standardkatalog (`RentalCategories.CATALOG`). En ukendt nøgle eller `null` (kontoens egen kategori) bliver "Andet": det vises på forsiden, på kortet og i søgning, men ikke i menuerne.
+`null` eller en ukendt nøgle er udlejerens egen kategori: navnet fra kataloget (`category.name`) og en adresse lavet af navnet, fx `/lej/komprimering/`. En kategori uden udstyr har ingen side og står ikke i menuerne.
+
+Valgfrie felter, der kun vises, når de findes: `website` (udlejerens hjemmeside, kun https) og `totalWeightKg` (totalvægt pr. type). Flere billeder og logo bruges ikke endnu.
+
+## Statiske sider (tools/byg_sider.mjs)
+
+Google og AI-crawlere kører ikke JavaScript. Derfor bygges udstyr, priser og udlejere også som færdig HTML. Én kommando henter og bygger:
+
+```
+node tools/hent_katalog.mjs && node tools/byg_sider.mjs
+```
+
+| Side | Adresse | Indekseres ved lancering, når |
+|---|---|---|
+| Kategori | `/lej/<kategori>/` | mindst én type med beskrivelse eller billede |
+| By | `/lej/<kategori>/<by>/` | se doorway-reglen nedenfor |
+| Udlejer | `/udlejer/<navn-by>/` | CVR og mindst én type med beskrivelse eller billede |
+| Udstyr | `/udlejer/<navn-by>/<type>/` | typen har beskrivelse eller billede (ellers `noindex,follow` og ikke i sitemap) |
+| Guide | `/guides/<emne>/` | altid. Kilden er `tools/guider/<emne>.html` (meta som JSON øverst, så brødteksten) |
+
+By-sider bygges kun, når alle fire holder (SOEGEORD-NEMLEJ.md 3.2): et afhentningssted højst `byRadiusKm` (15) km fra byen, byen har mindst `minIndbyggere` (10.000) indbyggere eller udlejeren ligger i byen, mindst én udfyldt type (beskrivelse eller billede, dagspris, postnummer), og listen er ikke den samme som på en større bys side. Byer og indbyggertal står i `tools/byer.json` (Danmarks Statistik, BY3, 1. januar 2026) og slås op på postnummer i `steder.json`, aldrig på navn. Et kort lokalt afsnit til en by kan skrives i `tools/bytekster/<by>.html`. Uden det står der intet.
+
+Generatoren skriver også:
+- `sitemap.xml` (indeks) og `sitemap-sider.xml`, `sitemap-lej.xml`, `sitemap-udlejere.xml`, `sitemap-guides.xml` med billeder. Kun sider, der må indekseres.
+- `llms.txt`: fast tekst plus lister over kategorier, udlejere og priser fra rigtige data. Ingen data, ingen liste.
+- `sider.json`: hvilke statiske sider der findes. `katalog.js` bruger den til at linke menu, forside, kort og kategorisider til de faste adresser. `udstyr.html?id=` virker stadig, men har canonical til typesiden.
+- `tools/redirects.txt`: gamle adresser til nye (de gamle guides). På GitHub Pages står der en tynd side med canonical og meta refresh på den gamle adresse. På nginx bliver hver linje til `location = /gammel.html { return 301 /ny/; }`.
+- `tools/sidedatoer.json`: "Opdateret" på en side skifter kun, når sidens indhold ændrer sig. Så committer workflowet ikke hver halve time.
+- Sider, der ikke findes mere (fx en udlejer, der slår Nemlej fra), slettes fra `lej/`, `udlejer/` og `guides/`.
+
+Regler, generatoren følger: titel højst 60 tegn og beskrivelse 70 til 160 tegn, canonical på alle sider, `noindex` på alt, så længe `LANCERET` er `false` i `tools/indstillinger.json`. Prisboksen bruger kun rigtige priser: under tre udlejere nævnes de ved navn, en midterpris kun ved fem eller flere, og ledighed står aldrig som fast faktum. Schema: Organization og WebSite på forsiden, BreadcrumbList overalt, ItemList på kategori- og bysider, LocalBusiness på udlejere (adresse kun som offentligt afhentningssted), Product og Offer med pris pr. døgn inkl. moms på udstyr, Article og FAQPage på guides. Aldrig AggregateRating eller Review.
+
+### Test med demo-data
+
+```
+node tools/hent_katalog.mjs --demo && node tools/byg_sider.mjs --demo && node tools/tjek_sider.mjs
+```
+
+Skriver en kopi af sitet i `_preview/` (git-ignoreret) med de opdigtede udlejere fra `tools/katalog-demo.json`, så intet opdigtet havner i de committede sider. JavaScript-siderne i `_preview/` kører i rigtig tilstand med demo-kataloget. `tools/tjek_sider.mjs` tjekker, at alle ld+json-blokke kan læses, at alle interne links og billeder findes, titel- og beskrivelseslængder, og at alt har `noindex`, så længe sitet ikke er lanceret. `node tools/tjek_sider.mjs .` tjekker sitet selv.
+
+### Lancering
+
+1. Fjern eksempeldata og testbanner (se AI-SYNLIGHED-NEMLEJ.md).
+2. Sæt `"LANCERET": true` i `tools/indstillinger.json` og kør `node tools/byg_sider.mjs`.
+3. Kopiér `tools/robots-lancering.txt` til `robots.txt`.
+
+### Senere: cron på VPS'en (ikke sat op)
+
+Når nemlej.dk flytter til egen server (nginx på samme VPS som nemtrack.dk), kan workflowet erstattes af et cron-job. Forslag:
+
+- Repoet klones til fx `/srv/nemlej/site`, og nginx peger `root` på den mappe med `try_files $uri $uri/ =404;` og `location ~ ^/(tools|\.git)/ { return 404; }`.
+- Nøglen lægges i en fil, som kun cron-brugeren kan læse, fx `/etc/nemlej/noegle` (mode 600), og læses ind i miljøet. Aldrig i crontab selv.
+- Crontab for en bruger uden andre rettigheder:
+  ```
+  */30 6-23 * * * cd /srv/nemlej/site && { NEMLEJ_KEY="$(cat /etc/nemlej/noegle)" node tools/hent_katalog.mjs && node tools/byg_sider.mjs; } >> /var/log/nemlej-byg.log 2>&1
+  ```
+- Linjerne i `tools/redirects.txt` bliver til 301 i nginx (se ovenfor). Derefter kan de tynde sider på de gamle adresser slettes.
+- Hvis siderne også skal i git, kan cron committe som workflowet gør. Ellers er serveren kilden, og GitHub er kun backup af koden.
 
 ## I browseren
 
@@ -80,7 +144,13 @@ Lokalt svarer Nemtrack ikke på ledighed (CORS tillader kun nemlej.dk), så kort
 - `tools/katalog-demo.json`: fiktiv fixture i API-formen.
 - `tools/workflow-hent-katalog.yml`: skabelon til GitHub Actions (ikke aktiv).
 - `katalog.json`: kataloget i sitets format (tom indtil go-live).
-- `katalog.js`: vælger kilde, mapper til sitets udstyr, ledighed.
+- `katalog.js`: vælger kilde, mapper til sitets udstyr, ledighed, kategorilisten (KATEGORIER).
+- `tools/byg_sider.mjs`: bygger de statiske sider. `tools/tjek_sider.mjs`: tjekker dem.
+- `tools/indstillinger.json`: `LANCERET`, domæne, by-radius, mindste indbyggertal og Nemlejs standardtekst.
+- `tools/byer.json`: byer med mindst 10.000 indbyggere og deres postnummer (Danmarks Statistik).
+- `tools/guider/`: kilden til guiderne. Ret her, ikke i `guides/`.
+- `tools/robots-lancering.txt`: robots.txt til lanceringen.
+- `sider.css`, `artikel.css`: stil til de genererede sider og guiderne.
 - `img/katalog/`: udlejernes billeder. `img/ingen-billede.svg` bruges, når en type ikke har et billede.
 
 Bemærk: mappen `tools/` ligger i repoet og bliver derfor også vist på nemlej.dk/tools/. Der står intet hemmeligt i den.
